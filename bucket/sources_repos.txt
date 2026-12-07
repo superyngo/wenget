@@ -81,6 +81,7 @@ https://github.com/sharkdp/fd
 https://github.com/junegunn/fzf
 https://github.com/alexpasmantier/television
 https://github.com/eza-community/eza
+https://github.com/noborus/mdtsql
 
 # === document ===
 https://github.com/sharkdp/bat
@@ -90,7 +91,7 @@ https://github.com/inlyne-project/inlyne
 https://github.com/charmbracelet/glow
 https://github.com/fathyb/carbonyl
 https://github.com/jqlang/jq
-https://github.com/siyuan-note/siyuan/releases
+https://github.com/siyuan-note/siyuan
 
 # === Media ===
 https://github.com/llychao/m3u8-downloader
