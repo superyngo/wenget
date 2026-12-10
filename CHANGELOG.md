@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-10
+
+- docs: adopt repo-guides 4.0.0, replacing the frozen repo-docs: `Guide: repo-guides 4.0.0` above
+  `Profile: dev` in `CONTEXT.md`; `AGENTS.md` rewritten as an index (instructions template v6)
+  with every MUST conduct rule of the dev profile pinned; build/test/lint commands and the GitHub
+  rate-limit note moved to `docs/reference/development.md`, the code style guidelines to
+  `docs/reference/code-style.md`, and the release workflow with its `docs/tmp/` sweep to
+  `docs/reference/releasing.md`, each indexed in `docs/reference/README.md`; the `docs/memo/` rule
+  and the sandboxed manual-run rule (`WENGET_ROOT`) stay as This-repo lines; no `Overrides:` line,
+  no new ADR; `CONTEXT.md` points its `docs/tmp/` row at the runbook and lists the new reference
+  files; `CLAUDE.md` stays the single line `@AGENTS.md`
+
 ### 2026-12-09
 
 - docs: agent instruction file is `AGENTS.md`; `CLAUDE.md` is the single line `@AGENTS.md` (repo-guides `docs.instruction-file`, wensdev T11)
