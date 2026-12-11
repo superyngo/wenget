@@ -4,8 +4,9 @@ Entry point for all documentation. Root-level files (`README.md`, `CHANGELOG.md`
 `LICENSE`, and the agent instruction files `AGENTS.md` / `CLAUDE.md`) stay here; everything else
 lives under `docs/`.
 
-Guide: repo-guides 4.0.0
+Guide: repo-guides 5.0.0
 Profile: dev
+VCS: git
 
 | Folder | Holds | Canonical? | Lifecycle |
 |---|---|---|---|
