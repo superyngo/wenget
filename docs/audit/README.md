@@ -6,7 +6,9 @@ Current behavior lives in [`../reference/`](../reference/README.md).
 
 ## In progress
 
-None.
+| Date | Document | Status |
+|---|---|---|
+| 2026-12-19 | [2026-12-19-full-codebase-audit.md](2026-12-19-full-codebase-audit.md) — six-dimension sweep of v4.2.1, targeting modules the 2026-11-13 audit missed (4 High, 17 Medium, 12 Low) | In progress |
 
 Findings still awaiting real-machine verification or newly opened are tracked in
 [`../plan/BACKLOG.md`](../plan/BACKLOG.md).

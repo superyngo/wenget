@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-19
+
+- docs: full codebase audit of v4.2.1, targeting modules the 2026-11-13 audit missed (`core/platform.rs` scoring, `core/store.rs`, `core/registry.rs`, `commands/{add,rename,bucket,init,info,list,search,update,config}.rs`, `installer/script.rs`, `install.sh`, `install.ps1`) plus a lighter re-check elsewhere — 4 High, 17 Medium, 12 Low; opened in `BACKLOG.md` as D-2, IN-1..IN-10, PL-1..PL-10, CM-1..CM-15 (`docs/audit/2026-12-19-full-codebase-audit.md`)
+
 ### 2026-12-17
 
 - docs: re-pin to repo-guides 5.2.0 (5.1.2 nest-only, 5.1.3 work-only, 5.2.0 new SHOULDs conduct.sync-on-touch/conduct.backup-ledger — none apply here, no new MUST, no template change)
