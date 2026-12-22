@@ -19,7 +19,7 @@ per `conduct.no-destroy`); **REASONED** means read from the code only.
   `utils/prompt.rs` (10%), `commands/config.rs` (32%), `commands/update.rs` (36%) and
   `commands/bucket.rs` (42%) are the weakest spots. CI has been red since 2026-12-10 on the
   `cargo audit` job alone (clippy/fmt/tests all pass).
-- Critical: 0. High: 4. Medium: 17. Low: 12.
+- Critical: 0. High: 6. Medium: 16. Low: 14.
 - Top 3 priorities:
   1. **PL-1/PL-2** asset scoring picks the wrong binary for a meaningful slice of the live
      bucket (musl/gnu ordering, OS-detection gaps) — installs the wrong program under the
@@ -29,21 +29,40 @@ per `conduct.no-destroy`); **REASONED** means read from the code only.
   3. **IN-1** script launchers overwrite through an existing symlink, which can destroy a
      file outside wenget's management (another package's binary, or arbitrary user data).
 - **D-2** `cargo audit` fails on 4 new advisories (`serde_json` ×3, `url`) plus 2 unmaintained
-  and 3 yanked warnings; CI has had no green run in over a week because of this one job.
+  and 4 yanked warnings; CI has had no green run in over a week because of this one job.
 
 ## Coverage limits
 
 Delegated reviewers (opus) hit account rate limits mid-review on the first pass of core/
 commands/installer; retried after revival (core, installer finished from already-gathered
-evidence) and one fresh retry (commands). All three completed. The three High/Medium claims
-checked personally against source (`PL-1`/`PL-2` scoring order, `IN-1` symlink overwrite,
-`CM-1` resolve_from_cache) matched the code exactly. Not independently re-verified beyond
-that: every Low finding, and the Windows-only PowerShell claims (no Windows sandbox available
+evidence) and one fresh retry (commands). All three completed. Only three High/Medium claims
+were checked personally against source (`PL-1`/`PL-2` scoring order, `IN-1` symlink overwrite,
+`CM-1` resolve_from_cache). Not independently re-verified beyond that: every other finding,
+including the Windows-only PowerShell claims (no Windows sandbox available
 here; CI's Windows job is green, which only proves the compiled paths, not these scenarios).
 `install.sh`/`install.ps1` and the GitHub Actions workflows got a first-ever audit pass.
 `core/preferences.rs`, `core/cache.rs`, `core/fuzzy.rs`, `core/migrate.rs`,
 `downloader/{mod,resume,segmented}.rs` were not targeted this round (covered or partly covered
 in 2026-09/2026-11 audits, and coverage is 90%+ on most of them).
+
+---
+
+## Corrections (2026-12-23)
+
+Found while planning the fixes. Totals are corrected in place; the finding texts below are left as
+written, and this table takes precedence over them.
+
+| Item | Written | Correct |
+|---|---|---|
+| Totals | 4 High, 17 Medium, 12 Low (33) | 6 High, 16 Medium, 14 Low (36) |
+| D-2 | `cargo update -p serde_json -p url`; 3 yanked | `url` also needs `--precise 2.5.9`; 4 yanked crates |
+| IN-1 | `fs::remove_file` follows a symlink | It unlinks the link; only the `fs::write` arm overwrites the target. The Bash arm fails on a dangling link |
+| IN-5 | `install.ps1` only | `commands::init::create_wenget_shim` also embeds an absolute path |
+| IN-9 | Dependabot covers only `cargo` | `github-actions` is already covered |
+| CM-2 | Not reproducible in a sandbox | Reproducible in a container or with a throwaway `HOME` |
+| CM-4 | Compare digit runs as a sequence | Would rank `1.0.0-rc.1` above `1.0.0`; prerelease suffixes must sort before the release |
+| PL-1 | Rank by package-name prefix | `codex-npm-linux-x64` shares the prefix; prefer an asset with no variant |
+| PL-9 | Strip the tag prefix | The stored version is used for tag lookups; change the display only |
 
 ---
 
@@ -468,6 +487,6 @@ in 2026-09/2026-11 audits, and coverage is 90%+ on most of them).
 - Coverage (`cargo llvm-cov`): 74.17% lines / 74.94% regions / 80.57% functions overall;
   weakest: `commands/search.rs` 8%, `utils/prompt.rs` 10%, `commands/config.rs` 32%,
   `commands/update.rs` 36%, `commands/bucket.rs` 42%.
-- `cargo audit`: 4 vulnerabilities, 2 unmaintained, 3 yanked (up from 0 new since the
+- `cargo audit`: 4 vulnerabilities, 2 unmaintained, 4 yanked (up from 0 new since the
   2026-11-13 lockfile fix — see D-2).
-- Findings: 4 High, 17 Medium, 12 Low (33 total, all new relative to prior audits).
+- Findings: 6 High, 16 Medium, 14 Low (36 total, all new relative to prior audits).

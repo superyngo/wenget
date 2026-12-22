@@ -8,7 +8,9 @@ The living backlog is [BACKLOG.md](BACKLOG.md) — undated, never frozen while w
 
 ## In progress
 
-None.
+| Date | Document | Status |
+|---|---|---|
+| 2026-12-21 | [2026-12-21-audit-fixes.md](2026-12-21-audit-fixes.md) | Approved 2026-12-23, phase 0 under way |
 
 ## Landed
 
