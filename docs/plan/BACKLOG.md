@@ -9,7 +9,6 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| D-2 | 2026-12-19 | 2026-12-19 | P1 | `cargo audit` fails (serde_json 3 advisories, url 1); CI's `audit` job has been red since 2026-12-10 with nobody re-pinning the lockfile. | `Cargo.lock`; `.github/workflows/ci.yml` audit job | S | `cargo audit` clean; a red audit job gets a BACKLOG row or fix within days, not weeks |
 | IN-1 | 2026-12-19 | 2026-12-19 | P1 | Script launchers on Unix write through an existing symlink, overwriting its target (another package's binary or arbitrary user data). | `installer::script::create_script_shim_unix` | S | `add` of a script whose command name is an existing symlink refuses or safely replaces, never writes through the link |
 | IN-2 | 2026-12-19 | 2026-12-19 | P2 | Local/script installs can replace a launcher another installed package still owns, with no check or confirmation. | `installer::local::install_local_file`; `installer::symlink::create_symlink` | S-M | Local/archive/script installs check taken command names the same way bucket/URL installs do |
 | IN-3 | 2026-12-19 | 2026-12-19 | P2 | `update`/`del`/script-uninstall use `.exists()` (follows symlinks) instead of `symlink_metadata`, so dangling launchers from dropped executables are never removed. | `installer::package::remove_obsolete_commands`; `installer/script.rs`; `commands/delete.rs` | S | Removing an obsolete command after `update`/`del` removes the dangling symlink too; test covers an executable dropped between versions |
@@ -54,6 +53,7 @@ last checked against the tree — not when it was opened.
 
 | Item | Closed by | Verifies when | Fallback |
 |---|---|---|---|
+| D-2 `cargo audit` failed on serde_json (3) and url (1), CI `audit` job red since 2026-12-10 | Lockfile bump of 2026-12-23; `cargo audit` locally: 0 vulnerabilities, 0 yanked | CI `audit` job green on `main` after the push; then move to Done | Reopen as P1 |
 | DL-2 bucket fetch failure swallowed as "All packages are up to date" (sandbox real-binary repro: 503 bucket → before `exit=0` "All packages are up to date", after `exit=1` "Could not check 1 package(s) for updates: foo"; cache kept its package) | 35c8087 | `wenget update` on ezpad with this build checks every bucket package and upgrades `oh-my-pi` past 18.12.6 | Reopen DL-2 with the ezpad output |
 
 ## Awaiting external
@@ -67,6 +67,7 @@ last checked against the tree — not when it was opened.
 | Item | Why not now | Trigger | Re-read |
 |---|---|---|---|
 | Real `~/.wenget` state after IM-5 test | State is consistent (fd 10.5.0 from bucket wenget, launcher `~/.local/bin/fd`), prior state unknown | User reports fd issues | 2026-09-23 |
+| `chrono` unmaintained (RUSTSEC-2026-0543), direct dependency | Warning only, no vulnerability; replacing it is outside the audit fixing plan | Advisory escalates | 2026-12-23 |
 | `number_prefix` unmaintained (RUSTSEC-2025-0119), pulled in by `indicatif` | Warning only, no vulnerability; needs an `indicatif` upgrade | Advisory escalates or `indicatif` bump lands | 2026-09-23 |
 
 ## Done
