@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 to 3 done; phase 4 next; one release after all fixes are done
+Status: In progress — approved 2026-12-23, phases 0 to 4 done; phase 5 next; one release after all fixes are done
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -140,6 +140,17 @@ listed, but installs read the release from GitHub first.
 5. **IN-8** Require a successful exit when detecting interpreters, and launch the one that was found.
 6. **PL-9** Clean up the displayed version only.
 7. **CM-14** Apply one exit-code rule (decision C).
+
+Outcome (2026-12-23): all nine fixed, and compared with the previous build on real packages. Beyond
+the wording above:
+
+- CM-3 also drops `custom_bin_path` while the file is broken, as an invalid value already did (LA-5).
+- PL-8: a version that GitHub answers 404 for is no longer tried through guessed links.
+- PL-7: when no copy has a readable record, the newest is still restored, since it may be the only one.
+- PL-9: `info` shows the full tag next to the version, because `add -v` needs it.
+- CM-14: `bucket add` of a known name with another URL is an error, and so is a failed `del`. The rule
+  is in the README. `search` without results stays 0.
+- IN-8 changes Windows-only launcher code, which only CI compiles.
 
 ## Phase 5: Windows installer and workflows
 
