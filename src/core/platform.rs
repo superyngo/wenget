@@ -14,6 +14,8 @@ pub enum FallbackType {
     Arch32On64,
     /// x86_64 on ARM via emulation (Rosetta 2, Windows 11)
     X64OnArm,
+    /// The asset name states no architecture, so it may not run here
+    UnknownArch,
 }
 
 impl FallbackType {
@@ -22,14 +24,25 @@ impl FallbackType {
         match self {
             FallbackType::Arch32On64 => "32-bit binary on 64-bit system",
             FallbackType::X64OnArm => "x86_64 binary via emulation (Rosetta 2 / Windows 11)",
+            FallbackType::UnknownArch => "the file name does not say which CPU it is for",
+        }
+    }
+
+    /// Score of a match through this fallback (higher = better; exact matches score ~1000)
+    fn score(&self) -> usize {
+        match self {
+            FallbackType::Arch32On64 => 300,
+            FallbackType::X64OnArm => 200,
+            FallbackType::UnknownArch => 100,
         }
     }
 
     /// Whether this fallback should require user confirmation
     pub fn requires_confirmation(&self) -> bool {
         match self {
-            FallbackType::Arch32On64 => true, // User might want 64-bit
-            FallbackType::X64OnArm => true,   // Performance impact
+            FallbackType::Arch32On64 => true,  // User might want 64-bit
+            FallbackType::X64OnArm => true,    // Performance impact
+            FallbackType::UnknownArch => true, // Might not run
         }
     }
 }
@@ -74,7 +87,7 @@ impl Os {
     /// Note: "msvc" is a compiler keyword, not an OS keyword
     pub fn keywords(&self) -> &[&str] {
         match self {
-            Os::Windows => &["windows", "win64", "win32", "pc-windows", "win"],
+            Os::Windows => &["windows", "win64", "win32", "winarm64", "pc-windows", "win"],
             Os::Linux => &["linux", "unknown-linux"],
             Os::MacOS => &["darwin", "macos", "macosx", "apple", "osx", "mac"],
             Os::FreeBSD => &["freebsd"],
@@ -129,11 +142,12 @@ impl Arch {
         }
     }
 
-    /// Get architecture keywords for matching
+    /// Get architecture keywords for matching. `win64`, `win32` and the like only count when no
+    /// other keyword matches (`win32-arm64`), see `detect_arch`.
     pub fn keywords(&self) -> &[&str] {
         match self {
-            Arch::X86_64 => &["x86_64", "x64", "amd64"],
-            Arch::I686 => &["i686", "x86", "i386", "386", "win32"],
+            Arch::X86_64 => &["x86_64", "x86-64", "x64", "amd64"],
+            Arch::I686 => &["i686", "i586", "x86", "i386", "386", "ia32"],
             Arch::Aarch64 => &["aarch64", "arm64"],
             Arch::Armv7 => &["armv7", "armhf", "armv6", "arm"],
         }
@@ -446,6 +460,7 @@ const UNSUPPORTED_ARCHS: &[&str] = &[
     "ia64",
     "loong64",
     "loongarch64",
+    "m68k",
 ];
 
 /// Operating systems wenget does not install for (matched as whole words)
@@ -626,8 +641,8 @@ impl ParsedAsset {
                 | FileExtension::UncompressedBinary
         ) {
             let arch_keywords = [
-                "x86_64", "x64", "amd64", "aarch64", "arm64", "armv7", "armhf", "i686", "i386",
-                "386",
+                "x86_64", "x86-64", "x64", "amd64", "aarch64", "arm64", "armv7", "armhf", "i686",
+                "i386", "386",
             ];
             if arch_keywords.iter().any(|kw| filename.contains(kw)) {
                 return (Some(Os::Linux), true);
@@ -642,7 +657,8 @@ impl ParsedAsset {
         // Handle special "x86" keyword first (before generic keyword matching)
         // x86 on Darwin -> x86_64 (32-bit Mac is obsolete)
         // x86 on others -> i686
-        if filename.contains("x86") && !filename.contains("x86_64") {
+        if filename.contains("x86") && !filename.contains("x86_64") && !filename.contains("x86-64")
+        {
             if let Some(os) = os {
                 return Some(Arch::resolve_x86_keyword(os));
             }
@@ -664,7 +680,15 @@ impl ParsedAsset {
             }
         }
 
-        None
+        [
+            ("win64", Arch::X86_64),
+            ("64bit", Arch::X86_64),
+            ("win32", Arch::I686),
+            ("32bit", Arch::I686),
+        ]
+        .into_iter()
+        .find(|(keyword, _)| filename.contains(keyword))
+        .map(|(_, arch)| arch)
     }
 
     /// Detect compiler/libc from filename
@@ -792,14 +816,29 @@ impl Platform {
             let fallback_ids = self.fallback_identifiers();
             for (id, fallback_type) in fallback_ids {
                 if available_platforms.contains_key(&id) {
-                    let score = match fallback_type {
-                        FallbackType::Arch32On64 => 300,
-                        FallbackType::X64OnArm => 200,
-                    };
                     matches.push(PlatformMatch {
                         platform_id: id,
+                        score: fallback_type.score(),
                         fallback_type: Some(fallback_type),
-                        score,
+                    });
+                }
+            }
+        }
+
+        // Phase 3: assets that name no architecture are filed under the OS default one, but may
+        // run here too (scripts)
+        if let (true, Some(arch)) = (matches.is_empty(), self.os.default_arch()) {
+            for id in Platform::new(self.os, arch).possible_identifiers() {
+                let unknown_arch = available_platforms.get(&id).is_some_and(|binaries| {
+                    binaries
+                        .iter()
+                        .all(|b| ParsedAsset::from_filename(&b.asset_name).arch.is_none())
+                });
+                if unknown_arch {
+                    matches.push(PlatformMatch {
+                        platform_id: id,
+                        fallback_type: Some(FallbackType::UnknownArch),
+                        score: FallbackType::UnknownArch.score(),
                     });
                 }
             }
@@ -1132,14 +1171,16 @@ impl BinarySelector {
                     return None;
                 }
 
-                // Fall back to OS default arch; an OS without one (FreeBSD)
-                // requires an explicit arch
+                // File it under the OS default arch only (lower score than explicit); an OS
+                // without one (FreeBSD) requires an explicit arch. Other architectures reach
+                // it through `FallbackType::UnknownArch`. On macOS it is a universal or an
+                // Intel build, so it belongs to both.
                 let default_arch = platform.os.default_arch()?;
                 if platform.arch == default_arch {
-                    // Use default architecture (lower score than explicit)
                     score += 25;
+                } else if platform.os != Os::MacOS {
+                    return None;
                 }
-                // If platform arch doesn't match default, still allow but no arch bonus
             }
         }
 
@@ -2133,6 +2174,64 @@ mod tests {
             platforms_of("tool_macosx_11_0_arm64.tar.gz"),
             ["macos-aarch64"]
         );
+    }
+
+    /// PL-4
+    #[test]
+    fn test_arch_names_and_assets_without_one() {
+        for (name, want) in [
+            ("jq-win64.exe", "windows-x86_64"),
+            ("tool-linux-x86-64.tar.gz", "linux-x86_64"),
+            ("tool-x86-64.tar.gz", "linux-x86_64"),
+            ("tool-win-ia32.zip", "windows-i686"),
+            ("tool-win-64bit-build1.zip", "windows-x86_64"),
+            ("tool-win-32bit-build1.zip", "windows-i686"),
+            ("tool-win32-arm64.zip", "windows-aarch64"),
+            ("tool-winarm64.zip", "windows-aarch64"),
+            ("btop-i586-unknown-linux-musl.tar.gz", "linux-i686-musl"),
+            // No architecture: the default of the OS only
+            ("tool-linux.tar.gz", "linux-x86_64"),
+            ("tool.exe", "windows-x86_64"),
+        ] {
+            assert_eq!(platforms_of(name), [want], "{name}");
+        }
+        assert!(platforms_of("btop-m68k-unknown-linux-musl.tar.gz").is_empty());
+        for name in ["tool-macos.zip", "tool_Darwin_all.tar.gz"] {
+            assert_eq!(platforms_of(name), ["macos-aarch64", "macos-x86_64"]);
+        }
+    }
+
+    /// PL-4: elsewhere such an asset needs a confirmation
+    #[test]
+    fn test_asset_without_arch_is_a_fallback_elsewhere() {
+        let available = |assets: &[&str]| {
+            let list = assets
+                .iter()
+                .map(|a| crate::core::manifest::PlatformBinary {
+                    url: String::new(),
+                    size: 0,
+                    checksum: None,
+                    asset_name: a.to_string(),
+                })
+                .collect();
+            HashMap::from([("linux-x86_64".to_string(), list)])
+        };
+        let arm = Platform::new(Os::Linux, Arch::Aarch64);
+        let m = arm.find_best_match(&available(&["wappman-linux-v1.0.6.tar.gz"]));
+        assert_eq!(m.len(), 1);
+        assert_eq!(m[0].platform_id, "linux-x86_64");
+        assert_eq!(m[0].fallback_type, Some(FallbackType::UnknownArch));
+        assert!(m[0].fallback_type.unwrap().requires_confirmation());
+
+        for assets in [
+            &["tool-linux-x64.tar.gz"][..],
+            &["tool-linux", "t-linux-x64"],
+        ] {
+            assert!(arm.find_best_match(&available(assets)).is_empty());
+        }
+        let native = Platform::new(Os::Linux, Arch::X86_64);
+        let m = native.find_best_match(&available(&["wappman-linux-v1.0.6.tar.gz"]));
+        assert_eq!(m[0].fallback_type, None);
     }
 
     /// Every asset in the latest release of every bucket package (2026-12-23) and the platforms

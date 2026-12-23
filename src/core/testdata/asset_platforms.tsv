@@ -13,14 +13,14 @@ FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-gpl.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-lgpl.tar.xz	linux-aarch64
-FFmpeg-Builds	ffmpeg-master-latest-win64-gpl-shared.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-master-latest-win64-gpl.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl-shared.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl-shared.zip	
-FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl.zip	
-FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl-shared.zip	
-FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl.zip	
+FFmpeg-Builds	ffmpeg-master-latest-win64-gpl-shared.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-gpl.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl-shared.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl-shared.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl-shared.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl.zip	windows-aarch64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz	linux-x86_64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz	linux-x86_64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz	linux-x86_64
@@ -29,14 +29,14 @@ FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz	linux-aarch64
-FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip	
-FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip	
-FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip	
-FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip	
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-8.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-8.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip	windows-aarch64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz	linux-x86_64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz	linux-x86_64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz	linux-x86_64
@@ -45,14 +45,14 @@ FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz	linux-aarch64
 FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz	linux-aarch64
-FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
-FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip	
-FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip	
-FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip	
-FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip	
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-9.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-9.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip	windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip	windows-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip	windows-aarch64
 Komac	SHA256SUMS	
 Komac	komac-2.17.2-1.aarch64.rpm	
 Komac	komac-2.17.2-1.x86_64.rpm	
@@ -89,7 +89,7 @@ Termix	termix_linux_aarch64_flatpak.flatpak	linux-aarch64
 Termix	termix_linux_arm64_appimage.AppImage	
 Termix	termix_linux_arm64_deb.deb	
 Termix	termix_linux_arm64_portable.tar.gz	linux-aarch64
-Termix	termix_linux_flatpak.flatpak	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+Termix	termix_linux_flatpak.flatpak	linux-x86_64
 Termix	termix_linux_x64_appimage.AppImage	
 Termix	termix_linux_x64_deb.deb	
 Termix	termix_linux_x64_full_appimage.AppImage	
@@ -204,8 +204,8 @@ antigravity-cli	agy_cli_mac_x64.tar.gz	macos-x86_64
 antigravity-cli	agy_cli_windows_arm64.zip	windows-aarch64
 antigravity-cli	agy_cli_windows_x64.zip	windows-x86_64
 aria2	aria2-1.37.0-aarch64-linux-android-build1.zip	
-aria2	aria2-1.37.0-win-32bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
-aria2	aria2-1.37.0-win-64bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
+aria2	aria2-1.37.0-win-32bit-build1.zip	windows-i686
+aria2	aria2-1.37.0-win-64bit-build1.zip	windows-x86_64
 aria2	aria2-1.37.0.tar.bz2	
 aria2	aria2-1.37.0.tar.gz	
 aria2	aria2-1.37.0.tar.xz	
@@ -304,9 +304,9 @@ bottom	manpage.tar.gz
 btop	btop-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
 btop	btop-arm-unknown-linux-musleabi.tar.gz	linux-armv7-musl
 btop	btop-armv7-unknown-linux-musleabi.tar.gz	linux-armv7-musl
-btop	btop-i586-unknown-linux-musl.tar.gz	linux-aarch64-musl,linux-armv7-musl,linux-i686-musl,linux-x86_64-musl
+btop	btop-i586-unknown-linux-musl.tar.gz	linux-i686-musl
 btop	btop-i686-unknown-linux-musl.tar.gz	linux-i686-musl
-btop	btop-m68k-unknown-linux-musl.tar.gz	linux-aarch64-musl,linux-armv7-musl,linux-i686-musl,linux-x86_64-musl
+btop	btop-m68k-unknown-linux-musl.tar.gz	
 btop	btop-mips64-unknown-linux-musl.tar.gz	
 btop	btop-powerpc64-unknown-linux-musl.tar.gz	
 btop	btop-riscv64-unknown-linux-musl.tar.gz	
@@ -738,7 +738,7 @@ codex	codex-symbols-x86_64-apple-darwin.tar.gz	macos-x86_64
 codex	codex-symbols-x86_64-pc-windows-msvc.tar.gz	windows-x86_64-msvc
 codex	codex-symbols-x86_64-unknown-linux-musl-app-server.tar.gz	linux-x86_64-musl
 codex	codex-symbols-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
-codex	codex-windows-sandbox-service	windows-aarch64,windows-i686,windows-x86_64
+codex	codex-windows-sandbox-service	windows-x86_64
 codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
 codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
 codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
@@ -747,7 +747,7 @@ codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe	windows-x86_64-ms
 codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
 codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
 codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.zst	
-codex	codex-windows-sandbox-setup	windows-aarch64,windows-i686,windows-x86_64
+codex	codex-windows-sandbox-setup	windows-x86_64
 codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
 codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
 codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
@@ -1136,9 +1136,9 @@ fd	fd_10.5.2_armhf.deb
 fd	fd_10.5.2_i686.deb	
 fnm	fnm-arm32.zip	
 fnm	fnm-arm64.zip	
-fnm	fnm-linux.zip	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+fnm	fnm-linux.zip	linux-x86_64
 fnm	fnm-macos.zip	macos-aarch64,macos-x86_64
-fnm	fnm-windows.zip	windows-aarch64,windows-i686,windows-x86_64
+fnm	fnm-windows.zip	windows-x86_64
 fresh	fresh-editor-0.5.13-1.aarch64.rpm	
 fresh	fresh-editor-0.5.13-1.aarch64.rpm.sha256	
 fresh	fresh-editor-0.5.13-1.x86_64.rpm	
@@ -1378,7 +1378,7 @@ jq	jq-linux64	linux-x86_64
 jq	jq-macos-amd64	macos-x86_64
 jq	jq-macos-arm64	macos-aarch64
 jq	jq-osx-amd64	macos-x86_64
-jq	jq-win64.exe	windows-aarch64,windows-i686,windows-x86_64
+jq	jq-win64.exe	windows-x86_64
 jq	jq-windows-amd64.exe	windows-x86_64
 jq	jq-windows-arm64.exe	windows-aarch64
 jq	jq-windows-i386.exe	windows-i686
@@ -1389,15 +1389,15 @@ kube-linter	kube-linter-darwin.tar.gz	macos-aarch64,macos-x86_64
 kube-linter	kube-linter-darwin_arm64	macos-aarch64
 kube-linter	kube-linter-darwin_arm64.sigstore.json	
 kube-linter	kube-linter-darwin_arm64.tar.gz	macos-aarch64
-kube-linter	kube-linter-linux	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+kube-linter	kube-linter-linux	linux-x86_64
 kube-linter	kube-linter-linux.sigstore.json	
-kube-linter	kube-linter-linux.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+kube-linter	kube-linter-linux.tar.gz	linux-x86_64
 kube-linter	kube-linter-linux_arm64	linux-aarch64
 kube-linter	kube-linter-linux_arm64.sigstore.json	
 kube-linter	kube-linter-linux_arm64.tar.gz	linux-aarch64
-kube-linter	kube-linter-windows.tar.gz	windows-aarch64,windows-i686,windows-x86_64
+kube-linter	kube-linter-windows.tar.gz	windows-x86_64
 kube-linter	kube-linter-windows_arm64.tar.gz	windows-aarch64
-kube-linter	kube-linter.exe	windows-aarch64,windows-i686,windows-x86_64
+kube-linter	kube-linter.exe	windows-x86_64
 kube-linter	kube-linter.exe.sigstore.json	
 kube-linter	kube-linter_arm64.exe	windows-aarch64
 kube-linter	kube-linter_arm64.exe.sigstore.json	
@@ -1528,7 +1528,7 @@ neovim	nvim-wasm-emscripten.zip
 neovim	nvim-win-arm64.msi	
 neovim	nvim-win-arm64.zip	windows-aarch64
 neovim	nvim-win64.msi	
-neovim	nvim-win64.zip	windows-aarch64,windows-i686,windows-x86_64
+neovim	nvim-win64.zip	windows-x86_64
 nexus-terminal	Nexus-Terminal-Portable-v0.9.26-windows-x64.zip	windows-x86_64
 nexus-terminal	Nexus-Terminal-Setup-v0.9.26-windows-x64.exe	windows-x86_64
 nexus-terminal	checksums-sha256.txt	
@@ -1892,7 +1892,7 @@ ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
 ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz.sha256	
 ripgrep	ripgrep_16.0.0-1_amd64.deb	
 ripgrep	ripgrep_16.0.0-1_amd64.deb.sha256	
-rsync-win	rsync-win.zip	windows-aarch64,windows-i686,windows-x86_64
+rsync-win	rsync-win.zip	windows-x86_64
 rustdesk	rustdesk-1.5.5-0-x86_64.pkg.tar.zst	
 rustdesk	rustdesk-1.5.5-0.aarch64-suse.rpm	
 rustdesk	rustdesk-1.5.5-0.aarch64.rpm	
@@ -1947,8 +1947,8 @@ scrcpy	scrcpy-macos-aarch64-v5.2.tar.gz	macos-aarch64
 scrcpy	scrcpy-macos-x86_64-v5.2.tar.gz	macos-x86_64
 scrcpy	scrcpy-server-v5.2	
 scrcpy	scrcpy-win32-v5.2.zip	windows-i686
-scrcpy	scrcpy-win64-v5.2.zip	windows-aarch64,windows-i686,windows-x86_64
-scrcpy	scrcpy-winarm64-v5.2.zip	
+scrcpy	scrcpy-win64-v5.2.zip	windows-x86_64
+scrcpy	scrcpy-winarm64-v5.2.zip	windows-aarch64
 siyuan	SHA256SUMS.txt	
 siyuan	siyuan-3.9.0-linux-arm64.AppImage	
 siyuan	siyuan-3.9.0-linux-arm64.deb	
@@ -1957,11 +1957,11 @@ siyuan	siyuan-3.9.0-linux-arm64.tar.gz	linux-aarch64
 siyuan	siyuan-3.9.0-linux.AppImage	
 siyuan	siyuan-3.9.0-linux.deb	
 siyuan	siyuan-3.9.0-linux.rpm	
-siyuan	siyuan-3.9.0-linux.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+siyuan	siyuan-3.9.0-linux.tar.gz	linux-x86_64
 siyuan	siyuan-3.9.0-mac-arm64.dmg	
 siyuan	siyuan-3.9.0-mac.dmg	
 siyuan	siyuan-3.9.0-win-arm64.exe	windows-aarch64
-siyuan	siyuan-3.9.0-win.exe	windows-aarch64,windows-i686,windows-x86_64
+siyuan	siyuan-3.9.0-win.exe	windows-x86_64
 siyuan	siyuan-3.9.0.apk	
 smartmontools	smartmontools-7.5.dmg	
 smartmontools	smartmontools-7.5.dmg.asc	
@@ -2023,7 +2023,7 @@ television	tv-0.15.9-x86_64-unknown-linux-musl.deb.sha256
 television	tv-0.15.9-x86_64-unknown-linux-musl.sha256	
 television	tv-0.15.9-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
 terminal	GroupPolicyTemplates_1.25.3551.0.zip	
-terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	windows-aarch64,windows-i686,windows-x86_64
+terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	windows-x86_64
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip	
@@ -2139,7 +2139,7 @@ uv	uv-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
 uv	uv-x86_64-unknown-linux-gnu.tar.gz.sha256	
 uv	uv-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
 uv	uv-x86_64-unknown-linux-musl.tar.gz.sha256	
-wappman	wappman-linux-v1.0.6.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+wappman	wappman-linux-v1.0.6.tar.gz	linux-x86_64
 wappman	wappman-linux-v1.0.6.tar.gz.sha256	
 waveterm	Wave-darwin-arm64-0.14.5.dmg	
 waveterm	Wave-darwin-arm64-0.14.5.zip	macos-aarch64

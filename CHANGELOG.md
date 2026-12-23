@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(platform): `win64`, `ia32`, `x86-64` and similar names select the right architecture; a Windows or Linux asset that names none is no longer installed on other CPUs without asking (audit PL-4)
 - fix(platform): assets named `macosx` are filed as macOS, not Linux (audit PL-5)
 - fix(platform): Android, iOS, OpenBSD, NetBSD, Solaris, illumos, OmniOS and Haiku builds are no longer offered or installed on Linux (audit PL-2)
 - test: golden fixture of the platforms every bucket asset is filed under

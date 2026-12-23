@@ -46,11 +46,11 @@ Implementation: `BinarySelector::score_parsed`.
 | Order | Rule | Implementation |
 |------|------|---------|
 | G1 | **Filename blocklist**: dropped if the filename contains any of `source`, `.deb`, `.rpm`, `.apk`, `.dmg`, `.pkg`, `.msi`, `.sha256`, `.sha512`, `.asc`, `.sig`, `checksums`, `checksum`, `.txt`, `.md` | `BinarySelector::should_exclude` |
-| G2 | **Unsupported architecture**: dropped if the filename contains any keyword of the `UNSUPPORTED_ARCHS` constant: s390x/s390, ppc64/ppc64le/ppc/powerpc/powerpc64/powerpc64le, riscv64/riscv32/riscv, mips/mips64/mipsel/mips64el, sparc64/sparc, alpha, sh4, hppa, ia64, loong64/loongarch64 | `ParsedAsset::contains_unsupported_arch` + `UNSUPPORTED_ARCHS` constant |
+| G2 | **Unsupported architecture**: dropped if the filename contains any keyword of the `UNSUPPORTED_ARCHS` constant: s390x/s390, ppc64/ppc64le/ppc/powerpc/powerpc64/powerpc64le, riscv64/riscv32/riscv, mips/mips64/mipsel/mips64el, sparc64/sparc, alpha, sh4, hppa, ia64, loong64/loongarch64, m68k | `ParsedAsset::contains_unsupported_arch` + `UNSUPPORTED_ARCHS` constant |
 | G3 | **Unsupported extension**: dropped if `FileExtension::from_filename` returns `Unsupported` (supported list in 1.3) | `FileExtension::from_filename` |
 | G4 | **OS must match**: no OS detected, or detected OS ≠ target OS → dropped | `score_parsed` OS matching |
 | G5 | **Explicit arch mismatch**: an explicit arch is detected and ≠ target arch → dropped | `score_parsed` arch matching |
-| G6 | **No arch detected**: (a) filename contains an "unknown arch pattern" (word-boundary match on `powerpc/ppc/riscv/mips/sparc/s390/alpha/sh4/hppa/ia64/loong`) → dropped; (b) the OS has no default arch (FreeBSD) → dropped | `ParsedAsset::contains_unknown_arch_pattern` + `Os::default_arch` |
+| G6 | **No arch detected**: (a) filename contains an "unknown arch pattern" (word-boundary match on `powerpc/ppc/riscv/mips/sparc/s390/alpha/sh4/hppa/ia64/loong`) → dropped; (b) the OS has no default arch (FreeBSD) → dropped; (c) Windows/Linux: the target is not the OS default arch → dropped (still reachable through the `UnknownArch` fallback, 2.2). macOS keeps such assets for both architectures: they are universal or Intel builds | `ParsedAsset::contains_unknown_arch_pattern` + `Os::default_arch` |
 
 ### 1.2 Scoring (additive, order-independent; higher total wins)
 
@@ -79,23 +79,24 @@ Implementation: `BinarySelector::score_parsed`.
 #### OS detection (`ParsedAsset::detect_os`, in order)
 0. **Unsupported OS** (`UNSUPPORTED_OSES`, whole words): `android androideabi ios openbsd netbsd dragonfly dragonflybsd solaris sunos illumos omnios haiku` → OS unknown (dropped by G4), even next to a supported one (`aarch64-linux-android`). As the **first** word it may be the program's name: rule 1 still applies, rules 2-5 do not.
 1. Explicit OS keywords, **checked in the fixed order [MacOS, FreeBSD, Linux, Windows]** ("darwin" contains the substring "win", so historically macOS had to come before Windows; the current word-boundary matching in `ParsedAsset::contains_keyword` also prevents such substring false positives, and the order is kept for determinism):
-   - Windows: `windows win64 win32 pc-windows win`
+   - Windows: `windows win64 win32 winarm64 pc-windows win`
    - Linux: `linux unknown-linux`
    - macOS: `darwin macos macosx apple osx mac`
    - FreeBSD: `freebsd`
 2. Linux distribution names → Linux: `ubuntu debian fedora centos alpine opensuse suse gentoo manjaro archlinux`
 3. Arch Linux naming convention → Linux: filename contains `_arch-`/`-arch-` or ends with `_arch`/`-arch`
 4. `.exe` extension → Windows
-5. `.tar.gz`/`.tar.xz`/`.tar.bz2`/bare binary **and** the filename contains an arch keyword (x86_64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
+5. `.tar.gz`/`.tar.xz`/`.tar.bz2`/bare binary **and** the filename contains an arch keyword (x86_64/x86-64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
 6. None of the above → OS unknown (dropped by G4)
 
 #### Arch detection (`ParsedAsset::detect_arch`, in order)
-1. **`x86` special case first** (filename contains `x86` but not `x86_64`): macOS → x86_64 (32-bit Mac is obsolete); other/unknown OS → i686. See `Arch::resolve_x86_keyword`
+1. **`x86` special case first** (filename contains `x86` but not `x86_64`/`x86-64`): macOS → x86_64 (32-bit Mac is obsolete); other/unknown OS → i686. See `Arch::resolve_x86_keyword`
 2. Match keywords in the order [X86_64, Aarch64, Armv7, I686] (skipping `x86`):
-   - X86_64: `x86_64 x64 amd64`
+   - X86_64: `x86_64 x86-64 x64 amd64`
    - Aarch64: `aarch64 arm64`
    - Armv7: `armv7 armhf armv6 arm`
-   - I686: `i686 x86 i386 386 win32`
+   - I686: `i686 i586 x86 i386 386 ia32`
+3. Only when nothing matched (so `win32-arm64` stays Aarch64): `win64`/`64bit` → X86_64, `win32`/`32bit` → I686
 
 #### Compiler/libc detection (`ParsedAsset::detect_compiler`, in the order [Musl, Msvc, Gnu])
 - Musl: `musl`; Msvc: `msvc`; Gnu: `gnu glibc`
@@ -129,10 +130,14 @@ otherwise Glibc):
 | Windows x86_64 | `windows-i686`, `windows-i686-msvc`, `windows-i686-gnu` | Arch32On64 | 300 | ✅ |
 | Windows aarch64 | `windows-x86_64`, `windows-x86_64-msvc`, `windows-i686` | X64OnArm | 200 | ✅ |
 
+3. **Phase 3, no architecture stated** (only when Phases 1 and 2 find nothing): the identifiers of
+   the OS default arch, if every binary there names no architecture (`FallbackType::UnknownArch`,
+   score 100, needs confirmation). A shell-script package stays installable on ARM Linux this way.
+
 Whether confirmation is needed: see `FallbackType::requires_confirmation`. Results are sorted by
 score, highest first.
 
-> Note: `FallbackType` has only two variants, `Arch32On64` and `X64OnArm`; libc / compiler variants
+> Note: `FallbackType` has three variants, `Arch32On64`, `X64OnArm` and `UnknownArch`; libc / compiler variants
 > never use fallback and are always matched exactly in Phase 1.
 
 ### 2.3 User override (`Platform::match_override`, the `-p/--platform` flag or the `preferred_platform` setting)
