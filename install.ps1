@@ -1,6 +1,8 @@
 #!/usr/bin/env pwsh
 # wenget Remote Installation Script for Windows
 # Usage: irm https://raw.githubusercontent.com/superyngo/wenget/main/install.ps1 | iex
+#
+# Errors use `throw`: under `iex`, `exit` would close the user's window.
 
 param(
     [switch]$Uninstall
@@ -11,7 +13,6 @@ $ErrorActionPreference = "Stop"
 # Colors
 function Write-Success { Write-Host $args -ForegroundColor Green }
 function Write-Info { Write-Host $args -ForegroundColor Cyan }
-function Write-Error { Write-Host $args -ForegroundColor Red }
 function Write-Warning { Write-Host $args -ForegroundColor Yellow }
 
 # Configuration
@@ -59,8 +60,7 @@ function Get-LatestRelease {
 
         return $release
     } catch {
-        Write-Error "Failed to fetch release information: $_"
-        exit 1
+        throw "Failed to fetch release information: $_"
     }
 }
 
@@ -87,7 +87,9 @@ function New-Shim {
 
     # Create shim (.cmd file that calls the exe)
     $shimPath = "$BIN_DIR\$APP_NAME.cmd"
-    $shimContent = "@echo off`r`n`"$BIN_PATH`" %*`r`n"
+    # Relative to the shim: cmd cannot read a non-ASCII user name from the file
+    if ($SYSTEM_INSTALL) { $target = "..\apps\wenget" } else { $target = "..\..\.wenget\apps\wenget" }
+    $shimContent = "@echo off`r`n`"%~dp0$target\$APP_NAME.exe`" %*`r`n"
     Set-Content -Path $shimPath -Value $shimContent -Encoding ASCII
 
     Write-Success "Shim created: $shimPath -> $BIN_PATH"
@@ -114,12 +116,9 @@ function Install-wenget {
     $asset = $release.assets | Where-Object { $_.name -eq $assetName }
 
     if (-not $asset) {
-        Write-Error "Could not find Windows release asset"
         Write-Info "Available assets:"
         $release.assets | ForEach-Object { Write-Info "  - $($_.name)" }
-        Write-Info ""
-        Write-Info "Looking for: $assetName"
-        exit 1
+        throw "Could not find Windows release asset: $assetName"
     }
 
     $downloadUrl = $asset.browser_download_url
@@ -136,8 +135,7 @@ function Install-wenget {
 
     $sumsAsset = $release.assets | Where-Object { $_.name -eq "SHA256SUMS" }
     if (-not $sumsAsset) {
-        Write-Error "Release has no SHA256SUMS; refusing to install an unverified binary"
-        exit 1
+        throw "Release has no SHA256SUMS; refusing to install an unverified binary"
     }
 
     # Download to a temp file and verify it before it replaces anything
@@ -152,8 +150,7 @@ function Install-wenget {
     } catch {
         $ProgressPreference = 'Continue'
         Remove-Item $tempPath -Force -ErrorAction SilentlyContinue
-        Write-Error "Download failed: $_"
-        exit 1
+        throw "Download failed: $_"
     }
 
     $expected = $null
@@ -164,8 +161,7 @@ function Install-wenget {
     $actual = (Get-FileHash -Path $tempPath -Algorithm SHA256).Hash
     if (-not $expected -or $actual -ne $expected) {
         Remove-Item $tempPath -Force -ErrorAction SilentlyContinue
-        Write-Error "Checksum mismatch for $assetName (expected $expected, got $actual)"
-        exit 1
+        throw "Checksum mismatch for $assetName (expected $expected, got $actual)"
     }
     Write-Success "Checksum verified"
 
@@ -185,8 +181,9 @@ function Install-wenget {
 
     try {
         & $BIN_PATH init --yes
+        if ($LASTEXITCODE -ne 0) { throw "exit code $LASTEXITCODE" }
     } catch {
-        Write-Warning "Failed to run wenget init. You can run it manually later."
+        Write-Warning "wenget is installed, but wenget init failed ($_). You can run it manually later."
         Write-Info "  Run: wenget init"
     }
 
@@ -211,9 +208,10 @@ function Uninstall-wenget {
         Write-Info "Running wenget self-deletion..."
         try {
             & $BIN_PATH del self --yes
+            if ($LASTEXITCODE -ne 0) { throw "exit code $LASTEXITCODE" }
             Write-Success "wenget uninstalled successfully!"
         } catch {
-            Write-Warning "wenget self-deletion failed. Performing manual cleanup..."
+            Write-Warning "wenget self-deletion failed ($_). Performing manual cleanup..."
 
             # Remove shim
             $shimPath = "$BIN_DIR\$APP_NAME.cmd"
@@ -224,7 +222,7 @@ function Uninstall-wenget {
 
             # Remove binary
             Write-Info "Removing binary..."
-            Remove-Item $BIN_PATH -Force -ErrorAction SilentlyContinue
+            Remove-Item $BIN_PATH -Force
             Write-Success "Binary removed"
 
             # Remove installation directory if empty

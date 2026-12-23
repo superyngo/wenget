@@ -333,15 +333,15 @@ pub fn run(yes: bool) -> Result<()> {
     Ok(())
 }
 
-/// Create wenget shim with absolute path (Windows)
+/// Create wenget shim (Windows)
+///
+/// Relative like package shims: cmd cannot read a non-ASCII user name from the file. Only a
+/// target on another drive needs an absolute path.
 #[cfg(windows)]
 fn create_wenget_shim(target: &Path, shim: &Path) -> Result<()> {
     use std::fs;
 
     log::debug!("Creating wenget shim: {}", shim.display());
-
-    // Use absolute path in shim to avoid relative path issues
-    let shim_content = format!("@echo off\r\n\"{}\" %*\r\n", target.display());
 
     // Create parent directory
     if let Some(parent) = shim.parent() {
@@ -354,7 +354,14 @@ fn create_wenget_shim(target: &Path, shim: &Path) -> Result<()> {
             .with_context(|| format!("Failed to remove existing shim: {}", shim.display()))?;
     }
 
-    // Write shim file
+    let same_drive = shim
+        .parent()
+        .and_then(|dir| pathdiff::diff_paths(target, dir))
+        .is_some_and(|relative| relative.is_relative());
+    if same_drive {
+        return crate::installer::shim::create_shim(target, shim, "wenget");
+    }
+    let shim_content = format!("@echo off\r\n\"{}\" %*\r\n", target.display());
     fs::write(shim, shim_content)
         .with_context(|| format!("Failed to create shim: {}", shim.display()))?;
 
@@ -819,5 +826,36 @@ mod tests {
         symlink(tmp.path().join("gone"), &link).unwrap();
         link_wenget_executable(&exe, &link);
         assert_eq!(fs::read_link(&link).unwrap(), exe);
+    }
+}
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use super::*;
+
+    /// IN-5: the user name is not in the shim, so its encoding cannot matter
+    #[test]
+    fn wenget_shim_works_under_a_non_ascii_profile() {
+        let tmp = tempfile::TempDir::new().unwrap();
+        let home = tmp.path().join("Zoë 王");
+        let exe = home.join(r".wenget\apps\wenget\wenget.exe");
+        let shim = home.join(r".local\bin\wenget.cmd");
+        std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
+        std::fs::copy(env::var("ComSpec").unwrap(), &exe).unwrap();
+
+        create_wenget_shim(&exe, &shim).unwrap();
+        assert!(std::fs::read(&shim).unwrap().is_ascii());
+        let out = std::process::Command::new(&shim)
+            .args(["/c", "echo", "it-works"])
+            .output()
+            .unwrap();
+        assert!(
+            String::from_utf8_lossy(&out.stdout).contains("it-works"),
+            "{out:?}"
+        );
+
+        create_wenget_shim(Path::new(r"Q:\tools\wenget.exe"), &shim).unwrap();
+        let text = std::fs::read_to_string(&shim).unwrap();
+        assert!(text.contains("\"Q:\\tools\\wenget.exe\""), "{text}");
     }
 }
