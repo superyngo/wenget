@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 to 5 done; phase 6 (release) next, waiting for the owner; one release after all fixes are done
+Status: Shipped (2026-12-23)
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -185,6 +185,15 @@ do not reach bucket users until a release ships and the manifest is regenerated.
    `merge_manifests` replaces each refetched package whole. A package whose fetch fails keeps its
    old entry, so check the run log for failures.
 3. Check `fzf`, `glow`, `neovim` and `codex` against the live bucket, then close the BACKLOG rows.
+
+Outcome (2026-12-23): v4.2.2 released and the bucket regenerated with it.
+
+- The published macOS build updated itself from v4.2.1 with a verified checksum. On Linux aarch64,
+  `install.sh`, `add fzf glow neovim codex`, `update` and `repair --force` worked against the live bucket.
+- The manifest was previewed first. No package disappeared; 13 lost platforms, all wrong matches
+  (64-bit files listed for other CPUs, flatpaks, snaps, Android) or files upstream dropped.
+- The publish gate and the winget submission ran with the reduced permissions (IN-9).
+- Still open: IN-10 for a manual release run; PL-12 and BK-1 were found during these checks.
 
 ## Decisions (approved 2026-12-23: the recommended column)
 

@@ -6,9 +6,7 @@ Current behavior lives in [`../reference/`](../reference/README.md).
 
 ## In progress
 
-| Date | Document | Status |
-|---|---|---|
-| 2026-12-19 | [2026-12-19-full-codebase-audit.md](2026-12-19-full-codebase-audit.md) — six-dimension sweep of v4.2.1, targeting modules the 2026-11-13 audit missed (6 High, 16 Medium, 14 Low) | In progress |
+None.
 
 Findings still awaiting real-machine verification or newly opened are tracked in
 [`../plan/BACKLOG.md`](../plan/BACKLOG.md).
@@ -17,6 +15,7 @@ Findings still awaiting real-machine verification or newly opened are tracked in
 
 | Date | Document | Status |
 |---|---|---|
+| 2026-12-19 | [2026-12-19-full-codebase-audit.md](2026-12-19-full-codebase-audit.md) — six-dimension sweep of v4.2.1, targeting modules the 2026-11-13 audit missed (6 High, 16 Medium, 14 Low) | Resolved (2026-12-23) |
 | 2026-11-13 | [2026-11-13-full-codebase-audit.md](2026-11-13-full-codebase-audit.md) — six-dimension sweep of v4.1.0 (1 High, 6 Medium; partial coverage) | Resolved (2026-11-14) |
 | 2026-10-01 | [2026-10-01-documentation-audit.md](2026-10-01-documentation-audit.md) — docs vs code after the downloader resume / segmented work (8 findings, 1 High; opened DL-1) | Resolved (2026-10-01) |
 | 2026-09-29 | [2026-09-29-prompt-audit.md](2026-09-29-prompt-audit.md) — agent instruction files for dated prompting, stale facts, and conflicts (5 findings: 1 High flag, 2 Medium) | Resolved (2026-09-29) |

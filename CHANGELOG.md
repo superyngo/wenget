@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-23
+
+- docs: close the 2026-12-19 audit and its plan after the v4.2.2 release; open PL-12 and BK-1
+
 ## [4.2.2] - 2026-12-23
 
 ### 2026-12-23

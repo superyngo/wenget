@@ -18,6 +18,8 @@ last checked against the tree — not when it was opened.
 | LA-3 | 2026-12-23 | 2026-12-23 | P3 | `bucket add` and `bucket del` delete the whole manifest cache, so the last good copy of another bucket that is down is lost. | `commands::bucket::run_add`, `run_del` call `Config::invalidate_cache` | S | With bucket `a` unreachable, `bucket add b` still leaves the packages of `a` searchable |
 | LA-4 | 2026-12-23 | 2026-12-23 | P3 | REASONED: bare `update` compares only the first installed variant of a repo, so if variants are at different versions (one failed to update) the older one can be reported up to date. | `commands::update::prepare_upgrade_jobs` (`variants[0]`) | S | With `x` current and `x::v` outdated, `update` upgrades `x::v` whatever the record order |
 | PL-11 | 2026-12-23 | 2026-12-23 | P3 | Zip assets whose name has no separate OS word are never offered: `Microsoft.WindowsTerminal_*_x64.zip` (so `terminal` has no installable asset), `fnm-arm64.zip`, `DBX_*_x64-portable.zip`. | `core::platform::ParsedAsset::detect_os` | S | `terminal` offers its x64, x86 and arm64 zips on Windows; the golden diff shows no wrong OS |
+| PL-12 | 2026-12-23 | 2026-12-23 | P3 | `add codex -y` installs every variant: 11 packages, and two archives that hold only debug symbols fail, so the command exits 1. Seen with v4.2.2 on Linux aarch64. | variant selection under `--yes` in `commands::add`; `core::platform` for `*-symbols-*` assets | S | `add codex -y` installs `codex` and exits 0 |
+| BK-1 | 2026-12-23 | 2026-12-23 | P3 | The bucket lists `superyngo/wenfo` and `superyngo/bkp`, which are private: other users cannot download them, and the manifest workflow cannot refresh them. | `bucket/sources_repos.txt`; `bucket/manifest.json` | S | Both repos are public, or neither is in the manifest |
 | LA-6 | 2026-12-23 | 2026-12-23 | P3 | REASONED: with `custom_bin_path` on another drive than wenget's data, package launchers on Windows are broken: they join `%~dp0` with an absolute path. `init` handles this case for `wenget.cmd`. | `installer::shim::create_shim`, `installer::script::create_script_launcher`; recognition in `installer::launcher::points_into_apps` | S | A package installed with the bin directory on another drive runs, and `update` and `del` still recognize its launcher |
 | IN-11 | 2026-12-23 | 2026-12-23 | P3 | REASONED: `install.ps1` under `irm \| iex` leaves its functions (`Write-Warning` replaces the built-in one) and `$ErrorActionPreference = "Stop"` in the user's session. | `install.ps1` | S | After the one-liner, `$ErrorActionPreference` and `Write-Warning` are unchanged |
 | RP-1 | 2026-12-23 | 2026-12-23 | P3 | `repair` reports `apps/wenget`, where the installers put wenget itself, as an untracked app directory and suggests `wenget add wenget`. | `commands::repair::print_installed_findings` | S | `repair` after `install.sh` reports no issue |
@@ -26,8 +28,7 @@ last checked against the tree — not when it was opened.
 
 | Item | Closed by | Verifies when | Fallback |
 |---|---|---|---|
-| IN-9 Release workflow over-grants `contents: write`/`actions: write` workflow-wide; several actions are tag- not SHA-pinned (residual of S-4). | 61ba1b6 | The next tagged release publishes its files with the reduced permissions, and the publish gate still dispatches | Restore the missing permission on the job that fails |
-| IN-10 Workflow expression injection (`inputs.version`, `head_branch` interpolated into `run:`) and a missing `ref:` means `workflow_dispatch` can attach wrong-commit binaries to an old release. | 61ba1b6 | The same release; a manual run must check out the given tag in every build job | Fix the `ref:` expression |
+| IN-10 Workflow expression injection (`inputs.version`, `head_branch` interpolated into `run:`) and a missing `ref:` means `workflow_dispatch` can attach wrong-commit binaries to an old release. | 61ba1b6 | The next manual run of the release workflow builds the given tag in every job (the tag-triggered release v4.2.2 worked) | Fix the `ref:` expression |
 | DL-2 bucket fetch failure swallowed as "All packages are up to date" (sandbox real-binary repro: 503 bucket → before `exit=0` "All packages are up to date", after `exit=1` "Could not check 1 package(s) for updates: foo"; cache kept its package) | 35c8087 | `wenget update` on ezpad with this build checks every bucket package and upgrades `oh-my-pi` past 18.12.6 | Reopen DL-2 with the ezpad output |
 
 ## Awaiting external
@@ -48,6 +49,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Finding | Closed by |
 |---|---|---|
+| IN-9 | Release workflow over-grants `contents: write`/`actions: write` workflow-wide; several actions are tag- not SHA-pinned (residual of S-4). | 61ba1b6 |
 | UN-1 | On Windows with a non-ASCII user name, `del self` reports success but deletes nothing: the cleanup script holds the path as UTF-8, which cmd reads in another code page. Reproduced on a CI runner (user `Zoë王`). The cleanup script of a self-update is written the same way, so `wenget.exe.old` stays until the next update (REASONED). | 7a72a30 |
 | UN-2 | On Windows, `del self` leaves a minimized command window open: `start` runs a script with `cmd /K`. Reproduced on a CI runner. | 7a72a30 |
 | IN-4 | `install.ps1` ignores wenget's exit code on install/uninstall, reporting success on failure. | 1f152e1 |
