@@ -62,11 +62,7 @@ pub fn run(config: &Config) -> Result<()> {
             }
         }
         Err(e) => {
-            println!(
-                "{} Failed to parse config: {}",
-                "✗".red().bold(),
-                e.to_string().red()
-            );
+            println!("{} {}", "✗".red().bold(), format!("{e:#}").red());
             println!(
                 "  {} The config will be ignored until errors are fixed",
                 "ℹ".cyan()

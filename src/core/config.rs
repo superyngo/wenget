@@ -28,8 +28,14 @@ impl Config {
         let temp_paths = WenPaths::new()?;
         let config_path = temp_paths.config_toml();
 
-        // Load preferences, falling back to defaults when they fail validation
-        let preferences = validated_or_default(Preferences::load(&config_path)?);
+        // Load preferences, falling back to defaults when they are unreadable or invalid, so that
+        // `config` and `repair` still run
+        let preferences = Preferences::load(&config_path).unwrap_or_else(|e| {
+            log::warn!("{e:#}");
+            log::warn!("Using default preferences until config.toml is fixed (wenget config)");
+            Preferences::default()
+        });
+        let preferences = validated_or_default(preferences);
 
         // Create WenPaths with custom bin directory if specified
         let paths = WenPaths::new_with_custom_bin(preferences.custom_bin_path.clone())?;

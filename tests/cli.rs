@@ -230,3 +230,30 @@ fn bucket_script_with_custom_command_deletes_cleanly() {
     sb.stdout(&["del", "-y", "greet"]);
     assert!(ls("apps").is_empty() && ls("bin").is_empty());
 }
+
+/// CM-3
+#[test]
+fn a_broken_config_file_is_ignored_and_kept() {
+    let sb = Sandbox::new();
+    fs::create_dir_all(sb.root()).unwrap();
+    let config = sb.root().join("config.toml");
+    let broken = "download_connections = [8\n";
+    fs::write(&config, broken).unwrap();
+
+    let editor = if cfg!(windows) { "cmd /c rem" } else { "true" };
+    for args in [&["config"][..], &["repair", "--force"], &["list"]] {
+        let out = sb
+            .wenget()
+            .env_remove("VISUAL")
+            .env("EDITOR", editor)
+            .args(args)
+            .assert()
+            .success();
+        let stderr = String::from_utf8_lossy(&out.get_output().stderr);
+        assert!(
+            stderr.contains("config.toml") && stderr.contains("Using default"),
+            "{args:?}: {stderr}"
+        );
+        assert_eq!(fs::read_to_string(&config).unwrap(), broken, "{args:?}");
+    }
+}
