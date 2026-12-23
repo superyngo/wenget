@@ -361,6 +361,36 @@ fn create_wenget_shim(target: &Path, shim: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Link `link` to the running wenget, never deleting a program that sits there
+#[cfg(unix)]
+fn link_wenget_executable(current_exe: &std::path::Path, link: &std::path::Path) {
+    // The user may have put the binary, or their own link to it, there already
+    if matches!((current_exe.canonicalize(), link.canonicalize()), (Ok(a), Ok(b)) if a == b) {
+        println!("{}", "✓ wenget is already in the bin directory".green());
+        return;
+    }
+    // A link is only a pointer and safe to replace; a file is someone's program
+    if !link.is_symlink() && link.exists() {
+        println!(
+            "{} {} exists and is not this wenget; left unchanged",
+            "⚠".yellow(),
+            link.display()
+        );
+        println!("  Move it away, then run `wenget init` again");
+        return;
+    }
+
+    match crate::installer::create_symlink(current_exe, link) {
+        Ok(_) => {
+            println!("{}", "✓ Created wenget symlink in bin directory".green());
+        }
+        Err(e) => {
+            println!("{} Failed to create wenget symlink: {}", "⚠".yellow(), e);
+            println!("  You can manually link wenget to the bin directory later");
+        }
+    }
+}
+
 /// Setup wenget executable itself in bin directory
 fn setup_wenget_executable(config: &Config) -> Result<()> {
     let current_exe = env::current_exe().context("Failed to get current executable path")?;
@@ -383,17 +413,7 @@ fn setup_wenget_executable(config: &Config) -> Result<()> {
 
     #[cfg(unix)]
     {
-        let symlink_path = bin_dir.join("wenget");
-
-        match crate::installer::create_symlink(&current_exe, &symlink_path) {
-            Ok(_) => {
-                println!("{}", "✓ Created wenget symlink in bin directory".green());
-            }
-            Err(e) => {
-                println!("{} Failed to create wenget symlink: {}", "⚠".yellow(), e);
-                println!("  You can manually link wenget to the bin directory later");
-            }
-        }
+        link_wenget_executable(&current_exe, &bin_dir.join("wenget"));
     }
 
     println!();
@@ -770,5 +790,34 @@ mod tests {
         let fresh = home.path().join(".profile");
         assert!(update_shell_config(&fresh, line, "/opt/wg/bin").unwrap());
         assert_eq!(fs::read_to_string(&fresh).unwrap(), line);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn link_wenget_executable_never_deletes_a_program() {
+        use std::os::unix::fs::symlink;
+        let tmp = TempDir::new().unwrap();
+        let exe = tmp.path().join("exe");
+        let link = tmp.path().join("wenget");
+        fs::write(&exe, "wenget").unwrap();
+
+        // The binary itself is in the bin directory
+        link_wenget_executable(&exe, &exe);
+        assert!(!exe.is_symlink());
+        assert_eq!(fs::read_to_string(&exe).unwrap(), "wenget");
+
+        // Another program holds the name
+        fs::write(&link, "other").unwrap();
+        link_wenget_executable(&exe, &link);
+        assert_eq!(fs::read_to_string(&link).unwrap(), "other");
+
+        // Absent, then a stale link
+        fs::remove_file(&link).unwrap();
+        link_wenget_executable(&exe, &link);
+        assert_eq!(fs::read_link(&link).unwrap(), exe);
+        fs::remove_file(&link).unwrap();
+        symlink(tmp.path().join("gone"), &link).unwrap();
+        link_wenget_executable(&exe, &link);
+        assert_eq!(fs::read_link(&link).unwrap(), exe);
     }
 }
