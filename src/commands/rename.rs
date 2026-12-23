@@ -47,7 +47,7 @@ pub fn run(old_name: String, new_name: Option<String>, config: &Config) -> Resul
     };
 
     // Validate new name doesn't conflict
-    validate_new_name(&installed, &pkg_key, &final_new_name)?;
+    validate_new_name(&installed, &final_new_name)?;
 
     println!(
         "{} Renaming command: {} → {}",
@@ -196,13 +196,9 @@ fn prompt_for_new_name(old_name: &str) -> Result<String> {
     Ok(new_name.trim().to_string())
 }
 
-/// Validate that new name doesn't conflict with existing commands
-fn validate_new_name(installed: &InstalledSet, exclude_key: &str, new_name: &str) -> Result<()> {
+/// Validate that no installed command, including this package's own, has the new name
+fn validate_new_name(installed: &InstalledSet, new_name: &str) -> Result<()> {
     for (key, package) in &installed.packages {
-        if key == exclude_key {
-            continue; // Skip the package we're renaming
-        }
-
         if package.get_command_names().contains(&new_name) {
             anyhow::bail!(
                 "Command name '{}' is already used by package '{}'",
@@ -210,6 +206,9 @@ fn validate_new_name(installed: &InstalledSet, exclude_key: &str, new_name: &str
                 key
             );
         }
+    }
+    if new_name == "wenget" {
+        anyhow::bail!("Command name 'wenget' is reserved for wenget itself");
     }
 
     Ok(())
@@ -432,7 +431,10 @@ mod tests {
         };
         manifest.packages.insert("pkg1".to_string(), package);
 
-        assert!(validate_new_name(&manifest, "pkg1", "newcmd").is_ok());
+        assert!(validate_new_name(&manifest, "newcmd").is_ok());
+        // Its own name too: renaming would remove the launcher it just created
+        assert!(validate_new_name(&manifest, "oldcmd").is_err());
+        assert!(validate_new_name(&manifest, "wenget").is_err());
     }
 
     #[test]
@@ -488,7 +490,7 @@ mod tests {
         manifest.packages.insert("pkg2".to_string(), package2);
 
         // Try to rename pkg1's cmd to "cmd2" which is already used
-        assert!(validate_new_name(&manifest, "pkg1", "cmd2").is_err());
+        assert!(validate_new_name(&manifest, "cmd2").is_err());
     }
 
     #[cfg(windows)]
