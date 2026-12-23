@@ -92,6 +92,7 @@ fn wrapper_points_into(path: &Path, dir: &Path) -> bool {
     let head = String::from_utf8_lossy(&head);
     let Some(target) = head
         .strip_prefix("#!/bin/sh\nexec python3 ")
+        .or_else(|| head.strip_prefix("#!/bin/sh\nexec python "))
         .or_else(|| head.strip_prefix("#!/bin/sh\nexec pwsh -NoProfile -File "))
     else {
         return false;

@@ -26,17 +26,7 @@ static POWERSHELL_CMD: OnceLock<&'static str> = OnceLock::new();
 /// The result is cached using OnceLock for efficiency.
 #[cfg(windows)]
 pub fn get_powershell_command() -> &'static str {
-    POWERSHELL_CMD.get_or_init(|| {
-        if std::process::Command::new("pwsh")
-            .arg("--version")
-            .output()
-            .is_ok()
-        {
-            "pwsh"
-        } else {
-            "powershell"
-        }
-    })
+    POWERSHELL_CMD.get_or_init(|| if runs("pwsh") { "pwsh" } else { "powershell" })
 }
 
 /// Get the PowerShell command on Unix systems.
@@ -55,30 +45,39 @@ static INTERPRETER_CACHE: std::sync::OnceLock<InterpreterCache> = std::sync::Onc
 struct InterpreterCache {
     pwsh_available: bool,
     bash_available: bool,
-    python_available: bool,
+    /// The Python command that works
+    python: Option<&'static str>,
+}
+
+/// Python command names, the usual one of the platform first
+const PYTHON_COMMANDS: [&str; 2] = if cfg!(windows) {
+    ["python", "python3"]
+} else {
+    ["python3", "python"]
+};
+
+/// Whether `command` really runs: the Windows Store `python` and WSL `bash` stubs start, then
+/// fail when nothing is installed behind them
+fn runs(command: &str) -> bool {
+    std::process::Command::new(command)
+        .arg("--version")
+        .output()
+        .is_ok_and(|out| out.status.success())
 }
 
 impl InterpreterCache {
     fn detect() -> Self {
         Self {
-            pwsh_available: std::process::Command::new("pwsh")
-                .arg("--version")
-                .output()
-                .is_ok(),
-            bash_available: std::process::Command::new("bash")
-                .arg("--version")
-                .output()
-                .is_ok(),
-            python_available: std::process::Command::new("python")
-                .arg("--version")
-                .output()
-                .is_ok()
-                || std::process::Command::new("python3")
-                    .arg("--version")
-                    .output()
-                    .is_ok(),
+            pwsh_available: runs("pwsh"),
+            bash_available: runs("bash"),
+            python: PYTHON_COMMANDS.into_iter().find(|c| runs(c)),
         }
     }
+}
+
+/// The Python command to launch scripts with; the usual one when none works right now
+fn python_command() -> &'static str {
+    get_interpreter_cache().python.unwrap_or(PYTHON_COMMANDS[0])
 }
 
 fn get_interpreter_cache() -> &'static InterpreterCache {
@@ -113,7 +112,7 @@ pub fn is_interpreter_available(script_type: &ScriptType) -> bool {
                 true
             }
         }
-        ScriptType::Python => cache.python_available,
+        ScriptType::Python => cache.python.is_some(),
     }
 }
 
@@ -407,7 +406,11 @@ fn create_script_shim_windows(
             format!("@echo off\r\nbash \"%~dp0{}\" %*\r\n", escaped_path)
         }
         ScriptType::Python => {
-            format!("@echo off\r\npython \"%~dp0{}\" %*\r\n", escaped_path)
+            format!(
+                "@echo off\r\n{} \"%~dp0{}\" %*\r\n",
+                python_command(),
+                escaped_path
+            )
         }
     };
 
@@ -448,7 +451,8 @@ fn create_script_shim_unix(
                 }
                 ScriptType::Python => {
                     format!(
-                        "#!/bin/sh\nexec python3 {} \"$@\"\n",
+                        "#!/bin/sh\nexec {} {} \"$@\"\n",
+                        python_command(),
                         sh_single_quote(&script_path.display().to_string())
                     )
                 }

@@ -295,3 +295,46 @@ fn deleted_package_is_not_restored_from_leftovers() {
     assert!(!sb.app_dir("hello").exists(), "hello came back");
     assert!(!leftover.exists());
 }
+
+/// IN-8: an interpreter that cannot run is not available, and the working one is launched
+#[cfg(unix)]
+#[test]
+fn python_script_uses_the_interpreter_that_works() {
+    use std::os::unix::fs::PermissionsExt;
+    let sb = Sandbox::new();
+    let stub = |name: &str, body: &str| {
+        let path = sb.src(name);
+        fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+    };
+    let path = format!("{}:/usr/bin:/bin", sb.src("").display());
+    let script = sb.src("tool.py");
+    fs::write(&script, "print('hi')\n").unwrap();
+    let add = || {
+        sb.wenget()
+            .env("PATH", &path)
+            .args(["add", "-y", arg(&script)])
+            .assert()
+    };
+
+    stub("python3", "exit 1");
+    stub("python", "exit 1");
+    add().failure();
+    assert!(!sb.app_dir("tool").exists());
+
+    stub("python", "echo working-python");
+    add().success();
+    let out = std::process::Command::new(sb.launcher("tool").unwrap())
+        .env("PATH", &path)
+        .output()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout).trim(),
+        "working-python"
+    );
+
+    // The launcher is recognized as its own on reinstall and removal
+    add().success();
+    sb.wenget().args(["del", "-y", "tool"]).assert().success();
+    assert!(sb.launcher("tool").is_none());
+}
