@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 to 4 done; phase 5 next; one release after all fixes are done
+Status: In progress — approved 2026-12-23, phases 0 to 5 done; phase 6 (release) next, waiting for the owner; one release after all fixes are done
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -159,6 +159,20 @@ the wording above:
    or the owner's machine; until then these go to "Pending verification".
 2. **IN-9, IN-10** Give `contents: write` only to the job that needs it, drop `actions: write`, pin
    actions by SHA, pass inputs through `env:`, and check out the tag being released.
+
+Outcome (2026-12-23): fixed.
+
+- IN-4 to IN-6 were compared with the previous `install.ps1` on a Windows CI runner, as a user without
+  administrator rights named `Zoë王`, in Windows PowerShell 5.1 and PowerShell 7 (run 51220999396).
+  The old one shows all three bugs, the new one none.
+- `wenget.cmd` is now a relative launcher that wenget recognizes, so `del self` also removes it on
+  Windows; it used to stay behind.
+- That made a bug of `repair --force` matter on Windows too: it removed the `wenget` command after an
+  `install.sh` install. Fixed first, in d3d6ad8.
+- IN-9 and IN-10 can only be proven by a release, so they wait in "Pending verification".
+- LA-5 was added to this phase by the owner. If the `custom_bin_path` line itself is broken, the
+  default directory is still used.
+- The Windows check found UN-1 and UN-2 (`del self`), which are open.
 
 ## Phase 6: release and regenerate the bucket
 
