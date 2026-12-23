@@ -13,7 +13,6 @@ https://github.com/uutils/coreutils
 # === wen's tools ===
 https://github.com/superyngo/cate
 https://github.com/superyngo/wedi
-https://github.com/superyngo/wenfo
 https://github.com/superyngo/wemux
 https://github.com/superyngo/wenv
 https://github.com/superyngo/wappman
@@ -21,7 +20,6 @@ https://github.com/superyngo/agm
 https://github.com/superyngo/ssync
 https://github.com/superyngo/agd
 https://github.com/superyngo/confy
-https://github.com/superyngo/bkp
 
 # === Development Tools ===
 https://github.com/cli/cli
