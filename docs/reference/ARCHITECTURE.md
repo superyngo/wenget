@@ -32,5 +32,8 @@ module's `//!` docs; vocabulary in [glossary.md](glossary.md).
 - User installs place launchers in `~/.local/bin/` (or the custom bin dir) via
   `installer::create_launcher`: Unix uses symlinks (`installer::symlink`), Windows uses `.cmd` shims
   (`installer::shim`). Shims quote paths to handle spaces.
+- The bin directory is shared with the user's own programs. `installer::launcher` decides ownership:
+  an entry is replaced only if it launches something in `apps/`, and removed only if it launches
+  something in that package's own directory.
 - `wenget del self` uninstalls wenget itself, with platform-specific handling for the running
   executable.

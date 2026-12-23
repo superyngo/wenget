@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phase 0 done locally, CI check pending push
+Status: In progress — approved 2026-12-23, phases 0 and 1 done; phase 2 next
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -45,7 +45,7 @@ the older BACKLOG rows (DL-1, LK-1, AD-1 and others).
 
 ## Phase 1: stop losing files
 
-1. **IN-1, IN-2** One launcher guard, used by `create_symlink`, `create_shim` and
+1. **IN-1, IN-2** One launcher guard, used by `create_launcher` and
    `create_script_launcher`. It inspects the path with `symlink_metadata`, never writes through a
    link, and replaces only launchers wenget owns (decision A). Local and script installs also use
    `resolve_command_name`, so a taken name becomes `name-1` as bucket installs already do.
@@ -56,8 +56,14 @@ the older BACKLOG rows (DL-1, LK-1, AD-1 and others).
    `delete_package`. Check: v1 to v2 update leaves no dangling `multihelper`.
 4. **CM-8** `rename` rejects the current name and the package's other commands.
 5. **CM-7** Keep a bucket script's files and record under its own name; `-c` changes only the
-   launcher, which is how `rename` already works. Check: `add greet -c hey`, then `del hey`, leaves
+   launcher, which is how `rename` already works. Check: `add greet -c hey`, then `del greet`, leaves
    nothing behind. Also check a record written by the old version.
+
+Outcome (2026-12-23): all six reproduced on the old binary and gone on the new one, CM-2 in a Linux
+container. Changes from the plan: `del` takes package names, not command names, so the CM-7 check is
+`del greet`; `del` also had to check launcher ownership, or deleting a package named `multi` would
+remove the `multi` launcher of another package; `wenget` is a reserved command name. Two related gaps
+found on the way are open as LA-1 and LA-2 in [BACKLOG.md](BACKLOG.md).
 
 ## Phase 2: correct update decisions
 
