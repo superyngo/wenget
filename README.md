@@ -302,7 +302,7 @@ automatically.
 Bucket manifests and update checks retry a 5xx (or a 429 that is not an exhausted rate limit)
 twice. If a bucket still cannot be fetched, the cache keeps that bucket's last good packages, and
 only that bucket is tried again: after an hour, or right away with `wenget bucket refresh`, which
-lists every bucket it could not fetch.
+lists every bucket it could not fetch and exits with an error.
 
 When `wenget update` could not check a package because its source did not answer, it names the
 package. It exits with an error if nothing else needed updating, and otherwise updates the rest and

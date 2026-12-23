@@ -533,7 +533,8 @@ fn unreachable_bucket_is_reported_and_retried_alone() {
     assert!(text.contains("refreshed successfully"), "{text}");
 
     sb.fx.set("/bad.json", 404, "");
-    let (_, text) = sb.run(&["bucket", "refresh"]);
+    let (ok, text) = sb.run(&["bucket", "refresh"]);
+    assert!(!ok && text.contains("could not be refreshed"), "{text}");
     assert!(!text.contains("refreshed successfully"), "{text}");
     assert!(!text.contains("✓ bucket:bad"), "{text}");
     assert!(text.contains("✓ bucket:good"), "{text}");

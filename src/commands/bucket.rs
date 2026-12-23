@@ -228,13 +228,9 @@ fn run_refresh() -> Result<()> {
     println!();
     println!("Total packages in cache: {}", cache.packages.len());
     if failed > 0 {
-        println!(
-            "{}",
-            format!("{failed} bucket(s) could not be refreshed").yellow()
-        );
-    } else {
-        println!("{}", "Cache refreshed successfully!".green());
+        anyhow::bail!("{failed} bucket(s) could not be refreshed");
     }
+    println!("{}", "Cache refreshed successfully!".green());
 
     Ok(())
 }

@@ -87,8 +87,8 @@ Outcome (2026-12-23): all eight reproduced through the real binary in `tests/upd
 DL-2 reproduction still errors as intended. Beyond the plan's wording: `update -y` also replaced
 local-file installs with a bucket package of the same name, so files without a GitHub source are now
 skipped; cache entries are keyed per bucket, because two buckets listing one repo hid each other;
-bucket `priority`, when set by hand, goes before the configured order. `bucket refresh` still exits 0
-when a bucket failed. Related gaps are open as LA-3 and LA-4 in [BACKLOG.md](BACKLOG.md).
+bucket `priority`, when set by hand, goes before the configured order. `bucket refresh` exits 1 when a
+bucket failed (approved 2026-12-23, after the phase). Related gaps are open as LA-3 and LA-4 in [BACKLOG.md](BACKLOG.md).
 
 ## Phase 3: install the right asset
 
