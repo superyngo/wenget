@@ -48,6 +48,16 @@ impl Preferences {
             .with_context(|| format!("Failed to parse config file: {}", config_path.display()))
     }
 
+    /// Read `custom_bin_path` alone from a file that `load` rejects, if its own line is fine
+    pub fn recover_bin_path(config_path: &Path) -> Option<PathBuf> {
+        let content = fs::read_to_string(config_path).ok()?;
+        content.lines().find_map(|line| {
+            let line = line.trim_start();
+            line.starts_with("custom_bin_path")
+                .then(|| toml::from_str::<Self>(line).ok()?.custom_bin_path)?
+        })
+    }
+
     /// Generate a default config.toml with helpful comments
     pub fn generate_default_file(config_path: &Path) -> Result<()> {
         // Create parent directory if needed

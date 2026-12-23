@@ -29,11 +29,15 @@ impl Config {
         let config_path = temp_paths.config_toml();
 
         // Load preferences, falling back to defaults when they are unreadable or invalid, so that
-        // `config` and `repair` still run
+        // `config` and `repair` still run. The bin directory is kept if it can be: launchers of
+        // installed packages are there
         let preferences = Preferences::load(&config_path).unwrap_or_else(|e| {
             log::warn!("{e:#}");
             log::warn!("Using default preferences until config.toml is fixed (wenget config)");
-            Preferences::default()
+            Preferences {
+                custom_bin_path: Preferences::recover_bin_path(&config_path),
+                ..Preferences::default()
+            }
         });
         let preferences = validated_or_default(preferences);
 
@@ -243,14 +247,18 @@ impl Config {
     }
 }
 
-/// Return `preferences` if valid, otherwise warn and return the defaults
+/// Return `preferences` if valid, otherwise warn and return the defaults, keeping a usable
+/// bin directory
 fn validated_or_default(preferences: Preferences) -> Preferences {
     match preferences.validate() {
         Ok(()) => preferences,
         Err(e) => {
             log::warn!("Invalid preferences in config.toml: {}", e);
             log::warn!("Using default preferences instead");
-            Preferences::default()
+            Preferences {
+                custom_bin_path: preferences.custom_bin_path.filter(|p| p.is_absolute()),
+                ..Preferences::default()
+            }
         }
     }
 }

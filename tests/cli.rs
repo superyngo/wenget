@@ -5,7 +5,7 @@
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::net::TcpListener;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use assert_cmd::Command;
 use tempfile::TempDir;
@@ -273,5 +273,34 @@ fn a_broken_config_file_is_ignored_and_kept() {
             "{args:?}: {stderr}"
         );
         assert_eq!(fs::read_to_string(&config).unwrap(), broken, "{args:?}");
+    }
+}
+
+/// LA-5
+#[test]
+fn a_broken_config_file_keeps_its_custom_bin_dir() {
+    let sb = Sandbox::new();
+    let custom = sb.root().join("custom-bin");
+    let (ext, body) = if cfg!(windows) {
+        ("bat", "@echo hi\r\n")
+    } else {
+        ("sh", "#!/bin/sh\necho hi\n")
+    };
+    let script = sb.root().join(format!("greet.{ext}"));
+    fs::create_dir_all(sb.root()).unwrap();
+    fs::write(&script, body).unwrap();
+    let launchers = |dir: &Path| fs::read_dir(dir).map_or(0, |d| d.count());
+
+    for rest in ["preferred_platform = [", "download_connections = 99"] {
+        let bin = format!("custom_bin_path = '{}'\n", custom.display());
+        fs::write(sb.root().join("config.toml"), &bin).unwrap();
+        sb.stdout(&["add", "-y", script.to_str().unwrap()]);
+        assert_eq!(launchers(&custom), 1);
+
+        fs::write(sb.root().join("config.toml"), format!("{rest}\n{bin}")).unwrap();
+        sb.stdout(&["repair", "--force"]);
+        sb.stdout(&["del", "-y", "greet"]);
+        assert_eq!(launchers(&custom), 0, "{rest}: left behind");
+        assert_eq!(launchers(&sb.root().join("bin")), 0, "{rest}: elsewhere");
     }
 }
