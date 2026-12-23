@@ -50,6 +50,20 @@ pub fn prepare_launcher_path(paths: &WenPaths, command: &str) -> Result<PathBuf>
     Ok(path)
 }
 
+/// Remove the launcher for `command` if it launches something inside one of `dirs`.
+///
+/// Returns whether it was removed; a dangling launcher counts. Another package's
+/// launcher or a user's file under that name is left alone.
+pub fn remove_launcher(paths: &WenPaths, command: &str, dirs: &[&Path]) -> Result<bool> {
+    let path = paths.bin_shim_path(command);
+    if !dirs.iter().any(|dir| launches_into(&path, dir)) {
+        return Ok(false);
+    }
+    std::fs::remove_file(&path)
+        .with_context(|| format!("Failed to remove launcher: {}", path.display()))?;
+    Ok(true)
+}
+
 /// Whether this bin entry is a launcher wenget wrote for something inside `dir`
 pub fn launches_into(path: &Path, dir: &Path) -> bool {
     #[cfg(unix)]
@@ -234,6 +248,23 @@ mod tests {
         fs::write(&entry, old).unwrap();
         assert!(launches_into(&entry, &apps));
         assert!(!launches_into(&entry, &paths.app_dir("other")));
+    }
+
+    #[test]
+    fn remove_launcher_takes_only_the_packages_own_including_dangling() {
+        let (_tmp, paths) = setup();
+        let (own, other) = (paths.app_dir("tool"), paths.app_dir("other"));
+        symlink(own.join("gone"), paths.bin_shim_path("tool")).unwrap();
+        symlink(other.join("x"), paths.bin_shim_path("x")).unwrap();
+        fs::write(paths.bin_shim_path("mine"), "user file").unwrap();
+
+        assert!(remove_launcher(&paths, "tool", &[&own]).unwrap());
+        for kept in ["x", "mine"] {
+            assert!(!remove_launcher(&paths, kept, &[&own]).unwrap());
+            assert!(fs::symlink_metadata(paths.bin_shim_path(kept)).is_ok());
+        }
+        assert!(fs::symlink_metadata(paths.bin_shim_path("tool")).is_err());
+        assert!(!remove_launcher(&paths, "absent", &[&own]).unwrap());
     }
 
     #[test]

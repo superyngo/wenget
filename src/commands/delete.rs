@@ -1,6 +1,7 @@
 //! Delete command implementation
 
 use crate::core::{Config, WenPaths};
+use crate::installer::launcher::remove_launcher;
 use anyhow::{Context, Result};
 use colored::Colorize;
 use glob::Pattern;
@@ -217,33 +218,38 @@ fn delete_package(
         .get_package(name)
         .context(format!("Package '{}' is not installed", name))?;
 
-    // Remove symlinks/shims for all command names
-    for command_name in pkg.executables.values() {
-        let bin_path = paths.bin_shim_path(command_name);
-        if bin_path.exists() {
-            fs::remove_file(&bin_path)
-                .with_context(|| format!("Failed to remove shim/symlink for '{}'", command_name))?;
-        }
-    }
-
-    // Also remove symlinks for legacy command_names (pre-migration packages)
-    for command_name in &pkg.command_names {
-        let bin_path = paths.bin_shim_path(command_name);
-        if bin_path.exists() {
-            fs::remove_file(&bin_path).ok();
-        }
-    }
-
-    // Also remove old single-name shim/symlink if it exists (for packages installed with old version)
-    let bin_path = paths.bin_shim_path(name);
-    if bin_path.exists() {
-        fs::remove_file(&bin_path).ok(); // Ignore errors here
-    }
-
-    // Remove app directory
+    // `install_path` is the directory the record was loaded from. It differs from the
+    // key's own directory for scripts older versions installed with `-c`.
     let app_dir = paths.app_dir(name);
-    if app_dir.exists() {
-        fs::remove_dir_all(&app_dir)?;
+    let mut dirs = vec![app_dir.as_path()];
+    let install_path = Path::new(&pkg.install_path);
+    if install_path != app_dir && install_path.parent() == Some(paths.apps_dir().as_path()) {
+        dirs.push(install_path);
+    }
+
+    for command_name in pkg.executables.values() {
+        let removed = remove_launcher(paths, command_name, &dirs)?;
+        let bin_path = paths.bin_shim_path(command_name);
+        if !removed && fs::symlink_metadata(&bin_path).is_ok() {
+            println!(
+                "  {} Kept {}: it does not launch {}",
+                "⚠".yellow(),
+                bin_path.display(),
+                name
+            );
+        }
+    }
+
+    // Launcher names used by older versions: legacy command_names, then the package name
+    for command_name in pkg.command_names.iter().map(String::as_str).chain([name]) {
+        remove_launcher(paths, command_name, &dirs).ok(); // Ignore errors here
+    }
+
+    // Remove the app directory, which holds the record
+    for dir in dirs {
+        if dir.exists() {
+            fs::remove_dir_all(dir)?;
+        }
     }
 
     // Remove from the in-memory installed set

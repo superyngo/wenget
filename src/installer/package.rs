@@ -351,7 +351,7 @@ impl PackageInstaller<'_> {
 
         // Clean up symlinks/shims for old executables that no longer exist in the new version
         if let Some(old_exes) = &old_executables {
-            self.remove_obsolete_commands(old_exes, &executables);
+            self.remove_obsolete_commands(&app_dir, old_exes, &executables);
         }
 
         let inst_pkg = Self::build_package_record(req, &app_dir, executables);
@@ -545,6 +545,7 @@ impl PackageInstaller<'_> {
     /// Remove the launchers of old commands the new install no longer provides
     fn remove_obsolete_commands(
         &self,
+        app_dir: &Path,
         old_exes: &HashMap<String, String>,
         executables: &HashMap<String, String>,
     ) {
@@ -552,19 +553,17 @@ impl PackageInstaller<'_> {
             if executables.values().any(|n| n == old_cmd) {
                 continue;
             }
-            let old_bin = self.paths.bin_shim_path(old_cmd);
-            if old_bin.exists() {
-                match fs::remove_file(&old_bin) {
-                    Ok(()) => self
-                        .ui
-                        .line(&format!("  Removed obsolete command: {}", old_cmd)),
-                    Err(e) => self.ui.line(&format!(
-                        "  {} Could not remove obsolete command {}: {}",
-                        "⚠".yellow(),
-                        old_cmd,
-                        e
-                    )),
-                }
+            match crate::installer::launcher::remove_launcher(self.paths, old_cmd, &[app_dir]) {
+                Ok(true) => self
+                    .ui
+                    .line(&format!("  Removed obsolete command: {}", old_cmd)),
+                Ok(false) => {}
+                Err(e) => self.ui.line(&format!(
+                    "  {} Could not remove obsolete command {}: {:#}",
+                    "⚠".yellow(),
+                    old_cmd,
+                    e
+                )),
             }
         }
     }
