@@ -641,34 +641,15 @@ fn delete_executable_windows(
     let temp_dir = env::temp_dir();
     let script_path = temp_dir.join("wenget_uninstall.bat");
 
-    let exe_path_str = exe_path.to_string_lossy();
-    let script_content = if exe_in_wenget {
-        // If executable is inside .wenget, delete the entire directory
-        let wenget_root_str = wenget_root.to_string_lossy();
-        format!(
-            r#"@echo off
-timeout /t 2 /nobreak >nul
-rd /s /q "{}"
-del /f /q "%~f0"
-"#,
-            wenget_root_str
-        )
+    // If executable is inside .wenget, delete the entire directory
+    let (remove, target) = if exe_in_wenget {
+        ("rd /s /q", wenget_root)
     } else {
-        // Otherwise just delete the executable
-        format!(
-            r#"@echo off
-timeout /t 2 /nobreak >nul
-del /f /q "{}"
-del /f /q "%~f0"
-"#,
-            exe_path_str
-        )
+        ("del /f /q", exe_path)
     };
 
-    fs::write(&script_path, script_content).context("Failed to create uninstall script")?;
-
     // Launch the script in background
-    crate::utils::process::spawn_script_detached(&script_path, "/min")
+    crate::utils::process::remove_after_exit(&script_path, remove, target, "/min")
         .context("Failed to launch uninstall script")?;
 
     println!(

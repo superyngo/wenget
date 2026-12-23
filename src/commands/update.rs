@@ -1081,19 +1081,8 @@ fn replace_exe_windows(
         .context("Executable path has no parent directory")?
         .join("wenget_cleanup.cmd");
 
-    let script_content = format!(
-        r#"@echo off
-timeout /t 2 /nobreak >nul
-del /f /q "{}"
-del /f /q "%~f0"
-"#,
-        old_exe.display()
-    );
-
-    fs::write(&cleanup_script, script_content)?;
-
     // Start cleanup script in background
-    let _ = crate::utils::process::spawn_script_detached(&cleanup_script, "/B");
+    let _ = crate::utils::process::remove_after_exit(&cleanup_script, "del /f /q", &old_exe, "/B");
 
     Ok(())
 }

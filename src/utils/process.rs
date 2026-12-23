@@ -22,11 +22,37 @@ pub fn start_script_args(script: &Path, window_flag: &str) -> Vec<OsString> {
     ]
 }
 
-/// Launch `script` via `cmd /C start` without waiting for it
+/// Environment variable that hands the path to remove to the cleanup script
+#[cfg_attr(not(windows), allow(dead_code))]
+const TARGET_VAR: &str = "WENGET_CLEANUP_TARGET";
+
+/// Batch script that waits, applies `remove` to the target, then deletes itself
+///
+/// The path comes from the environment because `cmd` reads a script in the
+/// console's code page, which garbles non-ASCII paths written into it. `start`
+/// runs a script with `cmd /K`, so it must `exit`, on the line that deletes the
+/// script, since nothing after that line can be read.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn cleanup_script(remove: &str) -> String {
+    format!(
+        "@echo off\r\ntimeout /t 2 /nobreak >nul\r\n{remove} \"%{TARGET_VAR}%\"\r\ndel /f /q \"%~f0\" & exit\r\n"
+    )
+}
+
+/// Remove `target` with the `cmd` command `remove` once wenget has exited
+///
+/// Writes the cleanup script to `script` and starts it without waiting for it.
 #[cfg(windows)]
-pub fn spawn_script_detached(script: &Path, window_flag: &str) -> std::io::Result<()> {
+pub fn remove_after_exit(
+    script: &Path,
+    remove: &str,
+    target: &Path,
+    window_flag: &str,
+) -> std::io::Result<()> {
+    std::fs::write(script, cleanup_script(remove))?;
     std::process::Command::new("cmd")
         .args(start_script_args(script, window_flag))
+        .env(TARGET_VAR, target)
         .spawn()
         .map(|_| ())
 }
@@ -43,27 +69,33 @@ mod tests {
         assert_eq!(args[4], OsString::from("C:\\Program Files\\w\\x.cmd"));
     }
 
-    /// The real regression: a script in a directory with spaces must run
+    /// `start` keeps the window of a script open unless it exits itself (UN-2)
+    #[test]
+    fn test_cleanup_script_is_ascii_and_exits() {
+        let script = cleanup_script("rd /s /q");
+        assert!(script.is_ascii());
+        assert!(script.contains("rd /s /q \"%WENGET_CLEANUP_TARGET%\""));
+        assert!(script.ends_with("del /f /q \"%~f0\" & exit\r\n"));
+    }
+
+    /// Paths with spaces and non-ASCII characters must work (UN-1)
     #[cfg(windows)]
     #[test]
-    fn test_spawn_script_detached_path_with_spaces() {
+    fn test_remove_after_exit_with_spaces_and_non_ascii_path() {
         let tmp = tempfile::TempDir::new().unwrap();
-        let dir = tmp.path().join("dir with spaces");
-        std::fs::create_dir_all(&dir).unwrap();
-        let marker = dir.join("ran.txt");
-        let script = dir.join("mark me.cmd");
-        std::fs::write(
-            &script,
-            format!("@echo off\r\necho ok> \"{}\"\r\n", marker.display()),
-        )
-        .unwrap();
+        let dir = tmp.path().join("Zoë 王");
+        let target = dir.join("app dir");
+        std::fs::create_dir_all(&target).unwrap();
+        std::fs::write(target.join("file.txt"), "x").unwrap();
+        let script = dir.join("clean up.cmd");
 
-        spawn_script_detached(&script, "/B").unwrap();
+        remove_after_exit(&script, "rd /s /q", &target, "/B").unwrap();
 
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
-        while !marker.exists() && std::time::Instant::now() < deadline {
+        while (target.exists() || script.exists()) && std::time::Instant::now() < deadline {
             std::thread::sleep(std::time::Duration::from_millis(100));
         }
-        assert!(marker.exists(), "script in a path with spaces did not run");
+        assert!(!target.exists(), "target was not removed");
+        assert!(!script.exists(), "script did not delete itself");
     }
 }

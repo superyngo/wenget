@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(delete,update): on Windows, `del self` removes wenget under a non-ASCII user name and leaves no command window open; the cleanup after a self-update uses the same script (UN-1, UN-2)
 - docs: close phase 5 of the audit fixes in `BACKLOG.md`; open UN-1, UN-2, LA-6, IN-11 and RP-1
 - ci: only the release job can write to the repository, actions are pinned by commit, and a manual release run builds the tag it releases (audit IN-9, IN-10)
 - fix(install.ps1,init): a failed `init` or `del self` is reported, `wenget.cmd` works under a non-ASCII user name, and an error no longer closes the PowerShell window (audit IN-4, IN-5, IN-6)
