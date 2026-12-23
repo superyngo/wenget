@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: drop `wenfo` and `bkp` from the bucket; their repositories are private, so nobody else could install them (BK-1)
 - docs: close BK-1 and record the PL-12 diagnosis
 - fix(add): `add -y` installs only a package's main program when it has one, and says how many variants it skipped; before, `add codex -y` installed 8 programs and failed on 2 more. To get the others, name them (`codex::app-server`) (PL-12)
+- docs: close PL-12; open PL-13 (list versions for `add -v`)
 
 ## [4.2.2] - 2026-12-23
 
