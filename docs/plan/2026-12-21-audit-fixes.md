@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 to 2 done; phase 3 next
+Status: In progress — approved 2026-12-23, phases 0 to 3 done; patch release next, then phase 4
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -111,6 +111,23 @@ asset for a platform blocks the step.
    Check in a glibc container: `add codex` offers the real `codex` asset.
 7. **CM-15** Sort packages and scripts, and write platforms in key order. Check: two runs over the
    same input give identical files.
+
+Outcome (2026-12-23): all seven fixed; every step reviewed against `core/testdata/asset_platforms.tsv`
+(2269 assets of all 93 bucket packages). Steps 4 and 5 swapped, since PL-6 relies on PL-3. Beyond the
+wording above:
+
+- PL-2 also covers iOS, tvOS, watchOS and visionOS. `aria2` loses ARM Linux: its only asset is an
+  Android build that cannot start there.
+- PL-4 keeps macOS assets without an architecture on both CPUs (they are universal or Intel builds),
+  and offers the others elsewhere through a new confirmation (`FallbackType::UnknownArch`).
+- PL-1 also looks a named or installed variant up in the libc that has it. A variant that is no
+  longer published warns instead of failing every `update`.
+- Checked in a glibc ARM container against 4.2.1: `add codex` offers codex, and `update` repairs a
+  wrong codex install.
+
+For phase 6: `wincdu` has no release and `terminal` no installable asset (PL-11), so both drop out of
+a regenerated bucket. The bucket still holds the old filing until then, so wrong entries can still be
+listed, but installs read the release from GitHub first.
 
 ## Phase 4: errors and robustness
 
