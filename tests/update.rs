@@ -691,3 +691,28 @@ fn a_version_is_not_found_only_on_404() {
     assert!(!ok && text.contains("HTTP 403"), "{text}");
     assert!(!text.contains("Version '9.9.9' not found"), "{text}");
 }
+
+/// PL-9: a tag prefix is hidden, but kept in the record because `add -v` needs the full tag
+#[test]
+fn tag_prefix_is_hidden_from_displayed_versions() {
+    let sb = Sandbox::new();
+    let entry = sb.fx.release("fx", "demo-1.0.0");
+    let bucket = sb.fx.bucket("a", &[entry]);
+    sb.ok(&["bucket", "add", "a", &bucket]);
+
+    let text = sb.ok(&["add", "-y", "demo"]);
+    assert!(text.contains("demo v1.0.0"), "{text}");
+    let text = sb.ok(&["list"]);
+    assert!(!text.contains("demo-1.0.0"), "{text}");
+    let text = sb.ok(&["info", "demo"]);
+    assert!(text.contains("1.0.0 (tag demo-1.0.0)"), "{text}");
+    assert!(text.contains("- v1.0.0"), "{text}");
+
+    sb.fx.release("fx", "demo-1.1.0");
+    let text = sb.ok(&["update", "-y"]);
+    assert!(text.contains("demo 1.0.0 -> 1.1.0"), "{text}");
+    assert!(!text.contains("vdemo-"), "{text}");
+    assert_eq!(sb.version(), "demo-1.1.0");
+    let text = sb.ok(&["del", "-y", "demo"]);
+    assert!(text.contains(" v1.1.0"), "{text}");
+}

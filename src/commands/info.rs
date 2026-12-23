@@ -4,6 +4,7 @@
 //! or installed packages (for manually installed or non-bucket sources)
 
 use crate::core::manifest::InstalledPackage;
+use crate::core::version::{display_version, v_version};
 use crate::core::Config;
 use crate::package_resolver::{FetchFailed, PackageInput, PackageResolver, ResolvedPackage};
 use anyhow::Result;
@@ -162,7 +163,14 @@ fn display_package_info(
 
     // Latest version from GitHub
     if let Ok(version) = resolver.fetch_latest_version(&pkg.repo) {
-        println!("  {} {}", "Latest version:".bold(), version.green());
+        // `add -v` needs the full tag, so show it when it is more than the version
+        let shown = display_version(&version);
+        let tag = if shown == version {
+            String::new()
+        } else {
+            format!(" (tag {version})")
+        };
+        println!("  {} {}{}", "Latest version:".bold(), shown.green(), tag);
     }
 
     // Installation status and variants
@@ -192,10 +200,10 @@ fn display_package_info(
         for (_key, inst_pkg) in &all_variants {
             let variant_label = inst_pkg.variant.as_deref().unwrap_or("(default)");
             println!(
-                "    {} {} - v{} [{}]",
+                "    {} {} - {} [{}]",
                 "└─".dimmed(),
                 variant_label.green(),
-                inst_pkg.version,
+                v_version(&inst_pkg.version),
                 inst_pkg.get_command_names().join(", ").yellow()
             );
         }
@@ -429,10 +437,10 @@ fn display_installed_only_info(name: &str, inst_pkg: &InstalledPackage) -> Resul
 
     // Installation status (always installed since it has a package record)
     println!(
-        "{:<16} {} (v{})",
+        "{:<16} {} ({})",
         "Status:".bold(),
         "Installed".green(),
-        inst_pkg.version
+        v_version(&inst_pkg.version)
     );
     println!(
         "{:<16} {}",

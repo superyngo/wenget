@@ -3,7 +3,7 @@
 use crate::commands::add;
 use crate::core::manifest::PackageSource;
 use crate::core::manifest::RepoMeta;
-use crate::core::version::{is_newer_version, should_update};
+use crate::core::version::{display_version, is_newer_version, should_update, v_version};
 use crate::core::{Config, Package};
 use crate::providers::GitHubProvider;
 use anyhow::Result;
@@ -113,7 +113,12 @@ fn resolve_all_targets(
 
     println!("{}", "Packages to upgrade:".bold());
     for (name, current, latest) in &upgradeable {
-        println!("  • {} {} -> {}", name, current.yellow(), latest.green());
+        println!(
+            "  • {} {} -> {}",
+            name,
+            display_version(current).yellow(),
+            display_version(latest).green()
+        );
     }
     println!();
 
@@ -194,10 +199,10 @@ fn filter_up_to_date_targets(
                                 unchecked.push(key);
                             } else {
                                 println!(
-                                    "  • {} v{} is already up to date (latest: {})",
+                                    "  • {} {} is already up to date (latest: {})",
                                     inst_pkg.repo_name.bright_white(),
-                                    inst_pkg.version.dimmed(),
-                                    cache_version.green()
+                                    v_version(&inst_pkg.version).dimmed(),
+                                    display_version(cache_version).green()
                                 );
                             }
                         } else {
@@ -548,7 +553,7 @@ fn handle_fetch_failure(
                     "{} Using cached version for {}: {} (API unavailable)",
                     "Info:".cyan(),
                     repo_name,
-                    cache_version
+                    display_version(cache_version)
                 );
                 upgradeable.push((
                     repo_name.to_string(),

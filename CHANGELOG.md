@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(list,info,add,update,del): versions are shown without the release tag prefix (`v0.179.0`, not `vrust-v0.179.0`); `info` also shows the full tag, which `add -v` needs (audit PL-9)
 - fix(script): an interpreter counts as available only if it really runs, and Python launchers use the command that works (`python3` or `python`) (audit IN-8)
 - fix(add): `add -v` without access to GitHub changes only the release tag and file name in the link, not the owner or repo name (audit IN-7)
 - fix(del,repair): `del` also removes leftovers of interrupted updates, so `repair` cannot bring a deleted package back; restores and duplicate records always pick the same copy (audit PL-7, PL-10)

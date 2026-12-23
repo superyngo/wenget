@@ -2,7 +2,7 @@
 
 use crate::core::cache::ManifestCache;
 use crate::core::manifest::{PackageSource, ScriptType};
-use crate::core::version::should_update;
+use crate::core::version::{display_version, should_update, v_version};
 use crate::core::{Config, InstalledPackage, Platform, WenPaths};
 use crate::downloader;
 use crate::installer::package::{
@@ -1080,10 +1080,10 @@ fn resolve_target_and_platform(
     let matches = s.platform_matches(&resolved.package);
     if matches.is_empty() {
         println!(
-            "{} {} v{} does not support platform {}",
+            "{} {} {} does not support platform {}",
             "Warning:".yellow(),
             resolved.package.name,
-            version,
+            v_version(&version),
             s.target_platform()
         );
         return None;
@@ -1187,6 +1187,7 @@ fn classify_package_plan(
 
     let pkg_name = resolved.package.name.clone();
     let check_name = planned_key(s, &original_name, &pkg_name);
+    let latest = display_version(&version);
     let platform_match = platform_with_variant(
         s,
         &resolved.package,
@@ -1198,10 +1199,10 @@ fn classify_package_plan(
     if let Some(inst_pkg) = installed.get_package(&check_name) {
         if inst_pkg.version == version {
             println!(
-                "  {} {} v{} {}",
+                "  {} {} {} {}",
                 "•".cyan(),
                 check_name,
-                version,
+                v_version(&version),
                 "(already installed, same version)".dimmed()
             );
             // With --yes or a "no", skip reinstallation
@@ -1217,20 +1218,20 @@ fn classify_package_plan(
             }
         } else if s.opts.update_mode && !should_update(&inst_pkg.version, &version) {
             println!(
-                "  {} {} v{} {}",
+                "  {} {} {} {}",
                 "•".cyan(),
                 check_name,
-                inst_pkg.version,
-                format!("(already up to date, latest release is {version})").dimmed()
+                v_version(&inst_pkg.version),
+                format!("(already up to date, latest release is {latest})").dimmed()
             );
         } else {
             println!(
-                "  {} {} v{} {} → {}",
+                "  {} {} {} {} → {}",
                 "•".yellow(),
                 check_name,
-                inst_pkg.version.dimmed(),
+                v_version(&inst_pkg.version).dimmed(),
                 "upgrade to".yellow(),
-                version.green()
+                latest.green()
             );
             print_upgrade_urls(
                 s,
@@ -1258,10 +1259,10 @@ fn classify_package_plan(
         );
     } else {
         println!(
-            "  {} {} v{} {}",
+            "  {} {} {} {}",
             "•".green(),
             pkg_name,
-            version,
+            v_version(&version),
             "(new)".green()
         );
         if let Some(binaries) = resolved.package.platforms.get(&platform_match.platform_id) {
@@ -1505,7 +1506,12 @@ fn install_plan_item(
         let installed_key =
             crate::core::manifest::generate_installed_key(pkg_name, variant.as_deref());
 
-        println!("{} {} v{}...", "Installing".cyan(), installed_key, version);
+        println!(
+            "{} {} {}...",
+            "Installing".cyan(),
+            installed_key,
+            v_version(version)
+        );
         if prep.using_fallback {
             println!(
                 "  {} Falling back to bucket source download links",

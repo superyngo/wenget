@@ -1,5 +1,6 @@
 //! Delete command implementation
 
+use crate::core::version::v_version;
 use crate::core::{Config, WenPaths};
 use crate::installer::launcher::remove_launcher;
 use anyhow::{Context, Result};
@@ -157,7 +158,11 @@ fn print_delete_plan(
         for variant_key in variants {
             let var_pkg = installed.get_package(variant_key).unwrap();
             let variant_label = var_pkg.variant.as_deref().unwrap_or("(default)");
-            println!("    └─ {} v{}", variant_label.dimmed(), var_pkg.version);
+            println!(
+                "    └─ {} {}",
+                variant_label.dimmed(),
+                v_version(&var_pkg.version)
+            );
         }
     }
 }

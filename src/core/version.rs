@@ -30,6 +30,28 @@ pub fn is_newer_version(old: &str, new: &str) -> bool {
     matches!((version_key(old), version_key(new)), (Some(old), Some(new)) if new > old)
 }
 
+/// `version` without its tag prefix (`rust-v0.179.0` -> `0.179.0`), for display only: looking a
+/// release up needs the full tag. Unchanged when no dotted number follows the prefix.
+pub fn display_version(version: &str) -> &str {
+    if version.contains("://") {
+        return version; // a script's version is its URL
+    }
+    match numeric_core(version.as_bytes()) {
+        Some((start, end)) if version[start..end].contains(['.', '_']) => &version[start..],
+        _ => version,
+    }
+}
+
+/// [`display_version`] as `v1.2.3`; a word such as `local` or `nightly` gets no `v`
+pub fn v_version(version: &str) -> String {
+    let shown = display_version(version);
+    if shown.starts_with(|c: char| c.is_ascii_digit()) {
+        format!("v{shown}")
+    } else {
+        shown.to_string()
+    }
+}
+
 /// The sort key of `version`, or None when it has no numeric core
 fn version_key(version: &str) -> Option<VersionKey> {
     let (start, end) = numeric_core(version.as_bytes())?;
@@ -136,6 +158,24 @@ mod tests {
                 assert!(should_update(old, new), "{old} < {new}");
                 assert!(!should_update(new, old), "{new} > {old}");
             }
+        }
+    }
+
+    #[test]
+    fn displays_versions_without_tag_prefix() {
+        for (version, shown) in [
+            ("1.2.3", "v1.2.3"),
+            ("10", "v10"),
+            ("2024-01-15", "v2024-01-15"),
+            ("rust-v0.179.0", "v0.179.0"),
+            ("basalt/v0.14.0", "v0.14.0"),
+            ("release-1.10.0-tag", "v1.10.0-tag"),
+            ("RELEASE_7_5", "v7_5"),
+            ("nightly-2", "nightly-2"),
+            ("local", "local"),
+            ("https://x/v1.2/a.sh", "https://x/v1.2/a.sh"),
+        ] {
+            assert_eq!(v_version(version), shown);
         }
     }
 

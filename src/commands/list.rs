@@ -120,7 +120,7 @@ fn list_installed_packages(config: &Config) -> Result<()> {
         println!(
             "{:<20} {:<10} {:<12} {}",
             display_name,
-            first_pkg.version,
+            crate::core::version::display_version(&first_pkg.version),
             source_display.cyan(),
             description
         );
