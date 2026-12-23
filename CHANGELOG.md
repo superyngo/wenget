@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(repair): `repair --force` no longer removes the `wenget` command itself after an install with `install.sh`
 - fix(config): a broken `config.toml` no longer drops `custom_bin_path`, as long as that line itself is valid; `add`, `repair` and `del` keep using that directory (LA-5)
 - docs: close phase 4 of the audit fixes (CM-3, CM-10, CM-14, PL-7 to PL-10, IN-7, IN-8) in `BACKLOG.md`, open LA-5
 - fix(update,del,bucket): `update`, `del` and `bucket del` exit with an error for a name that does not exist, after handling the others; `bucket add` succeeds when the same bucket is already there and fails when the name is taken by another URL; a failed `del` is an error (audit CM-14)

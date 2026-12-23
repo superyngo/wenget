@@ -321,7 +321,8 @@ pub fn provable_orphan_shims(paths: &WenPaths, set: &InstalledSet) -> Result<Vec
             Some(name) => name.to_string(),
             None => continue,
         };
-        if owned.contains(&command) {
+        // The installers put wenget itself under apps/ without a record
+        if command == "wenget" || owned.contains(&command) {
             continue;
         }
         if points_into_apps(&path, &apps_dir) {

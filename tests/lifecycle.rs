@@ -338,3 +338,25 @@ fn python_script_uses_the_interpreter_that_works() {
     sb.wenget().args(["del", "-y", "tool"]).assert().success();
     assert!(sb.launcher("tool").is_none());
 }
+
+/// The installers put wenget itself under `apps/wenget`, without a package record
+#[test]
+fn repair_keeps_the_launcher_of_wenget_itself() {
+    let sb = Sandbox::new();
+    let bin = sb.root().join("bin");
+    let exe = sb.app_dir("wenget").join("wenget.exe");
+    fs::create_dir_all(&bin).unwrap();
+    fs::create_dir_all(sb.app_dir("wenget")).unwrap();
+    fs::write(&exe, "x").unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&exe, bin.join("wenget")).unwrap();
+    #[cfg(windows)]
+    fs::write(
+        bin.join("wenget.cmd"),
+        "@echo off\r\n\"%~dp0..\\apps\\wenget\\wenget.exe\" %*\r\n",
+    )
+    .unwrap();
+
+    sb.wenget().args(["repair", "--force"]).assert().success();
+    assert!(sb.launcher("wenget").is_some());
+}
