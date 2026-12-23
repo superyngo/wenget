@@ -2054,4 +2054,38 @@ mod tests {
             keys
         );
     }
+
+    /// Every asset in the latest release of every bucket package (2026-12-23) and the platforms
+    /// it is filed under. After a rule change, run with `UPDATE_GOLDEN=1` and review the diff: a
+    /// package must not lose its only asset for a platform.
+    #[test]
+    fn test_bucket_assets_golden() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/src/core/testdata/asset_platforms.tsv"
+        );
+        let golden = std::fs::read_to_string(path).unwrap();
+        let mut got = String::new();
+        for line in golden.lines() {
+            let mut cols = line.split('\t');
+            let (pkg, name) = (cols.next().unwrap(), cols.next().unwrap());
+            let asset = BinaryAsset {
+                name: name.to_string(),
+                url: String::new(),
+                size: 0,
+            };
+            let mut ids: Vec<_> = BinarySelector::extract_platforms(&[asset])
+                .into_keys()
+                .collect();
+            ids.sort();
+            got += &format!("{pkg}\t{name}\t{}\n", ids.join(","));
+        }
+        if std::env::var_os("UPDATE_GOLDEN").is_some() {
+            std::fs::write(path, got).unwrap();
+            return;
+        }
+        for (want, got) in golden.lines().zip(got.lines()) {
+            assert_eq!(got, want);
+        }
+    }
 }

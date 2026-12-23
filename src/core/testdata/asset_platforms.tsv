@@ -1,0 +1,2269 @@
+Agenvoy	agen-v1.6.17-darwin-arm64.tar.gz	macos-aarch64
+Agenvoy	agen-v1.6.17-darwin-arm64.tar.gz.sha256	
+Agenvoy	agen-v1.6.17-linux-amd64.tar.gz	linux-x86_64
+Agenvoy	agen-v1.6.17-linux-amd64.tar.gz.sha256	
+Agenvoy	agen-v1.6.17-linux-arm64.tar.gz	linux-aarch64
+Agenvoy	agen-v1.6.17-linux-arm64.tar.gz.sha256	
+FFmpeg-Builds	checksums.sha256	
+FFmpeg-Builds	ffmpeg-master-latest-linux64-gpl-shared.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-linux64-gpl.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-linux64-lgpl-shared.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-linux64-lgpl.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-gpl.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-linuxarm64-lgpl.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-master-latest-win64-gpl-shared.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-gpl.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl-shared.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-win64-lgpl.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl-shared.zip	
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-gpl.zip	
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl-shared.zip	
+FFmpeg-Builds	ffmpeg-master-latest-winarm64-lgpl.zip	
+FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip	
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip	
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip	
+FFmpeg-Builds	ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip	
+FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz	linux-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz	linux-aarch64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip	windows-aarch64,windows-i686,windows-x86_64
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip	
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip	
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip	
+FFmpeg-Builds	ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip	
+Komac	SHA256SUMS	
+Komac	komac-2.17.2-1.aarch64.rpm	
+Komac	komac-2.17.2-1.x86_64.rpm	
+Komac	komac-2.17.2-aarch64-apple-darwin.tar.gz	macos-aarch64
+Komac	komac-2.17.2-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+Komac	komac-2.17.2-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+Komac	komac-2.17.2-x86_64-apple-darwin.tar.gz	macos-x86_64
+Komac	komac-2.17.2-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+Komac	komac-2.17.2-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+Komac	komac-setup-2.17.2-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+Komac	komac-setup-2.17.2-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+Komac	komac_2.17.2-1_amd64.deb	
+Komac	komac_2.17.2-1_arm64.deb	
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-arm64_20260629.tar.gz	linux-aarch64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-x64_20260629.tar.gz	linux-x86_64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_linux-arm64_20260629.tar.gz	linux-aarch64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_linux-x64_20260629.tar.gz	linux-x86_64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_osx-arm64_20260629.tar.gz	macos-aarch64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_osx-x64_20260629.tar.gz	macos-x86_64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_win-NT6.0-x86_20260629.zip	windows-i686
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_win-arm64_20260629.zip	windows-aarch64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_win-x64_20260629.zip	windows-x86_64
+Termix	SHA256SUMS	
+Termix	SHA256SUMS.intoto.jsonl	
+Termix	SHA256SUMS.sig	
+Termix	SHA256SUMS.sigstore.json	
+Termix	com.karmaa.termix.flatpakref	
+Termix	latest-linux-arm64.yml	
+Termix	latest-linux.yml	
+Termix	latest-mac.yml	
+Termix	latest.yml	
+Termix	termix.rb	
+Termix	termix_linux_aarch64_flatpak.flatpak	linux-aarch64
+Termix	termix_linux_arm64_appimage.AppImage	
+Termix	termix_linux_arm64_deb.deb	
+Termix	termix_linux_arm64_portable.tar.gz	linux-aarch64
+Termix	termix_linux_flatpak.flatpak	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+Termix	termix_linux_x64_appimage.AppImage	
+Termix	termix_linux_x64_deb.deb	
+Termix	termix_linux_x64_full_appimage.AppImage	
+Termix	termix_linux_x64_full_deb.deb	
+Termix	termix_linux_x64_portable.tar.gz	linux-x86_64
+Termix	termix_macos_arm64_dmg.dmg	
+Termix	termix_macos_arm64_update.zip	macos-aarch64
+Termix	termix_macos_arm64_update.zip.blockmap	macos-aarch64
+Termix	termix_macos_universal_dmg.dmg	
+Termix	termix_macos_universal_full_dmg.dmg	
+Termix	termix_macos_universal_mas.pkg	
+Termix	termix_macos_x64_dmg.dmg	
+Termix	termix_macos_x64_update.zip	macos-x86_64
+Termix	termix_macos_x64_update.zip.blockmap	macos-x86_64
+Termix	termix_sbom.cdx.json	
+Termix	termix_windows_arm64_msi.msi	
+Termix	termix_windows_arm64_nsis.exe	windows-aarch64
+Termix	termix_windows_arm64_portable.zip	windows-aarch64
+Termix	termix_windows_x64_full_nsis.exe	windows-x86_64
+Termix	termix_windows_x64_msi.msi	
+Termix	termix_windows_x64_nsis.exe	windows-x86_64
+Termix	termix_windows_x64_nsis.exe.blockmap	windows-x86_64
+Termix	termix_windows_x64_portable.zip	windows-x86_64
+agd	SHA256SUMS	
+agd	agd-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+agd	agd-linux-aarch64.tar.gz	linux-aarch64
+agd	agd-linux-armv7-musl.tar.gz	linux-armv7-musl
+agd	agd-linux-armv7.tar.gz	linux-armv7
+agd	agd-linux-i686-musl.tar.gz	linux-i686-musl
+agd	agd-linux-i686.tar.gz	linux-i686
+agd	agd-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+agd	agd-linux-x86_64.tar.gz	linux-x86_64
+agd	agd-macos-aarch64.tar.gz	macos-aarch64
+agd	agd-macos-x86_64.tar.gz	macos-x86_64
+agd	agd-windows-aarch64.zip	windows-aarch64
+agd	agd-windows-i686.zip	windows-i686
+agd	agd-windows-x86_64.zip	windows-x86_64
+agm	SHA256SUMS	
+agm	agm-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+agm	agm-linux-aarch64.tar.gz	linux-aarch64
+agm	agm-linux-armv7-musl.tar.gz	linux-armv7-musl
+agm	agm-linux-armv7.tar.gz	linux-armv7
+agm	agm-linux-i686-musl.tar.gz	linux-i686-musl
+agm	agm-linux-i686.tar.gz	linux-i686
+agm	agm-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+agm	agm-linux-x86_64.tar.gz	linux-x86_64
+agm	agm-macos-aarch64.tar.gz	macos-aarch64
+agm	agm-macos-x86_64.tar.gz	macos-x86_64
+agm	agm-windows-i686.zip	windows-i686
+agm	agm-windows-x86_64.zip	windows-x86_64
+ai-config-manager	aimgr_3.9.0_darwin_amd64.tar.gz	macos-x86_64
+ai-config-manager	aimgr_3.9.0_darwin_arm64.tar.gz	macos-aarch64
+ai-config-manager	aimgr_3.9.0_linux_amd64.tar.gz	linux-x86_64
+ai-config-manager	aimgr_3.9.0_linux_arm64.tar.gz	linux-aarch64
+ai-config-manager	aimgr_3.9.0_windows_amd64.zip	windows-x86_64
+ai-config-manager	aimgr_3.9.0_windows_arm64.zip	windows-aarch64
+ai-config-manager	checksums.txt	
+alist	alist-android-386.tar.gz	linux-i686
+alist	alist-android-amd64.tar.gz	linux-x86_64
+alist	alist-android-arm.tar.gz	
+alist	alist-android-arm64.tar.gz	linux-aarch64
+alist	alist-darwin-amd64.tar.gz	macos-x86_64
+alist	alist-darwin-arm64.tar.gz	macos-aarch64
+alist	alist-freebsd-amd64.tar.gz	freebsd-x86_64
+alist	alist-freebsd-arm64.tar.gz	freebsd-aarch64
+alist	alist-freebsd-i386.tar.gz	
+alist	alist-linux-386.tar.gz	linux-i686
+alist	alist-linux-amd64.tar.gz	linux-x86_64
+alist	alist-linux-arm-5.tar.gz	linux-armv7
+alist	alist-linux-arm-6.tar.gz	linux-armv7
+alist	alist-linux-arm-7.tar.gz	linux-armv7
+alist	alist-linux-arm64.tar.gz	linux-aarch64
+alist	alist-linux-mips.tar.gz	
+alist	alist-linux-mips64.tar.gz	
+alist	alist-linux-mips64le.tar.gz	
+alist	alist-linux-mipsle.tar.gz	
+alist	alist-linux-musl-amd64.tar.gz	linux-x86_64-musl
+alist	alist-linux-musl-arm64.tar.gz	linux-aarch64-musl
+alist	alist-linux-musl-mips.tar.gz	
+alist	alist-linux-musl-mips64.tar.gz	
+alist	alist-linux-musl-mips64le.tar.gz	
+alist	alist-linux-musl-mipsle.tar.gz	
+alist	alist-linux-musl-ppc64le.tar.gz	
+alist	alist-linux-musl-s390x.tar.gz	
+alist	alist-linux-musleabi-arm.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabi-armel.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabi-armv5l.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabi-armv6.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabi-armv7m.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-arm.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-armel.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-armv5l.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-armv6.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-armv7l.tar.gz	linux-armv7-musl
+alist	alist-linux-musleabihf-armv7r.tar.gz	linux-armv7-musl
+alist	alist-linux-ppc64le.tar.gz	
+alist	alist-linux-riscv64.tar.gz	
+alist	alist-linux-s390x.tar.gz	
+alist	alist-windows-386.zip	windows-i686
+alist	alist-windows-amd64-upx.zip	windows-x86_64
+alist	alist-windows-amd64.zip	windows-x86_64
+alist	alist-windows-arm64.zip	windows-aarch64
+alist	md5-android.txt	
+alist	md5-freebsd.txt	
+alist	md5-linux-musl-arm.txt	
+alist	md5-linux-musl.txt	
+alist	md5.txt	
+antigravity-cli	agy_cli_linux_arm64.tar.gz	linux-aarch64
+antigravity-cli	agy_cli_linux_x64.tar.gz	linux-x86_64
+antigravity-cli	agy_cli_mac_arm64.tar.gz	macos-aarch64
+antigravity-cli	agy_cli_mac_x64.tar.gz	macos-x86_64
+antigravity-cli	agy_cli_windows_arm64.zip	windows-aarch64
+antigravity-cli	agy_cli_windows_x64.zip	windows-x86_64
+aria2	aria2-1.37.0-aarch64-linux-android-build1.zip	linux-aarch64
+aria2	aria2-1.37.0-win-32bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
+aria2	aria2-1.37.0-win-64bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
+aria2	aria2-1.37.0.tar.bz2	
+aria2	aria2-1.37.0.tar.gz	
+aria2	aria2-1.37.0.tar.xz	
+basalt	basalt-0.14.0-aarch64-apple-darwin.tar.gz	macos-aarch64
+basalt	basalt-0.14.0-aarch64-apple-darwin.tar.gz.sha256	
+basalt	basalt-0.14.0-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+basalt	basalt-0.14.0-aarch64-unknown-linux-gnu.tar.gz.sha256	
+basalt	basalt-0.14.0-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+basalt	basalt-0.14.0-aarch64-unknown-linux-musl.tar.gz.sha256	
+basalt	basalt-0.14.0-armv7-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+basalt	basalt-0.14.0-armv7-unknown-linux-gnueabihf.tar.gz.sha256	
+basalt	basalt-0.14.0-x86_64-apple-darwin.tar.gz	macos-x86_64
+basalt	basalt-0.14.0-x86_64-apple-darwin.tar.gz.sha256	
+basalt	basalt-0.14.0-x86_64-pc-windows-gnu.zip	windows-x86_64-gnu
+basalt	basalt-0.14.0-x86_64-pc-windows-gnu.zip.sha256	
+basalt	basalt-0.14.0-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+basalt	basalt-0.14.0-x86_64-pc-windows-msvc.zip.sha256	
+basalt	basalt-0.14.0-x86_64-unknown-freebsd.tar.gz	freebsd-x86_64
+basalt	basalt-0.14.0-x86_64-unknown-freebsd.tar.gz.sha256	
+basalt	basalt-0.14.0-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+basalt	basalt-0.14.0-x86_64-unknown-linux-gnu.tar.gz.sha256	
+basalt	basalt-0.14.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+basalt	basalt-0.14.0-x86_64-unknown-linux-musl.tar.gz.sha256	
+bat	bat-musl_0.27.0_musl-linux-amd64.deb	
+bat	bat-musl_0.27.0_musl-linux-arm64.deb	
+bat	bat-musl_0.27.0_musl-linux-armhf.deb	
+bat	bat-musl_0.27.0_musl-linux-i686.deb	
+bat	bat-v0.27.0-aarch64-apple-darwin.tar.gz	macos-aarch64
+bat	bat-v0.27.0-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+bat	bat-v0.27.0-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+bat	bat-v0.27.0-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+bat	bat-v0.27.0-arm-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+bat	bat-v0.27.0-arm-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+bat	bat-v0.27.0-i686-pc-windows-msvc.zip	windows-i686-msvc
+bat	bat-v0.27.0-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+bat	bat-v0.27.0-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+bat	bat-v0.27.0-x86_64-apple-darwin.tar.gz	macos-x86_64
+bat	bat-v0.27.0-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+bat	bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+bat	bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+bat	bat_0.27.0_amd64.deb	
+bat	bat_0.27.0_arm64.deb	
+bat	bat_0.27.0_armhf.deb	
+bat	bat_0.27.0_i386.deb	
+bkp	SHA256SUMS	
+bkp	bkp-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+bkp	bkp-linux-aarch64.tar.gz	linux-aarch64
+bkp	bkp-linux-armv7-musl.tar.gz	linux-armv7-musl
+bkp	bkp-linux-armv7.tar.gz	linux-armv7
+bkp	bkp-linux-i686-musl.tar.gz	linux-i686-musl
+bkp	bkp-linux-i686.tar.gz	linux-i686
+bkp	bkp-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+bkp	bkp-linux-x86_64.tar.gz	linux-x86_64
+bkp	bkp-macos-aarch64.tar.gz	macos-aarch64
+bkp	bkp-macos-x86_64.tar.gz	macos-x86_64
+bkp	bkp-windows-aarch64.exe	windows-aarch64
+bkp	bkp-windows-i686.exe	windows-i686
+bkp	bkp-windows-x86_64.exe	windows-x86_64
+bottom	bottom-0.15.0-1.x86_64.rpm	
+bottom	bottom-musl-0.15.0-1.x86_64.rpm	
+bottom	bottom-musl_0.15.0-1_amd64.deb	
+bottom	bottom-musl_0.15.0-1_arm64.deb	
+bottom	bottom-musl_0.15.0-1_armhf.deb	
+bottom	bottom.desktop	
+bottom	bottom_0.15.0-1_amd64.deb	
+bottom	bottom_0.15.0-1_arm64.deb	
+bottom	bottom_0.15.0-1_armhf.deb	
+bottom	bottom_aarch64-apple-darwin.tar.gz	macos-aarch64
+bottom	bottom_aarch64-linux-android.tar.gz	linux-aarch64
+bottom	bottom_aarch64-pc-windows-gnullvm.zip	windows-aarch64-gnu
+bottom	bottom_aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+bottom	bottom_aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+bottom	bottom_aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+bottom	bottom_aarch64_gnullvm_installer.msi	
+bottom	bottom_aarch64_installer.msi	
+bottom	bottom_armv7-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+bottom	bottom_armv7-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+bottom	bottom_i686-pc-windows-msvc.zip	windows-i686-msvc
+bottom	bottom_i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+bottom	bottom_i686-unknown-linux-musl.tar.gz	linux-i686-musl
+bottom	bottom_loongarch64-unknown-linux-gnu.tar.gz	
+bottom	bottom_powerpc64le-unknown-linux-gnu.tar.gz	
+bottom	bottom_riscv64gc-unknown-linux-gnu.tar.gz	
+bottom	bottom_x86_64-apple-darwin.tar.gz	macos-x86_64
+bottom	bottom_x86_64-pc-windows-gnu.zip	windows-x86_64-gnu
+bottom	bottom_x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+bottom	bottom_x86_64-unknown-freebsd.tar.gz	freebsd-x86_64
+bottom	bottom_x86_64-unknown-linux-gnu-2-17.tar.gz	linux-x86_64-gnu
+bottom	bottom_x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+bottom	bottom_x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+bottom	bottom_x86_64-unknown-netbsd.tar.gz	linux-x86_64
+bottom	bottom_x86_64_installer.msi	
+bottom	choco.zip	
+bottom	completion.tar.gz	
+bottom	manpage.tar.gz	
+btop	btop-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+btop	btop-arm-unknown-linux-musleabi.tar.gz	linux-armv7-musl
+btop	btop-armv7-unknown-linux-musleabi.tar.gz	linux-armv7-musl
+btop	btop-i586-unknown-linux-musl.tar.gz	linux-aarch64-musl,linux-armv7-musl,linux-i686-musl,linux-x86_64-musl
+btop	btop-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+btop	btop-m68k-unknown-linux-musl.tar.gz	linux-aarch64-musl,linux-armv7-musl,linux-i686-musl,linux-x86_64-musl
+btop	btop-mips64-unknown-linux-musl.tar.gz	
+btop	btop-powerpc64-unknown-linux-musl.tar.gz	
+btop	btop-riscv64-unknown-linux-musl.tar.gz	
+btop	btop-s390x-ibm-linux-musl.tar.gz	
+btop	btop-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+bun	SHASUMS256.txt	
+bun	SHASUMS256.txt.asc	
+bun	bun-darwin-aarch64-profile.zip	macos-aarch64
+bun	bun-darwin-aarch64.zip	macos-aarch64
+bun	bun-darwin-x64-baseline-profile.zip	macos-x86_64
+bun	bun-darwin-x64-baseline.zip	macos-x86_64
+bun	bun-darwin-x64-profile.zip	macos-x86_64
+bun	bun-darwin-x64.zip	macos-x86_64
+bun	bun-freebsd-aarch64-profile.zip	freebsd-aarch64
+bun	bun-freebsd-aarch64.zip	freebsd-aarch64
+bun	bun-freebsd-x64-baseline-profile.zip	freebsd-x86_64
+bun	bun-freebsd-x64-baseline.zip	freebsd-x86_64
+bun	bun-freebsd-x64-profile.zip	freebsd-x86_64
+bun	bun-freebsd-x64.zip	freebsd-x86_64
+bun	bun-linux-aarch64-android-profile.zip	linux-aarch64
+bun	bun-linux-aarch64-android.zip	linux-aarch64
+bun	bun-linux-aarch64-musl-profile.zip	linux-aarch64-musl
+bun	bun-linux-aarch64-musl.zip	linux-aarch64-musl
+bun	bun-linux-aarch64-profile.zip	linux-aarch64
+bun	bun-linux-aarch64.zip	linux-aarch64
+bun	bun-linux-x64-android-baseline-profile.zip	linux-x86_64
+bun	bun-linux-x64-android-baseline.zip	linux-x86_64
+bun	bun-linux-x64-android-profile.zip	linux-x86_64
+bun	bun-linux-x64-android.zip	linux-x86_64
+bun	bun-linux-x64-baseline-profile.zip	linux-x86_64
+bun	bun-linux-x64-baseline.zip	linux-x86_64
+bun	bun-linux-x64-musl-baseline-profile.zip	linux-x86_64-musl
+bun	bun-linux-x64-musl-baseline.zip	linux-x86_64-musl
+bun	bun-linux-x64-musl-profile.zip	linux-x86_64-musl
+bun	bun-linux-x64-musl.zip	linux-x86_64-musl
+bun	bun-linux-x64-profile.zip	linux-x86_64
+bun	bun-linux-x64.zip	linux-x86_64
+bun	bun-windows-aarch64-profile.zip	windows-aarch64
+bun	bun-windows-aarch64.zip	windows-aarch64
+bun	bun-windows-x64-baseline-profile.zip	windows-x86_64
+bun	bun-windows-x64-baseline.zip	windows-x86_64
+bun	bun-windows-x64-profile.zip	windows-x86_64
+bun	bun-windows-x64.zip	windows-x86_64
+carbonyl	carbonyl.linux-amd64.zip	linux-x86_64
+carbonyl	carbonyl.linux-arm64.zip	linux-aarch64
+carbonyl	carbonyl.macos-amd64.zip	macos-x86_64
+carbonyl	carbonyl.macos-arm64.zip	macos-aarch64
+cate	SHA256SUMS	
+cate	cate-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+cate	cate-linux-aarch64.tar.gz	linux-aarch64
+cate	cate-linux-armv7-musl.tar.gz	linux-armv7-musl
+cate	cate-linux-armv7.tar.gz	linux-armv7
+cate	cate-linux-i686-musl.tar.gz	linux-i686-musl
+cate	cate-linux-i686.tar.gz	linux-i686
+cate	cate-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+cate	cate-linux-x86_64.tar.gz	linux-x86_64
+cate	cate-macos-aarch64.tar.gz	macos-aarch64
+cate	cate-macos-x86_64.tar.gz	macos-x86_64
+cate	cate-windows-i686.exe	windows-i686
+cate	cate-windows-x86_64.exe	windows-x86_64
+chezmoi	chezmoi-2.75.0-aarch64.rpm	
+chezmoi	chezmoi-2.75.0-armhfp.rpm	
+chezmoi	chezmoi-2.75.0-armv5l.rpm	
+chezmoi	chezmoi-2.75.0-i686.rpm	
+chezmoi	chezmoi-2.75.0-loong64.rpm	
+chezmoi	chezmoi-2.75.0-mips64.rpm	
+chezmoi	chezmoi-2.75.0-mips64le.rpm	
+chezmoi	chezmoi-2.75.0-ppc64.rpm	
+chezmoi	chezmoi-2.75.0-ppc64le.rpm	
+chezmoi	chezmoi-2.75.0-riscv64.rpm	
+chezmoi	chezmoi-2.75.0-s390x.rpm	
+chezmoi	chezmoi-2.75.0-x86_64.rpm	
+chezmoi	chezmoi-2.75.0.tar.gz	
+chezmoi	chezmoi-darwin-arm64	macos-aarch64
+chezmoi	chezmoi-linux-amd64	linux-x86_64
+chezmoi	chezmoi-linux-amd64-musl	linux-x86_64-musl
+chezmoi	chezmoi-windows-amd64.exe	windows-x86_64
+chezmoi	chezmoi_2.75.0_android_arm64.tar.gz	linux-aarch64
+chezmoi	chezmoi_2.75.0_android_arm64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_checksums.txt	
+chezmoi	chezmoi_2.75.0_checksums.txt.sigstore.json	
+chezmoi	chezmoi_2.75.0_darwin_amd64.tar.gz	macos-x86_64
+chezmoi	chezmoi_2.75.0_darwin_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_darwin_arm64.tar.gz	macos-aarch64
+chezmoi	chezmoi_2.75.0_darwin_arm64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_freebsd_amd64.tar.gz	freebsd-x86_64
+chezmoi	chezmoi_2.75.0_freebsd_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_freebsd_arm64.tar.gz	freebsd-aarch64
+chezmoi	chezmoi_2.75.0_freebsd_arm64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_freebsd_armv5.tar.gz	
+chezmoi	chezmoi_2.75.0_freebsd_armv5.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_freebsd_armv6.tar.gz	
+chezmoi	chezmoi_2.75.0_freebsd_armv6.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_freebsd_i386.tar.gz	
+chezmoi	chezmoi_2.75.0_freebsd_i386.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux-glibc_amd64.tar.gz	linux-x86_64-gnu
+chezmoi	chezmoi_2.75.0_linux-glibc_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux-musl_amd64.tar.gz	linux-x86_64-musl
+chezmoi	chezmoi_2.75.0_linux-musl_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_386.apk	
+chezmoi	chezmoi_2.75.0_linux_386.pkg.tar.zst	
+chezmoi	chezmoi_2.75.0_linux_amd64.apk	
+chezmoi	chezmoi_2.75.0_linux_amd64.deb	
+chezmoi	chezmoi_2.75.0_linux_amd64.pkg.tar.zst	
+chezmoi	chezmoi_2.75.0_linux_amd64.tar.gz	linux-x86_64
+chezmoi	chezmoi_2.75.0_linux_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_arm64.apk	
+chezmoi	chezmoi_2.75.0_linux_arm64.deb	
+chezmoi	chezmoi_2.75.0_linux_arm64.pkg.tar.zst	
+chezmoi	chezmoi_2.75.0_linux_arm64.tar.gz	linux-aarch64
+chezmoi	chezmoi_2.75.0_linux_arm64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_armel.deb	
+chezmoi	chezmoi_2.75.0_linux_armhf.deb	
+chezmoi	chezmoi_2.75.0_linux_armv5.apk	
+chezmoi	chezmoi_2.75.0_linux_armv5.tar.gz	linux-armv7
+chezmoi	chezmoi_2.75.0_linux_armv5.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_armv6.apk	
+chezmoi	chezmoi_2.75.0_linux_armv6.tar.gz	linux-armv7
+chezmoi	chezmoi_2.75.0_linux_armv6.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_i386.deb	
+chezmoi	chezmoi_2.75.0_linux_i386.tar.gz	linux-i686
+chezmoi	chezmoi_2.75.0_linux_i386.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_loong64.apk	
+chezmoi	chezmoi_2.75.0_linux_loong64.deb	
+chezmoi	chezmoi_2.75.0_linux_loong64.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_loong64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_mips64.deb	
+chezmoi	chezmoi_2.75.0_linux_mips64_hardfloat.apk	
+chezmoi	chezmoi_2.75.0_linux_mips64_hardfloat.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_mips64_hardfloat.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_mips64le.deb	
+chezmoi	chezmoi_2.75.0_linux_mips64le_hardfloat.apk	
+chezmoi	chezmoi_2.75.0_linux_mips64le_hardfloat.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_mips64le_hardfloat.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_ppc64.apk	
+chezmoi	chezmoi_2.75.0_linux_ppc64.deb	
+chezmoi	chezmoi_2.75.0_linux_ppc64.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_ppc64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_ppc64le.apk	
+chezmoi	chezmoi_2.75.0_linux_ppc64le.deb	
+chezmoi	chezmoi_2.75.0_linux_ppc64le.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_ppc64le.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_riscv64.apk	
+chezmoi	chezmoi_2.75.0_linux_riscv64.deb	
+chezmoi	chezmoi_2.75.0_linux_riscv64.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_riscv64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_linux_s390x.apk	
+chezmoi	chezmoi_2.75.0_linux_s390x.deb	
+chezmoi	chezmoi_2.75.0_linux_s390x.tar.gz	
+chezmoi	chezmoi_2.75.0_linux_s390x.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_openbsd_amd64.tar.gz	linux-x86_64
+chezmoi	chezmoi_2.75.0_openbsd_amd64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_openbsd_arm64.tar.gz	linux-aarch64
+chezmoi	chezmoi_2.75.0_openbsd_arm64.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_openbsd_armv5.tar.gz	
+chezmoi	chezmoi_2.75.0_openbsd_armv5.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_openbsd_armv6.tar.gz	
+chezmoi	chezmoi_2.75.0_openbsd_armv6.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_openbsd_i386.tar.gz	linux-i686
+chezmoi	chezmoi_2.75.0_openbsd_i386.tar.gz.sbom.json	
+chezmoi	chezmoi_2.75.0_windows_386.msix	
+chezmoi	chezmoi_2.75.0_windows_amd64.msix	
+chezmoi	chezmoi_2.75.0_windows_amd64.zip	windows-x86_64
+chezmoi	chezmoi_2.75.0_windows_amd64.zip.sbom.json	
+chezmoi	chezmoi_2.75.0_windows_arm64.msix	
+chezmoi	chezmoi_2.75.0_windows_arm64.zip	windows-aarch64
+chezmoi	chezmoi_2.75.0_windows_arm64.zip.sbom.json	
+chezmoi	chezmoi_2.75.0_windows_i386.zip	windows-i686
+chezmoi	chezmoi_2.75.0_windows_i386.zip.sbom.json	
+chezmoi	chezmoi_cosign.pub	
+cli	gh_2.108.0_checksums.txt	
+cli	gh_2.108.0_linux_386.deb	
+cli	gh_2.108.0_linux_386.rpm	
+cli	gh_2.108.0_linux_386.tar.gz	linux-i686
+cli	gh_2.108.0_linux_amd64.deb	
+cli	gh_2.108.0_linux_amd64.rpm	
+cli	gh_2.108.0_linux_amd64.tar.gz	linux-x86_64
+cli	gh_2.108.0_linux_arm64.deb	
+cli	gh_2.108.0_linux_arm64.rpm	
+cli	gh_2.108.0_linux_arm64.tar.gz	linux-aarch64
+cli	gh_2.108.0_linux_armv6.deb	
+cli	gh_2.108.0_linux_armv6.rpm	
+cli	gh_2.108.0_linux_armv6.tar.gz	linux-armv7
+cli	gh_2.108.0_macOS_amd64.zip	macos-x86_64
+cli	gh_2.108.0_macOS_arm64.zip	macos-aarch64
+cli	gh_2.108.0_macOS_universal.pkg	
+cli	gh_2.108.0_windows_386.msi	
+cli	gh_2.108.0_windows_386.zip	windows-i686
+cli	gh_2.108.0_windows_amd64.msi	
+cli	gh_2.108.0_windows_amd64.zip	windows-x86_64
+cli	gh_2.108.0_windows_arm64.msi	
+cli	gh_2.108.0_windows_arm64.zip	windows-aarch64
+cloudflared	cloudflared-amd64.pkg	
+cloudflared	cloudflared-arm64.pkg	
+cloudflared	cloudflared-darwin-amd64.tgz	macos-x86_64
+cloudflared	cloudflared-darwin-arm64.tgz	macos-aarch64
+cloudflared	cloudflared-fips-linux-amd64	linux-x86_64
+cloudflared	cloudflared-fips-linux-amd64.deb	
+cloudflared	cloudflared-fips-linux-x86_64.rpm	
+cloudflared	cloudflared-linux-386	linux-i686
+cloudflared	cloudflared-linux-386.deb	
+cloudflared	cloudflared-linux-386.rpm	
+cloudflared	cloudflared-linux-aarch64.rpm	
+cloudflared	cloudflared-linux-amd64	linux-x86_64
+cloudflared	cloudflared-linux-amd64.deb	
+cloudflared	cloudflared-linux-arm	linux-armv7
+cloudflared	cloudflared-linux-arm.deb	
+cloudflared	cloudflared-linux-arm.rpm	
+cloudflared	cloudflared-linux-arm64	linux-aarch64
+cloudflared	cloudflared-linux-arm64.deb	
+cloudflared	cloudflared-linux-armhf	linux-armv7
+cloudflared	cloudflared-linux-armhf.deb	
+cloudflared	cloudflared-linux-armhf.rpm	
+cloudflared	cloudflared-linux-x86_64.rpm	
+cloudflared	cloudflared-windows-386.exe	windows-i686
+cloudflared	cloudflared-windows-386.msi	
+cloudflared	cloudflared-windows-amd64.exe	windows-x86_64
+cloudflared	cloudflared-windows-amd64.msi	
+codebase-memory-mcp	checksums.txt	
+codebase-memory-mcp	checksums.txt.bundle	
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb.bundle	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.tar.gz	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.tar.gz.bundle	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb.bundle	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.tar.gz	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.tar.gz.bundle	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb.bundle	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.tar.gz	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.tar.gz.bundle	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64.tar.gz	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64.tar.gz.bundle	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.tar.gz	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.tar.gz.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64.tar.gz	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64.tar.gz.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-ui-darwin-amd64.tar.gz	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-ui-darwin-arm64.tar.gz	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-ui-linux-amd64-portable.tar.gz	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-ui-linux-amd64.tar.gz	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-ui-linux-arm64-portable.tar.gz	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-ui-linux-arm64.tar.gz	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-ui-windows-amd64.zip	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-ui-windows-arm64.zip	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb.bundle	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.zip	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.zip.bundle	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb.bundle	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.zip	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.zip.bundle	windows-aarch64
+codebase-memory-mcp	release-candidates.tsv	
+codebase-memory-mcp	release-candidates.tsv.bundle	
+codebase-memory-mcp	release-selection.tsv	
+codebase-memory-mcp	release-selection.tsv.bundle	
+codebase-memory-mcp	sbom.json	
+codebase-memory-mcp	virustotal-associations.tsv	
+codebase-memory-mcp	virustotal-candidate-results.tsv	
+codebase-memory-mcp	virustotal-candidate-results.tsv.bundle	
+codebase-memory-mcp	virustotal-evidence-checksums.txt	
+codebase-memory-mcp	virustotal-results.tsv	
+codebase-memory-mcp	virustotal-scan-set.tsv	
+codegraph	SHA256SUMS	
+codegraph	codegraph-darwin-arm64.tar.gz	macos-aarch64
+codegraph	codegraph-darwin-x64.tar.gz	macos-x86_64
+codegraph	codegraph-linux-arm64.tar.gz	linux-aarch64
+codegraph	codegraph-linux-x64.tar.gz	linux-x86_64
+codegraph	codegraph-win32-arm64.zip	windows-aarch64
+codegraph	codegraph-win32-x64.zip	windows-x86_64
+codex	argument-comment-lint	
+codex	argument-comment-lint-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	argument-comment-lint-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+codex	argument-comment-lint-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+codex	argument-comment-lint-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+codex	bwrap	
+codex	bwrap-aarch64-unknown-linux-musl.sigstore	
+codex	bwrap-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	bwrap-aarch64-unknown-linux-musl.zst	
+codex	bwrap-x86_64-unknown-linux-musl.sigstore	
+codex	bwrap-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	bwrap-x86_64-unknown-linux-musl.zst	
+codex	codex	
+codex	codex-aarch64-apple-darwin.dmg	
+codex	codex-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-aarch64-apple-darwin.zst	
+codex	codex-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-aarch64-unknown-linux-musl.sigstore	
+codex	codex-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-aarch64-unknown-linux-musl.zst	
+codex	codex-app-server	
+codex	codex-app-server-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-app-server-aarch64-apple-darwin.zst	
+codex	codex-app-server-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-app-server-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-app-server-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-app-server-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-app-server-aarch64-unknown-linux-musl.sigstore	
+codex	codex-app-server-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-app-server-aarch64-unknown-linux-musl.zst	
+codex	codex-app-server-package-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-app-server-package-aarch64-apple-darwin.tar.zst	
+codex	codex-app-server-package-aarch64-pc-windows-msvc.tar.gz	windows-aarch64-msvc
+codex	codex-app-server-package-aarch64-pc-windows-msvc.tar.zst	
+codex	codex-app-server-package-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-app-server-package-aarch64-unknown-linux-musl.tar.zst	
+codex	codex-app-server-package-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-app-server-package-x86_64-apple-darwin.tar.zst	
+codex	codex-app-server-package-x86_64-pc-windows-msvc.tar.gz	windows-x86_64-msvc
+codex	codex-app-server-package-x86_64-pc-windows-msvc.tar.zst	
+codex	codex-app-server-package-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-app-server-package-x86_64-unknown-linux-musl.tar.zst	
+codex	codex-app-server-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-app-server-x86_64-apple-darwin.zst	
+codex	codex-app-server-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-app-server-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-app-server-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-app-server-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-app-server-x86_64-unknown-linux-musl.sigstore	
+codex	codex-app-server-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-app-server-x86_64-unknown-linux-musl.zst	
+codex	codex-code-mode-host-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-code-mode-host-aarch64-apple-darwin.zst	
+codex	codex-code-mode-host-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-code-mode-host-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-code-mode-host-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-code-mode-host-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-code-mode-host-aarch64-unknown-linux-musl.sigstore	
+codex	codex-code-mode-host-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-code-mode-host-aarch64-unknown-linux-musl.zst	
+codex	codex-code-mode-host-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-code-mode-host-x86_64-apple-darwin.zst	
+codex	codex-code-mode-host-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-code-mode-host-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-code-mode-host-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-code-mode-host-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-code-mode-host-x86_64-unknown-linux-musl.sigstore	
+codex	codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-code-mode-host-x86_64-unknown-linux-musl.zst	
+codex	codex-command-runner	
+codex	codex-command-runner-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-command-runner-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-command-runner-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-command-runner-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-command-runner-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-command-runner-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-command-runner-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-command-runner-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-exec-server-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-exec-server-aarch64-apple-darwin.zst	
+codex	codex-exec-server-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-exec-server-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-exec-server-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-exec-server-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-exec-server-aarch64-unknown-linux-musl.sigstore	
+codex	codex-exec-server-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-exec-server-aarch64-unknown-linux-musl.zst	
+codex	codex-exec-server-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-exec-server-x86_64-apple-darwin.zst	
+codex	codex-exec-server-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-exec-server-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-exec-server-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-exec-server-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-exec-server-x86_64-unknown-linux-musl.sigstore	
+codex	codex-exec-server-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-exec-server-x86_64-unknown-linux-musl.zst	
+codex	codex-npm-0.179.0.tgz	
+codex	codex-npm-darwin-arm64-0.179.0.tgz	macos-aarch64
+codex	codex-npm-darwin-x64-0.179.0.tgz	macos-x86_64
+codex	codex-npm-linux-arm64-0.179.0.tgz	linux-aarch64
+codex	codex-npm-linux-x64-0.179.0.tgz	linux-x86_64
+codex	codex-npm-win32-arm64-0.179.0.tgz	windows-aarch64
+codex	codex-npm-win32-x64-0.179.0.tgz	windows-x86_64
+codex	codex-package-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-package-aarch64-apple-darwin.tar.zst	
+codex	codex-package-aarch64-pc-windows-msvc.tar.gz	windows-aarch64-msvc
+codex	codex-package-aarch64-pc-windows-msvc.tar.zst	
+codex	codex-package-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-package-aarch64-unknown-linux-musl.tar.gz.sigstore	
+codex	codex-package-aarch64-unknown-linux-musl.tar.zst	
+codex	codex-package-aarch64-unknown-linux-musl.tar.zst.sigstore	
+codex	codex-package-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-package-x86_64-apple-darwin.tar.zst	
+codex	codex-package-x86_64-pc-windows-msvc.tar.gz	windows-x86_64-msvc
+codex	codex-package-x86_64-pc-windows-msvc.tar.zst	
+codex	codex-package-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-package-x86_64-unknown-linux-musl.tar.gz.sigstore	
+codex	codex-package-x86_64-unknown-linux-musl.tar.zst	
+codex	codex-package-x86_64-unknown-linux-musl.tar.zst.sigstore	
+codex	codex-package_SHA256SUMS	
+codex	codex-provisioned	
+codex	codex-provisioned-package-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-provisioned-package-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-responses-api-proxy	
+codex	codex-responses-api-proxy-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-responses-api-proxy-aarch64-apple-darwin.zst	
+codex	codex-responses-api-proxy-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-responses-api-proxy-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-responses-api-proxy-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-responses-api-proxy-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-responses-api-proxy-aarch64-unknown-linux-musl.sigstore	
+codex	codex-responses-api-proxy-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-responses-api-proxy-aarch64-unknown-linux-musl.zst	
+codex	codex-responses-api-proxy-npm-0.179.0.tgz	
+codex	codex-responses-api-proxy-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-responses-api-proxy-x86_64-apple-darwin.zst	
+codex	codex-responses-api-proxy-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-responses-api-proxy-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-responses-api-proxy-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-responses-api-proxy-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-responses-api-proxy-x86_64-unknown-linux-musl.sigstore	
+codex	codex-responses-api-proxy-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-responses-api-proxy-x86_64-unknown-linux-musl.zst	
+codex	codex-sdk-npm-0.179.0.tgz	
+codex	codex-symbols-aarch64-apple-darwin-app-server.tar.gz	macos-aarch64
+codex	codex-symbols-aarch64-apple-darwin.tar.gz	macos-aarch64
+codex	codex-symbols-aarch64-pc-windows-msvc.tar.gz	windows-aarch64-msvc
+codex	codex-symbols-aarch64-unknown-linux-musl-app-server.tar.gz	linux-aarch64-musl
+codex	codex-symbols-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+codex	codex-symbols-x86_64-apple-darwin-app-server.tar.gz	macos-x86_64
+codex	codex-symbols-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-symbols-x86_64-pc-windows-msvc.tar.gz	windows-x86_64-msvc
+codex	codex-symbols-x86_64-unknown-linux-musl-app-server.tar.gz	linux-x86_64-musl
+codex	codex-symbols-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-windows-sandbox-service	windows-aarch64,windows-i686,windows-x86_64
+codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-windows-sandbox-service-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-windows-sandbox-service-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-windows-sandbox-setup	windows-aarch64,windows-i686,windows-x86_64
+codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
+codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe.tar.gz	windows-aarch64-msvc
+codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe.zip	windows-aarch64-msvc
+codex	codex-windows-sandbox-setup-aarch64-pc-windows-msvc.exe.zst	
+codex	codex-windows-sandbox-setup-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-windows-sandbox-setup-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-windows-sandbox-setup-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-windows-sandbox-setup-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-x86_64-apple-darwin.dmg	
+codex	codex-x86_64-apple-darwin.tar.gz	macos-x86_64
+codex	codex-x86_64-apple-darwin.zst	
+codex	codex-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+codex	codex-x86_64-pc-windows-msvc.exe.tar.gz	windows-x86_64-msvc
+codex	codex-x86_64-pc-windows-msvc.exe.zip	windows-x86_64-msvc
+codex	codex-x86_64-pc-windows-msvc.exe.zst	
+codex	codex-x86_64-unknown-linux-musl.sigstore	
+codex	codex-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+codex	codex-x86_64-unknown-linux-musl.zst	
+codex	config-schema.json	
+codex	install.ps1	
+codex	install.sh	
+codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_10_9_x86_64.whl	linux-x86_64
+codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_11_0_arm64.whl	linux-aarch64
+codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_aarch64.whl	linux-aarch64
+codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_x86_64.whl	linux-x86_64
+codex	openai_codex_cli_bin-0.179.0-py3-none-win_amd64.whl	windows-x86_64
+codex	openai_codex_cli_bin-0.179.0-py3-none-win_arm64.whl	windows-aarch64
+confy	SHA256SUMS	
+confy	confy-aarch64-apple-darwin.tar.gz	macos-aarch64
+confy	confy-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+confy	confy-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+confy	confy-desktop-macos-aarch64.dmg	
+confy	confy-desktop-windows-x86_64.exe	windows-x86_64
+confy	confy-desktop-windows-x86_64.msix	
+confy	confy-windows-arm64.exe	windows-aarch64
+confy	confy-windows-i686.exe	windows-i686
+confy	confy-windows-x86_64.exe	windows-x86_64
+confy	confy-x86_64-apple-darwin.tar.gz	macos-x86_64
+confy	confy-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+confy	confy-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+copilot-cli	SHA256SUMS.txt	
+copilot-cli	copilot-arm64.msi	
+copilot-cli	copilot-darwin-arm64.tar.gz	macos-aarch64
+copilot-cli	copilot-darwin-x64.tar.gz	macos-x86_64
+copilot-cli	copilot-linux-arm64.tar.gz	linux-aarch64
+copilot-cli	copilot-linux-x64.tar.gz	linux-x86_64
+copilot-cli	copilot-linuxmusl-arm64.tar.gz	linux-aarch64-musl
+copilot-cli	copilot-linuxmusl-x64.tar.gz	linux-x86_64-musl
+copilot-cli	copilot-win32-arm64.zip	windows-aarch64
+copilot-cli	copilot-win32-x64.zip	windows-x86_64
+copilot-cli	copilot-x64.msi	
+copilot-cli	github-copilot-1.0.129-darwin-arm64.tgz	macos-aarch64
+copilot-cli	github-copilot-1.0.129-darwin-x64.tgz	macos-x86_64
+copilot-cli	github-copilot-1.0.129-linux-arm64.tgz	linux-aarch64
+copilot-cli	github-copilot-1.0.129-linux-x64.tgz	linux-x86_64
+copilot-cli	github-copilot-1.0.129-linuxmusl-arm64.tgz	linux-aarch64-musl
+copilot-cli	github-copilot-1.0.129-linuxmusl-x64.tgz	linux-x86_64-musl
+copilot-cli	github-copilot-1.0.129-win32-arm64.tgz	windows-aarch64
+copilot-cli	github-copilot-1.0.129-win32-x64.tgz	windows-x86_64
+copilot-cli	github-copilot-1.0.129.tgz	
+coreutils	coreutils-0.13.0-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+coreutils	coreutils-0.13.0-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+coreutils	coreutils-0.13.0-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+coreutils	coreutils-0.13.0-arm-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+coreutils	coreutils-0.13.0-i686-pc-windows-msvc.zip	windows-i686-msvc
+coreutils	coreutils-0.13.0-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+coreutils	coreutils-0.13.0-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+coreutils	coreutils-0.13.0-riscv64gc-unknown-linux-musl.tar.gz	
+coreutils	coreutils-0.13.0-wasm32-wasip1.tar.gz	
+coreutils	coreutils-0.13.0-wasm32-wasip2.tar.gz	
+coreutils	coreutils-0.13.0-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+coreutils	coreutils-0.13.0-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+coreutils	coreutils-0.13.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+crush	checksums.txt	
+crush	checksums.txt.sigstore.json	
+crush	crush-1.1.0-1-aarch64.pkg.tar.zst	
+crush	crush-1.1.0-1-armv7h.pkg.tar.zst	
+crush	crush-1.1.0-1-i686.pkg.tar.zst	
+crush	crush-1.1.0-1-x86_64.pkg.tar.zst	
+crush	crush-1.1.0-1.aarch64.rpm	
+crush	crush-1.1.0-1.armv7hl.rpm	
+crush	crush-1.1.0-1.i386.rpm	
+crush	crush-1.1.0-1.x86_64.rpm	
+crush	crush-1.1.0.tar.gz	
+crush	crush-1.1.0.tar.gz.sbom.json	
+crush	crush_1.1.0_Android_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Android_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Darwin_arm64.tar.gz	macos-aarch64
+crush	crush_1.1.0_Darwin_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Darwin_x86_64.tar.gz	macos-x86_64
+crush	crush_1.1.0_Darwin_x86_64.tar.gz.sbom.json	
+crush	crush_1.1.0_Freebsd_arm64.tar.gz	freebsd-aarch64
+crush	crush_1.1.0_Freebsd_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Freebsd_armv7.tar.gz	
+crush	crush_1.1.0_Freebsd_armv7.tar.gz.sbom.json	
+crush	crush_1.1.0_Freebsd_i386.tar.gz	
+crush	crush_1.1.0_Freebsd_i386.tar.gz.sbom.json	
+crush	crush_1.1.0_Freebsd_x86_64.tar.gz	freebsd-x86_64
+crush	crush_1.1.0_Freebsd_x86_64.tar.gz.sbom.json	
+crush	crush_1.1.0_Linux_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Linux_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Linux_armv7.tar.gz	linux-armv7
+crush	crush_1.1.0_Linux_armv7.tar.gz.sbom.json	
+crush	crush_1.1.0_Linux_i386.tar.gz	linux-i686
+crush	crush_1.1.0_Linux_i386.tar.gz.sbom.json	
+crush	crush_1.1.0_Linux_x86_64.tar.gz	linux-x86_64
+crush	crush_1.1.0_Linux_x86_64.tar.gz.sbom.json	
+crush	crush_1.1.0_Netbsd_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Netbsd_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Netbsd_armv7.tar.gz	linux-armv7
+crush	crush_1.1.0_Netbsd_armv7.tar.gz.sbom.json	
+crush	crush_1.1.0_Netbsd_i386.tar.gz	linux-i686
+crush	crush_1.1.0_Netbsd_i386.tar.gz.sbom.json	
+crush	crush_1.1.0_Netbsd_x86_64.tar.gz	linux-x86_64
+crush	crush_1.1.0_Netbsd_x86_64.tar.gz.sbom.json	
+crush	crush_1.1.0_Openbsd_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Openbsd_arm64.tar.gz.sbom.json	
+crush	crush_1.1.0_Openbsd_armv7.tar.gz	linux-armv7
+crush	crush_1.1.0_Openbsd_armv7.tar.gz.sbom.json	
+crush	crush_1.1.0_Openbsd_i386.tar.gz	linux-i686
+crush	crush_1.1.0_Openbsd_i386.tar.gz.sbom.json	
+crush	crush_1.1.0_Openbsd_x86_64.tar.gz	linux-x86_64
+crush	crush_1.1.0_Openbsd_x86_64.tar.gz.sbom.json	
+crush	crush_1.1.0_Windows_arm64.zip	windows-aarch64
+crush	crush_1.1.0_Windows_arm64.zip.sbom.json	
+crush	crush_1.1.0_Windows_i386.zip	windows-i686
+crush	crush_1.1.0_Windows_i386.zip.sbom.json	
+crush	crush_1.1.0_Windows_x86_64.zip	windows-x86_64
+crush	crush_1.1.0_Windows_x86_64.zip.sbom.json	
+crush	crush_1.1.0_aarch64.apk	
+crush	crush_1.1.0_amd64.deb	
+crush	crush_1.1.0_arm64.deb	
+crush	crush_1.1.0_armhf.deb	
+crush	crush_1.1.0_armv7.apk	
+crush	crush_1.1.0_i386.deb	
+crush	crush_1.1.0_x86.apk	
+crush	crush_1.1.0_x86_64.apk	
+crush	packslip.sigstore.json	
+dbx	DBX-0.6.84-1.x86_64.rpm	
+dbx	DBX-0.6.84-beta.20261221.2-1.x86_64.rpm	
+dbx	DBX_0.6.84-beta.20261221.2_amd64.AppImage	
+dbx	DBX_0.6.84-beta.20261221.2_amd64.deb	
+dbx	DBX_0.6.84-beta.20261221.2_arm64-setup.exe	windows-aarch64
+dbx	DBX_0.6.84-beta.20261221.2_arm64.AppImage	
+dbx	DBX_0.6.84-beta.20261221.2_arm64.app.tar.gz	linux-aarch64
+dbx	DBX_0.6.84-beta.20261221.2_arm64.deb	
+dbx	DBX_0.6.84-beta.20261221.2_arm64.dmg	
+dbx	DBX_0.6.84-beta.20261221.2_arm64.rpm	
+dbx	DBX_0.6.84-beta.20261221.2_arm64_en-US.msi	
+dbx	DBX_0.6.84-beta.20261221.2_fnos.fpk	
+dbx	DBX_0.6.84-beta.20261221.2_fnos.fpk.sha256	
+dbx	DBX_0.6.84-beta.20261221.2_x64-setup.exe	windows-x86_64
+dbx	DBX_0.6.84-beta.20261221.2_x64.dmg	
+dbx	DBX_0.6.84-beta.20261221.2_x64_en-US.msi	
+dbx	DBX_0.6.84_amd64.AppImage	
+dbx	DBX_0.6.84_amd64.deb	
+dbx	DBX_0.6.84_arm64-browser-static.tar.gz	linux-aarch64
+dbx	DBX_0.6.84_arm64-browser-static.tar.gz.sha256	
+dbx	DBX_0.6.84_arm64-portable.zip	
+dbx	DBX_0.6.84_arm64-portable.zip.sig	
+dbx	DBX_0.6.84_arm64-setup.exe	windows-aarch64
+dbx	DBX_0.6.84_arm64.AppImage	
+dbx	DBX_0.6.84_arm64.deb	
+dbx	DBX_0.6.84_arm64.dmg	
+dbx	DBX_0.6.84_arm64.rpm	
+dbx	DBX_0.6.84_arm64_en-US.msi	
+dbx	DBX_0.6.84_x64-browser-static.tar.gz	linux-x86_64
+dbx	DBX_0.6.84_x64-browser-static.tar.gz.sha256	
+dbx	DBX_0.6.84_x64-offline-setup.exe	windows-x86_64
+dbx	DBX_0.6.84_x64-portable.zip	
+dbx	DBX_0.6.84_x64-portable.zip.sig	
+dbx	DBX_0.6.84_x64-setup.exe	windows-x86_64
+dbx	DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe	windows-x86_64
+dbx	DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe.sha256	
+dbx	DBX_0.6.84_x64.dmg	
+dbx	DBX_0.6.84_x64_en-US.msi	
+dbx	DBX_x64.app.tar.gz	linux-x86_64
+dbx	dbx-jdbc-plugin-0.1.59.zip	
+dbx	dbx-jdbc-plugin-latest.zip	
+dbx	dbx-kylin_0.6.84-beta.20261221.2_amd64.deb	
+dbx	dbx-kylin_0.6.84-beta.20261221.2_arm64.deb	
+dbx	dbx-kylin_0.6.84_amd64.deb	
+dbx	dbx-kylin_0.6.84_arm64.deb	
+dbx	dbx-web_0.6.84_x86_64-browser-static.zip	
+dbx	dbx-web_0.6.84_x86_64-browser-static.zip.sha256	
+dbx	latest.json	
+deno	deno-aarch64-apple-darwin.from-2.9.9.bsdiff	macos-aarch64
+deno	deno-aarch64-apple-darwin.from-2.9.9.bsdiff.sha256sum	
+deno	deno-aarch64-apple-darwin.sha256sum	
+deno	deno-aarch64-apple-darwin.zip	macos-aarch64
+deno	deno-aarch64-apple-darwin.zip.sha256sum	
+deno	deno-aarch64-pc-windows-msvc.from-2.9.9.bsdiff	windows-aarch64-msvc
+deno	deno-aarch64-pc-windows-msvc.from-2.9.9.bsdiff.sha256sum	
+deno	deno-aarch64-pc-windows-msvc.sha256sum	
+deno	deno-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+deno	deno-aarch64-pc-windows-msvc.zip.sha256sum	
+deno	deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff	linux-aarch64-gnu
+deno	deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum	
+deno	deno-aarch64-unknown-linux-gnu.sha256sum	
+deno	deno-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
+deno	deno-aarch64-unknown-linux-gnu.zip.sha256sum	
+deno	deno-x86_64-apple-darwin.from-2.9.9.bsdiff	macos-x86_64
+deno	deno-x86_64-apple-darwin.from-2.9.9.bsdiff.sha256sum	
+deno	deno-x86_64-apple-darwin.sha256sum	
+deno	deno-x86_64-apple-darwin.zip	macos-x86_64
+deno	deno-x86_64-apple-darwin.zip.sha256sum	
+deno	deno-x86_64-pc-windows-msvc.from-2.9.9.bsdiff	windows-x86_64-msvc
+deno	deno-x86_64-pc-windows-msvc.from-2.9.9.bsdiff.sha256sum	
+deno	deno-x86_64-pc-windows-msvc.sha256sum	
+deno	deno-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+deno	deno-x86_64-pc-windows-msvc.zip.sha256sum	
+deno	deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff	linux-x86_64-gnu
+deno	deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum	
+deno	deno-x86_64-unknown-linux-gnu.sha256sum	
+deno	deno-x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
+deno	deno-x86_64-unknown-linux-gnu.zip.sha256sum	
+deno	deno_src.tar.gz	
+deno	denort-aarch64-apple-darwin.zip	macos-aarch64
+deno	denort-aarch64-apple-darwin.zip.sha256sum	
+deno	denort-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+deno	denort-aarch64-pc-windows-msvc.zip.sha256sum	
+deno	denort-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
+deno	denort-aarch64-unknown-linux-gnu.zip.sha256sum	
+deno	denort-x86_64-apple-darwin.zip	macos-x86_64
+deno	denort-x86_64-apple-darwin.zip.sha256sum	
+deno	denort-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+deno	denort-x86_64-pc-windows-msvc.zip.sha256sum	
+deno	denort-x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
+deno	denort-x86_64-unknown-linux-gnu.zip.sha256sum	
+deno	lib.deno.d.ts	
+deno	libdenort-aarch64-apple-darwin.zip	macos-aarch64
+deno	libdenort-aarch64-apple-darwin.zip.sha256sum	
+deno	libdenort-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+deno	libdenort-aarch64-pc-windows-msvc.zip.sha256sum	
+deno	libdenort-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
+deno	libdenort-aarch64-unknown-linux-gnu.zip.sha256sum	
+deno	libdenort-x86_64-apple-darwin.zip	macos-x86_64
+deno	libdenort-x86_64-apple-darwin.zip.sha256sum	
+deno	libdenort-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+deno	libdenort-x86_64-pc-windows-msvc.zip.sha256sum	
+deno	libdenort-x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
+deno	libdenort-x86_64-unknown-linux-gnu.zip.sha256sum	
+devpod	DevPod.desktop	
+devpod	DevPod.metainfo.xml	
+devpod	DevPod_0.6.15_amd64.AppImage.sig	
+devpod	DevPod_0.6.15_amd64.deb	
+devpod	DevPod_0.6.15_x64-setup.exe	windows-x86_64
+devpod	DevPod_linux_amd64.AppImage	
+devpod	DevPod_linux_amd64.AppImage.tar.gz	linux-x86_64
+devpod	DevPod_linux_x86_64.tar.gz	linux-x86_64
+devpod	DevPod_macos_aarch64.app.tar.gz	macos-aarch64
+devpod	DevPod_macos_aarch64.dmg	
+devpod	DevPod_macos_x64.app.tar.gz	macos-x86_64
+devpod	DevPod_macos_x64.dmg	
+devpod	DevPod_windows_x64_en-US.msi	
+devpod	DevPod_windows_x64_en-US.msi.zip	
+devpod	devpod-darwin-amd64	macos-x86_64
+devpod	devpod-darwin-arm64	macos-aarch64
+devpod	devpod-linux-amd64	linux-x86_64
+devpod	devpod-linux-arm64	linux-aarch64
+devpod	devpod-windows-amd64.exe	windows-x86_64
+devpod	latest.json	
+devpod	provider.yaml	
+dispatch-agent	SHA256SUMS	
+dispatch-agent	agd-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+dispatch-agent	agd-linux-aarch64.tar.gz	linux-aarch64
+dispatch-agent	agd-linux-armv7-musl.tar.gz	linux-armv7-musl
+dispatch-agent	agd-linux-armv7.tar.gz	linux-armv7
+dispatch-agent	agd-linux-i686-musl.tar.gz	linux-i686-musl
+dispatch-agent	agd-linux-i686.tar.gz	linux-i686
+dispatch-agent	agd-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+dispatch-agent	agd-linux-x86_64.tar.gz	linux-x86_64
+dispatch-agent	agd-macos-aarch64.tar.gz	macos-aarch64
+dispatch-agent	agd-macos-x86_64.tar.gz	macos-x86_64
+dispatch-agent	agd-windows-aarch64.zip	windows-aarch64
+dispatch-agent	agd-windows-i686.zip	windows-i686
+dispatch-agent	agd-windows-x86_64.zip	windows-x86_64
+eza	completions-0.23.5.tar.gz	
+eza	eza.exe_x86_64-pc-windows-gnu.tar.gz	windows-x86_64-gnu
+eza	eza.exe_x86_64-pc-windows-gnu.zip	windows-x86_64-gnu
+eza	eza_aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+eza	eza_aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
+eza	eza_aarch64-unknown-linux-gnu_no_libgit.tar.gz	linux-aarch64-gnu
+eza	eza_aarch64-unknown-linux-gnu_no_libgit.zip	linux-aarch64-gnu
+eza	eza_arm-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+eza	eza_arm-unknown-linux-gnueabihf.zip	linux-armv7-gnu
+eza	eza_arm-unknown-linux-gnueabihf_no_libgit.tar.gz	linux-armv7-gnu
+eza	eza_arm-unknown-linux-gnueabihf_no_libgit.zip	linux-armv7-gnu
+eza	eza_x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+eza	eza_x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
+eza	eza_x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+eza	eza_x86_64-unknown-linux-musl.zip	linux-x86_64-musl
+eza	man-0.23.5.tar.gz	
+fastfetch	SHA256SUMS.txt	
+fastfetch	SHA512SUMS.txt	
+fastfetch	fastfetch-android-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-android-aarch64.zip	
+fastfetch	fastfetch-android-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-android-amd64.zip	
+fastfetch	fastfetch-android-armv7-a.tar.gz	linux-armv7
+fastfetch	fastfetch-android-armv7-a.zip	
+fastfetch	fastfetch-freebsd-amd64.pkg	
+fastfetch	fastfetch-freebsd-amd64.tar.gz	freebsd-x86_64
+fastfetch	fastfetch-freebsd-amd64.zip	freebsd-x86_64
+fastfetch	fastfetch-haiku-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-haiku-amd64.zip	
+fastfetch	fastfetch-ios-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-ios-aarch64.zip	
+fastfetch	fastfetch-linux-aarch64-polyfilled.deb	
+fastfetch	fastfetch-linux-aarch64-polyfilled.rpm	
+fastfetch	fastfetch-linux-aarch64-polyfilled.tar.gz	linux-aarch64
+fastfetch	fastfetch-linux-aarch64-polyfilled.zip	linux-aarch64
+fastfetch	fastfetch-linux-aarch64.deb	
+fastfetch	fastfetch-linux-aarch64.rpm	
+fastfetch	fastfetch-linux-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-linux-aarch64.zip	linux-aarch64
+fastfetch	fastfetch-linux-amd64-polyfilled.deb	
+fastfetch	fastfetch-linux-amd64-polyfilled.rpm	
+fastfetch	fastfetch-linux-amd64-polyfilled.tar.gz	linux-x86_64
+fastfetch	fastfetch-linux-amd64-polyfilled.zip	linux-x86_64
+fastfetch	fastfetch-linux-amd64.deb	
+fastfetch	fastfetch-linux-amd64.rpm	
+fastfetch	fastfetch-linux-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-linux-amd64.zip	linux-x86_64
+fastfetch	fastfetch-linux-armv7l.deb	
+fastfetch	fastfetch-linux-armv7l.rpm	
+fastfetch	fastfetch-linux-armv7l.tar.gz	linux-armv7
+fastfetch	fastfetch-linux-armv7l.zip	linux-armv7
+fastfetch	fastfetch-linux-i686.deb	
+fastfetch	fastfetch-linux-i686.rpm	
+fastfetch	fastfetch-linux-i686.tar.gz	linux-i686
+fastfetch	fastfetch-linux-i686.zip	linux-i686
+fastfetch	fastfetch-linux-ppc64le.deb	
+fastfetch	fastfetch-linux-ppc64le.rpm	
+fastfetch	fastfetch-linux-ppc64le.tar.gz	
+fastfetch	fastfetch-linux-ppc64le.zip	
+fastfetch	fastfetch-linux-riscv64.deb	
+fastfetch	fastfetch-linux-riscv64.rpm	
+fastfetch	fastfetch-linux-riscv64.tar.gz	
+fastfetch	fastfetch-linux-riscv64.zip	
+fastfetch	fastfetch-linux-s390x.deb	
+fastfetch	fastfetch-linux-s390x.rpm	
+fastfetch	fastfetch-linux-s390x.tar.gz	
+fastfetch	fastfetch-linux-s390x.zip	
+fastfetch	fastfetch-macos-universal.tar.gz	macos-aarch64,macos-x86_64
+fastfetch	fastfetch-macos-universal.zip	macos-aarch64,macos-x86_64
+fastfetch	fastfetch-musl-amd64.tar.gz	linux-x86_64-musl
+fastfetch	fastfetch-musl-amd64.zip	
+fastfetch	fastfetch-netbsd-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-netbsd-amd64.zip	
+fastfetch	fastfetch-omnios-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-omnios-amd64.zip	
+fastfetch	fastfetch-openbsd-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-openbsd-amd64.zip	
+fastfetch	fastfetch-solaris-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-solaris-amd64.zip	
+fastfetch	fastfetch-tvos-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-tvos-aarch64.zip	
+fastfetch	fastfetch-windows-aarch64.7z	windows-aarch64
+fastfetch	fastfetch-windows-aarch64.zip	windows-aarch64
+fastfetch	fastfetch-windows-amd64.7z	windows-x86_64
+fastfetch	fastfetch-windows-amd64.zip	windows-x86_64
+fastfetch	fastfetch_2.73.1_iphoneos-arm64.deb	
+fd	fd-musl_10.5.2_amd64.deb	
+fd	fd-musl_10.5.2_arm64.deb	
+fd	fd-musl_10.5.2_armhf.deb	
+fd	fd-musl_10.5.2_i686.deb	
+fd	fd-v10.5.2-aarch64-apple-darwin.tar.gz	macos-aarch64
+fd	fd-v10.5.2-aarch64-pc-windows-gnullvm.zip	windows-aarch64-gnu
+fd	fd-v10.5.2-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+fd	fd-v10.5.2-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+fd	fd-v10.5.2-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+fd	fd-v10.5.2-arm-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+fd	fd-v10.5.2-arm-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+fd	fd-v10.5.2-i686-pc-windows-msvc.zip	windows-i686-msvc
+fd	fd-v10.5.2-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+fd	fd-v10.5.2-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+fd	fd-v10.5.2-x86_64-apple-darwin.tar.gz	macos-x86_64
+fd	fd-v10.5.2-x86_64-pc-windows-gnu.zip	windows-x86_64-gnu
+fd	fd-v10.5.2-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+fd	fd-v10.5.2-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+fd	fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+fd	fd_10.5.2_amd64.deb	
+fd	fd_10.5.2_arm64.deb	
+fd	fd_10.5.2_armhf.deb	
+fd	fd_10.5.2_i686.deb	
+fnm	fnm-arm32.zip	
+fnm	fnm-arm64.zip	
+fnm	fnm-linux.zip	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+fnm	fnm-macos.zip	macos-aarch64,macos-x86_64
+fnm	fnm-windows.zip	windows-aarch64,windows-i686,windows-x86_64
+fresh	fresh-editor-0.5.13-1.aarch64.rpm	
+fresh	fresh-editor-0.5.13-1.aarch64.rpm.sha256	
+fresh	fresh-editor-0.5.13-1.x86_64.rpm	
+fresh	fresh-editor-0.5.13-1.x86_64.rpm.sha256	
+fresh	fresh-editor-0.5.13-aarch64.AppImage	
+fresh	fresh-editor-0.5.13-aarch64.AppImage.sha256	
+fresh	fresh-editor-0.5.13-source.tar.gz	
+fresh	fresh-editor-0.5.13-source.tar.gz.sha256	
+fresh	fresh-editor-0.5.13-x86_64.AppImage	
+fresh	fresh-editor-0.5.13-x86_64.AppImage.sha256	
+fresh	fresh-editor-0.5.13-x86_64.flatpak	linux-x86_64
+fresh	fresh-editor-0.5.13-x86_64.flatpak.sha256	
+fresh	fresh-editor-aarch64-apple-darwin.tar.xz	macos-aarch64
+fresh	fresh-editor-aarch64-apple-darwin.tar.xz.sha256	
+fresh	fresh-editor-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+fresh	fresh-editor-aarch64-pc-windows-msvc.zip.sha256	
+fresh	fresh-editor-aarch64-unknown-linux-gnu.tar.xz	linux-aarch64-gnu
+fresh	fresh-editor-aarch64-unknown-linux-gnu.tar.xz.sha256	
+fresh	fresh-editor-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+fresh	fresh-editor-aarch64-unknown-linux-musl.tar.gz.sha256	
+fresh	fresh-editor-aarch64-unknown-linux-musl.tar.xz	linux-aarch64-musl
+fresh	fresh-editor-aarch64-unknown-linux-musl.tar.xz.sha256	
+fresh	fresh-editor-npm-package.tar.gz	
+fresh	fresh-editor-x86_64-apple-darwin.tar.xz	macos-x86_64
+fresh	fresh-editor-x86_64-apple-darwin.tar.xz.sha256	
+fresh	fresh-editor-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+fresh	fresh-editor-x86_64-pc-windows-msvc.zip.sha256	
+fresh	fresh-editor-x86_64-unknown-freebsd.tar.xz	freebsd-x86_64
+fresh	fresh-editor-x86_64-unknown-freebsd.tar.xz.sha256	
+fresh	fresh-editor-x86_64-unknown-linux-gnu.tar.xz	linux-x86_64-gnu
+fresh	fresh-editor-x86_64-unknown-linux-gnu.tar.xz.sha256	
+fresh	fresh-editor-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+fresh	fresh-editor-x86_64-unknown-linux-musl.tar.gz.sha256	
+fresh	fresh-editor-x86_64-unknown-linux-musl.tar.xz	linux-x86_64-musl
+fresh	fresh-editor-x86_64-unknown-linux-musl.tar.xz.sha256	
+fresh	fresh-editor_0.5.13-1.debian-testing-source.tar.gz	
+fresh	fresh-editor_0.5.13-1.debian-testing-source.tar.gz.sha256	
+fresh	fresh-editor_0.5.13-1.debian.tar.xz	
+fresh	fresh-editor_0.5.13-1_amd64.deb	
+fresh	fresh-editor_0.5.13-1_amd64.deb.sha256	
+fresh	fresh-editor_0.5.13-1_amd64.debian-testing.deb	
+fresh	fresh-editor_0.5.13-1_amd64.debian-testing.deb.sha256	
+fresh	fresh-editor_0.5.13-1_arm64.deb	
+fresh	fresh-editor_0.5.13-1_arm64.deb.sha256	
+fresh	fresh-editor_0.5.13-1_arm64.debian-testing.deb	
+fresh	fresh-editor_0.5.13-1_arm64.debian-testing.deb.sha256	
+fresh	fresh-editor_0.5.13.orig.tar.gz	
+fresh	fresh-gui-0.5.13-1.aarch64.rpm	
+fresh	fresh-gui-0.5.13-1.aarch64.rpm.sha256	
+fresh	fresh-gui-0.5.13-1.x86_64.rpm	
+fresh	fresh-gui-0.5.13-1.x86_64.rpm.sha256	
+fresh	fresh-gui-0.5.13-aarch64.AppImage	
+fresh	fresh-gui-0.5.13-aarch64.AppImage.sha256	
+fresh	fresh-gui-0.5.13-universal.dmg	
+fresh	fresh-gui-0.5.13-universal.dmg.sha256	
+fresh	fresh-gui-0.5.13-x86_64-setup.exe	windows-x86_64
+fresh	fresh-gui-0.5.13-x86_64-setup.exe.sha256	
+fresh	fresh-gui-0.5.13-x86_64.AppImage	
+fresh	fresh-gui-0.5.13-x86_64.AppImage.sha256	
+fresh	fresh-gui-0.5.13-x86_64.flatpak	linux-x86_64
+fresh	fresh-gui-0.5.13-x86_64.flatpak.sha256	
+fresh	fresh-gui-aarch64-unknown-linux-gnu.tar.xz	linux-aarch64-gnu
+fresh	fresh-gui-aarch64-unknown-linux-gnu.tar.xz.sha256	
+fresh	fresh-gui-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
+fresh	fresh-gui-x86_64-pc-windows-msvc.exe.sha256	
+fresh	fresh-gui-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+fresh	fresh-gui-x86_64-pc-windows-msvc.zip.sha256	
+fresh	fresh-gui-x86_64-unknown-linux-gnu.tar.xz	linux-x86_64-gnu
+fresh	fresh-gui-x86_64-unknown-linux-gnu.tar.xz.sha256	
+fresh	fresh-gui_0.5.13-1_amd64.deb	
+fresh	fresh-gui_0.5.13-1_amd64.deb.sha256	
+fresh	fresh-gui_0.5.13-1_arm64.deb	
+fresh	fresh-gui_0.5.13-1_arm64.deb.sha256	
+fresh	fresh-min-size-aarch64-unknown-linux-musl.tar.xz	linux-aarch64-musl
+fresh	fresh-min-size-aarch64-unknown-linux-musl.tar.xz.sha256	
+fresh	fresh-min-size-x86_64-unknown-linux-musl.tar.xz	linux-x86_64-musl
+fresh	fresh-min-size-x86_64-unknown-linux-musl.tar.xz.sha256	
+fresh	fresh.rb	
+fzf	fzf-0.76.0-android_arm64.tar.gz	linux-aarch64
+fzf	fzf-0.76.0-darwin_amd64.tar.gz	macos-x86_64
+fzf	fzf-0.76.0-darwin_arm64.tar.gz	macos-aarch64
+fzf	fzf-0.76.0-freebsd_amd64.tar.gz	freebsd-x86_64
+fzf	fzf-0.76.0-linux_amd64.tar.gz	linux-x86_64
+fzf	fzf-0.76.0-linux_arm64.tar.gz	linux-aarch64
+fzf	fzf-0.76.0-linux_armv5.tar.gz	linux-armv7
+fzf	fzf-0.76.0-linux_armv6.tar.gz	linux-armv7
+fzf	fzf-0.76.0-linux_armv7.tar.gz	linux-armv7
+fzf	fzf-0.76.0-linux_loong64.tar.gz	
+fzf	fzf-0.76.0-linux_ppc64le.tar.gz	
+fzf	fzf-0.76.0-linux_riscv64.tar.gz	
+fzf	fzf-0.76.0-linux_s390x.tar.gz	
+fzf	fzf-0.76.0-openbsd_amd64.tar.gz	linux-x86_64
+fzf	fzf-0.76.0-windows_amd64.msi	
+fzf	fzf-0.76.0-windows_amd64.zip	windows-x86_64
+fzf	fzf-0.76.0-windows_arm64.msi	
+fzf	fzf-0.76.0-windows_arm64.zip	windows-aarch64
+fzf	fzf_0.76.0_amd64.deb	
+fzf	fzf_0.76.0_arm64.deb	
+fzf	fzf_0.76.0_armv5.deb	
+fzf	fzf_0.76.0_armv6.deb	
+fzf	fzf_0.76.0_armv7.deb	
+fzf	fzf_0.76.0_checksums.txt	
+fzf	fzf_0.76.0_loong64.deb	
+fzf	fzf_0.76.0_ppc64le.deb	
+fzf	fzf_0.76.0_riscv64.deb	
+fzf	fzf_0.76.0_s390x.deb	
+gitlogue	gitlogue-v0.12.2-aarch64-apple-darwin.tar.gz	macos-aarch64
+gitlogue	gitlogue-v0.12.2-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+gitlogue	gitlogue-v0.12.2-x86_64-apple-darwin.tar.gz	macos-x86_64
+gitlogue	gitlogue-v0.12.2-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+gitlogue	gitlogue-v0.12.2-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+glow	checksums.txt	
+glow	checksums.txt.sigstore.json	
+glow	glow-3.1.0-1.aarch64.rpm	
+glow	glow-3.1.0-1.armv7hl.rpm	
+glow	glow-3.1.0-1.i386.rpm	
+glow	glow-3.1.0-1.x86_64.rpm	
+glow	glow-3.1.0.tar.gz	
+glow	glow-3.1.0.tar.gz.sbom.json	
+glow	glow_3.1.0_Darwin_arm64.tar.gz	macos-aarch64
+glow	glow_3.1.0_Darwin_arm64.tar.gz.sbom.json	
+glow	glow_3.1.0_Darwin_x86_64.tar.gz	macos-x86_64
+glow	glow_3.1.0_Darwin_x86_64.tar.gz.sbom.json	
+glow	glow_3.1.0_Freebsd_arm.tar.gz	
+glow	glow_3.1.0_Freebsd_arm.tar.gz.sbom.json	
+glow	glow_3.1.0_Freebsd_arm64.tar.gz	freebsd-aarch64
+glow	glow_3.1.0_Freebsd_arm64.tar.gz.sbom.json	
+glow	glow_3.1.0_Freebsd_i386.tar.gz	
+glow	glow_3.1.0_Freebsd_i386.tar.gz.sbom.json	
+glow	glow_3.1.0_Freebsd_x86_64.tar.gz	freebsd-x86_64
+glow	glow_3.1.0_Freebsd_x86_64.tar.gz.sbom.json	
+glow	glow_3.1.0_Linux_arm.tar.gz	linux-armv7
+glow	glow_3.1.0_Linux_arm.tar.gz.sbom.json	
+glow	glow_3.1.0_Linux_arm64.tar.gz	linux-aarch64
+glow	glow_3.1.0_Linux_arm64.tar.gz.sbom.json	
+glow	glow_3.1.0_Linux_i386.tar.gz	linux-i686
+glow	glow_3.1.0_Linux_i386.tar.gz.sbom.json	
+glow	glow_3.1.0_Linux_x86_64.tar.gz	linux-x86_64
+glow	glow_3.1.0_Linux_x86_64.tar.gz.sbom.json	
+glow	glow_3.1.0_Netbsd_arm.tar.gz	
+glow	glow_3.1.0_Netbsd_arm.tar.gz.sbom.json	
+glow	glow_3.1.0_Netbsd_arm64.tar.gz	linux-aarch64
+glow	glow_3.1.0_Netbsd_arm64.tar.gz.sbom.json	
+glow	glow_3.1.0_Netbsd_i386.tar.gz	linux-i686
+glow	glow_3.1.0_Netbsd_i386.tar.gz.sbom.json	
+glow	glow_3.1.0_Netbsd_x86_64.tar.gz	linux-x86_64
+glow	glow_3.1.0_Netbsd_x86_64.tar.gz.sbom.json	
+glow	glow_3.1.0_Openbsd_arm.tar.gz	
+glow	glow_3.1.0_Openbsd_arm.tar.gz.sbom.json	
+glow	glow_3.1.0_Openbsd_arm64.tar.gz	linux-aarch64
+glow	glow_3.1.0_Openbsd_arm64.tar.gz.sbom.json	
+glow	glow_3.1.0_Openbsd_i386.tar.gz	linux-i686
+glow	glow_3.1.0_Openbsd_i386.tar.gz.sbom.json	
+glow	glow_3.1.0_Openbsd_x86_64.tar.gz	linux-x86_64
+glow	glow_3.1.0_Openbsd_x86_64.tar.gz.sbom.json	
+glow	glow_3.1.0_Windows_arm64.zip	windows-aarch64
+glow	glow_3.1.0_Windows_arm64.zip.sbom.json	
+glow	glow_3.1.0_Windows_i386.zip	windows-i686
+glow	glow_3.1.0_Windows_i386.zip.sbom.json	
+glow	glow_3.1.0_Windows_x86_64.zip	windows-x86_64
+glow	glow_3.1.0_Windows_x86_64.zip.sbom.json	
+glow	glow_3.1.0_aarch64.apk	
+glow	glow_3.1.0_amd64.deb	
+glow	glow_3.1.0_arm64.deb	
+glow	glow_3.1.0_armhf.deb	
+glow	glow_3.1.0_armv7.apk	
+glow	glow_3.1.0_i386.deb	
+glow	glow_3.1.0_x86.apk	
+glow	glow_3.1.0_x86_64.apk	
+hadolint	checksums.sha256	
+hadolint	hadolint-linux-arm64	linux-aarch64
+hadolint	hadolint-linux-x86_64	linux-x86_64
+hadolint	hadolint-macos-arm64	macos-aarch64
+hadolint	hadolint-macos-x86_64	macos-x86_64
+hadolint	hadolint-wasm32-wasi.wasm	
+hadolint	hadolint-windows-x86_64.exe	windows-x86_64
+herdr	herdr-linux-aarch64	linux-aarch64
+herdr	herdr-linux-x86_64	linux-x86_64
+herdr	herdr-macos-aarch64	macos-aarch64
+herdr	herdr-macos-x86_64	macos-x86_64
+herdr	herdr-windows-x86_64.zip	windows-x86_64
+hexyl	hexyl-musl_0.17.0_amd64.deb	
+hexyl	hexyl-musl_0.17.0_armhf.deb	
+hexyl	hexyl-musl_0.17.0_i686.deb	
+hexyl	hexyl-v0.17.0-aarch64-apple-darwin.tar.gz	macos-aarch64
+hexyl	hexyl-v0.17.0-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+hexyl	hexyl-v0.17.0-arm-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+hexyl	hexyl-v0.17.0-arm-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+hexyl	hexyl-v0.17.0-i686-pc-windows-msvc.zip	windows-i686-msvc
+hexyl	hexyl-v0.17.0-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+hexyl	hexyl-v0.17.0-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+hexyl	hexyl-v0.17.0-x86_64-apple-darwin.tar.gz	macos-x86_64
+hexyl	hexyl-v0.17.0-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+hexyl	hexyl-v0.17.0-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+hexyl	hexyl-v0.17.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+hexyl	hexyl_0.17.0_amd64.deb	
+hexyl	hexyl_0.17.0_arm64.deb	
+hexyl	hexyl_0.17.0_armhf.deb	
+hexyl	hexyl_0.17.0_i686.deb	
+immich-go	checksums.txt	
+immich-go	immich-go_Darwin_arm64.tar.gz	macos-aarch64
+immich-go	immich-go_Darwin_x86_64.tar.gz	macos-x86_64
+immich-go	immich-go_Freebsd_arm64.tar.gz	freebsd-aarch64
+immich-go	immich-go_Freebsd_x86_64.tar.gz	freebsd-x86_64
+immich-go	immich-go_Linux_arm64.tar.gz	linux-aarch64
+immich-go	immich-go_Linux_x86_64.tar.gz	linux-x86_64
+immich-go	immich-go_Windows_arm64.zip	windows-aarch64
+immich-go	immich-go_Windows_x86_64.zip	windows-x86_64
+impala	impala-aarch64-unknown-linux-musl	linux-aarch64-musl
+impala	impala-x86_64-unknown-linux-musl	linux-x86_64-musl
+inlyne	inlyne-v0.5.3-aarch64-apple-darwin.tar.gz	macos-aarch64
+inlyne	inlyne-v0.5.3-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+inlyne	inlyne-v0.5.3-x86_64-apple-darwin.tar.gz	macos-x86_64
+inlyne	inlyne-v0.5.3-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+inlyne	inlyne-v0.5.3-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+jq	jq-1.8.2.tar.gz	
+jq	jq-1.8.2.zip	
+jq	jq-attestation.json	
+jq	jq-linux-amd64	linux-x86_64
+jq	jq-linux-arm64	linux-aarch64
+jq	jq-linux-armel	linux-armv7
+jq	jq-linux-armhf	linux-armv7
+jq	jq-linux-i386	linux-i686
+jq	jq-linux-mips	
+jq	jq-linux-mips64	
+jq	jq-linux-mips64el	
+jq	jq-linux-mips64r6	
+jq	jq-linux-mips64r6el	
+jq	jq-linux-mipsel	
+jq	jq-linux-mipsr6	
+jq	jq-linux-mipsr6el	
+jq	jq-linux-powerpc	
+jq	jq-linux-ppc64el	
+jq	jq-linux-riscv64	
+jq	jq-linux-s390x	
+jq	jq-linux64	linux-x86_64
+jq	jq-macos-amd64	macos-x86_64
+jq	jq-macos-arm64	macos-aarch64
+jq	jq-osx-amd64	macos-x86_64
+jq	jq-win64.exe	windows-aarch64,windows-i686,windows-x86_64
+jq	jq-windows-amd64.exe	windows-x86_64
+jq	jq-windows-arm64.exe	windows-aarch64
+jq	jq-windows-i386.exe	windows-i686
+jq	sha256sum.txt	
+kube-linter	kube-linter-darwin	macos-aarch64,macos-x86_64
+kube-linter	kube-linter-darwin.sigstore.json	
+kube-linter	kube-linter-darwin.tar.gz	macos-aarch64,macos-x86_64
+kube-linter	kube-linter-darwin_arm64	macos-aarch64
+kube-linter	kube-linter-darwin_arm64.sigstore.json	
+kube-linter	kube-linter-darwin_arm64.tar.gz	macos-aarch64
+kube-linter	kube-linter-linux	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+kube-linter	kube-linter-linux.sigstore.json	
+kube-linter	kube-linter-linux.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+kube-linter	kube-linter-linux_arm64	linux-aarch64
+kube-linter	kube-linter-linux_arm64.sigstore.json	
+kube-linter	kube-linter-linux_arm64.tar.gz	linux-aarch64
+kube-linter	kube-linter-windows.tar.gz	windows-aarch64,windows-i686,windows-x86_64
+kube-linter	kube-linter-windows_arm64.tar.gz	windows-aarch64
+kube-linter	kube-linter.exe	windows-aarch64,windows-i686,windows-x86_64
+kube-linter	kube-linter.exe.sigstore.json	
+kube-linter	kube-linter_arm64.exe	windows-aarch64
+kube-linter	kube-linter_arm64.exe.sigstore.json	
+lazyssh	checksums.txt	
+lazyssh	lazyssh_Darwin_arm64.tar.gz	macos-aarch64
+lazyssh	lazyssh_Darwin_x86_64.tar.gz	macos-x86_64
+lazyssh	lazyssh_Linux_arm64.tar.gz	linux-aarch64
+lazyssh	lazyssh_Linux_armv6.tar.gz	linux-armv7
+lazyssh	lazyssh_Linux_i386.tar.gz	linux-i686
+lazyssh	lazyssh_Linux_x86_64.tar.gz	linux-x86_64
+lazyssh	lazyssh_Windows_arm64.zip	windows-aarch64
+lazyssh	lazyssh_Windows_armv6.zip	
+lazyssh	lazyssh_Windows_i386.zip	windows-i686
+lazyssh	lazyssh_Windows_x86_64.zip	windows-x86_64
+lcu	lcu-0.18.0-darwin-arm64.tar.gz	macos-aarch64
+lcu	lcu-0.18.0-darwin-arm64.tar.gz.sha256	
+lcu	lcu-0.18.0-linux-arm64.tar.gz	linux-aarch64
+lcu	lcu-0.18.0-linux-arm64.tar.gz.sha256	
+lcu	lcu-0.18.0-linux-x64.tar.gz	linux-x86_64
+lcu	lcu-0.18.0-linux-x64.tar.gz.sha256	
+m3u8-downloader	m3u8-darwin-amd64	macos-x86_64
+m3u8-downloader	m3u8-darwin-arm64	macos-aarch64
+m3u8-downloader	m3u8-linux-386	linux-i686
+m3u8-downloader	m3u8-linux-amd64	linux-x86_64
+m3u8-downloader	m3u8-linux-arm64	linux-aarch64
+m3u8-downloader	m3u8-windows-386.exe	windows-i686
+m3u8-downloader	m3u8-windows-amd64.exe	windows-x86_64
+m3u8-downloader	m3u8-windows-arm64.exe	windows-aarch64
+mdtsql	checksums.txt	
+mdtsql	mdtsql.rb	
+mdtsql	mdtsql_0.2.0_Darwin_arm64.tar.gz	macos-aarch64
+mdtsql	mdtsql_0.2.0_Darwin_x86_64.tar.gz	macos-x86_64
+mdtsql	mdtsql_0.2.0_Linux_arm64.tar.gz	linux-aarch64
+mdtsql	mdtsql_0.2.0_Linux_i386.tar.gz	linux-i686
+mdtsql	mdtsql_0.2.0_Linux_x86_64.tar.gz	linux-x86_64
+mdtsql	mdtsql_0.2.0_Windows_arm64.zip	windows-aarch64
+mdtsql	mdtsql_0.2.0_Windows_x86_64.zip	windows-x86_64
+mdtsql	mdtsql_0.2.0_linux_386.deb	
+mdtsql	mdtsql_0.2.0_linux_386.rpm	
+mdtsql	mdtsql_0.2.0_linux_amd64.deb	
+mdtsql	mdtsql_0.2.0_linux_amd64.rpm	
+mdtsql	mdtsql_0.2.0_linux_arm64.deb	
+mdtsql	mdtsql_0.2.0_linux_arm64.rpm	
+mise	SHASUMS256.asc	
+mise	SHASUMS256.txt	
+mise	SHASUMS256.txt.minisig	
+mise	SHASUMS512.asc	
+mise	SHASUMS512.txt	
+mise	SHASUMS512.txt.minisig	
+mise	install.ps1	
+mise	install.ps1.minisig	
+mise	install.ps1.sig	
+mise	install.sh	
+mise	install.sh.minisig	
+mise	install.sh.sig	
+mise	mise-v2026.12.15-freebsd-x64	freebsd-x86_64
+mise	mise-v2026.12.15-freebsd-x64.tar.gz	freebsd-x86_64
+mise	mise-v2026.12.15-freebsd-x64.tar.xz	freebsd-x86_64
+mise	mise-v2026.12.15-freebsd-x64.tar.zst	
+mise	mise-v2026.12.15-linux-arm64	linux-aarch64
+mise	mise-v2026.12.15-linux-arm64-musl	linux-aarch64-musl
+mise	mise-v2026.12.15-linux-arm64-musl.tar.gz	linux-aarch64-musl
+mise	mise-v2026.12.15-linux-arm64-musl.tar.xz	linux-aarch64-musl
+mise	mise-v2026.12.15-linux-arm64-musl.tar.zst	
+mise	mise-v2026.12.15-linux-arm64.tar.gz	linux-aarch64
+mise	mise-v2026.12.15-linux-arm64.tar.xz	linux-aarch64
+mise	mise-v2026.12.15-linux-arm64.tar.zst	
+mise	mise-v2026.12.15-linux-armv7	linux-armv7
+mise	mise-v2026.12.15-linux-armv7-musl	linux-armv7-musl
+mise	mise-v2026.12.15-linux-armv7-musl.tar.gz	linux-armv7-musl
+mise	mise-v2026.12.15-linux-armv7-musl.tar.xz	linux-armv7-musl
+mise	mise-v2026.12.15-linux-armv7-musl.tar.zst	
+mise	mise-v2026.12.15-linux-armv7.tar.gz	linux-armv7
+mise	mise-v2026.12.15-linux-armv7.tar.xz	linux-armv7
+mise	mise-v2026.12.15-linux-armv7.tar.zst	
+mise	mise-v2026.12.15-linux-x64	linux-x86_64
+mise	mise-v2026.12.15-linux-x64-musl	linux-x86_64-musl
+mise	mise-v2026.12.15-linux-x64-musl.tar.gz	linux-x86_64-musl
+mise	mise-v2026.12.15-linux-x64-musl.tar.xz	linux-x86_64-musl
+mise	mise-v2026.12.15-linux-x64-musl.tar.zst	
+mise	mise-v2026.12.15-linux-x64.tar.gz	linux-x86_64
+mise	mise-v2026.12.15-linux-x64.tar.xz	linux-x86_64
+mise	mise-v2026.12.15-linux-x64.tar.zst	
+mise	mise-v2026.12.15-macos-arm64	macos-aarch64
+mise	mise-v2026.12.15-macos-arm64.tar.gz	macos-aarch64
+mise	mise-v2026.12.15-macos-arm64.tar.xz	macos-aarch64
+mise	mise-v2026.12.15-macos-arm64.tar.zst	
+mise	mise-v2026.12.15-macos-x64	macos-x86_64
+mise	mise-v2026.12.15-macos-x64.tar.gz	macos-x86_64
+mise	mise-v2026.12.15-macos-x64.tar.xz	macos-x86_64
+mise	mise-v2026.12.15-macos-x64.tar.zst	
+mise	mise-v2026.12.15-windows-arm64.exe	windows-aarch64
+mise	mise-v2026.12.15-windows-arm64.zip	windows-aarch64
+mise	mise-v2026.12.15-windows-x64.exe	windows-x86_64
+mise	mise-v2026.12.15-windows-x64.zip	windows-x86_64
+mise	mise.bash	
+mise	mise.fish	
+mise	mise.powershell	
+mise	mise.skill.tar.gz	
+mise	mise.usage.kdl	
+mise	mise.zsh	
+mise	packslip.sigstore.json	
+mise	v2026.12.15.tar.gz.sig	
+mosh	mosh-1.4.0-osx-build-report.tbz	macos-aarch64,macos-x86_64
+mosh	mosh-1.4.0.pkg	
+mosh	mosh-1.4.0.tar.gz	
+msstore-cli	MSStoreCLI-linux-arm64.tar.gz	linux-aarch64
+msstore-cli	MSStoreCLI-linux-arm64.tar.gz.sha256.txt	
+msstore-cli	MSStoreCLI-linux-x64.tar.gz	linux-x86_64
+msstore-cli	MSStoreCLI-linux-x64.tar.gz.sha256.txt	
+msstore-cli	MSStoreCLI-osx-arm64.tar.gz	macos-aarch64
+msstore-cli	MSStoreCLI-osx-arm64.tar.gz.sha256.txt	
+msstore-cli	MSStoreCLI-osx-x64.tar.gz	macos-x86_64
+msstore-cli	MSStoreCLI-osx-x64.tar.gz.sha256.txt	
+msstore-cli	MSStoreCLI-win-arm64.zip	windows-aarch64
+msstore-cli	MSStoreCLI-win-arm64.zip.sha256.txt	
+msstore-cli	MSStoreCLI-win-x64.zip	windows-x86_64
+msstore-cli	MSStoreCLI-win-x64.zip.sha256.txt	
+neovim	nvim-linux-arm64.appimage	
+neovim	nvim-linux-arm64.appimage.zsync	linux-aarch64
+neovim	nvim-linux-arm64.tar.gz	linux-aarch64
+neovim	nvim-linux-x86_64.appimage	
+neovim	nvim-linux-x86_64.appimage.zsync	linux-x86_64
+neovim	nvim-linux-x86_64.tar.gz	linux-x86_64
+neovim	nvim-macos-arm64.tar.gz	macos-aarch64
+neovim	nvim-macos-x86_64.tar.gz	macos-x86_64
+neovim	nvim-wasm-emscripten.zip	
+neovim	nvim-win-arm64.msi	
+neovim	nvim-win-arm64.zip	windows-aarch64
+neovim	nvim-win64.msi	
+neovim	nvim-win64.zip	windows-aarch64,windows-i686,windows-x86_64
+nexus-terminal	Nexus-Terminal-Portable-v0.9.26-windows-x64.zip	windows-x86_64
+nexus-terminal	Nexus-Terminal-Setup-v0.9.26-windows-x64.exe	windows-x86_64
+nexus-terminal	checksums-sha256.txt	
+nnn	nnn-5.3.tar.gz.sig	
+nnn	nnn-emoji-static-5.3.x86_64.tar.gz	linux-x86_64
+nnn	nnn-icons-static-5.3.x86_64.tar.gz	linux-x86_64
+nnn	nnn-musl-emoji-static-5.3.x86_64.tar.gz	linux-x86_64-musl
+nnn	nnn-musl-static-5.3.x86_64.tar.gz	linux-x86_64-musl
+nnn	nnn-nerd-static-5.3.x86_64.tar.gz	linux-x86_64
+nnn	nnn-static-5.3.x86_64.tar.gz	linux-x86_64
+nnn	nnn-v5.3.tar.gz	
+oh-my-pi	LICENSE	
+oh-my-pi	SHA256SUMS.txt	
+oh-my-pi	SHA256SUMS.txt.p7s	
+oh-my-pi	omp-browser-relay-extension.zip	
+oh-my-pi	omp-darwin-arm64	macos-aarch64
+oh-my-pi	omp-darwin-x64	macos-x86_64
+oh-my-pi	omp-linux-arm64	linux-aarch64
+oh-my-pi	omp-linux-musl-arm64	linux-aarch64-musl
+oh-my-pi	omp-linux-musl-x64	linux-x86_64-musl
+oh-my-pi	omp-linux-x64	linux-x86_64
+oh-my-pi	omp-windows-arm64.exe	windows-aarch64
+oh-my-pi	omp-windows-x64.exe	windows-x86_64
+opencode	SHA256SUMS	
+opencode	opencode-darwin-arm64.zip	macos-aarch64
+opencode	opencode-darwin-x64-baseline.zip	macos-x86_64
+opencode	opencode-darwin-x64.zip	macos-x86_64
+opencode	opencode-desktop-linux-aarch64.rpm	
+opencode	opencode-desktop-linux-amd64.deb	
+opencode	opencode-desktop-linux-arm64.AppImage	
+opencode	opencode-desktop-linux-arm64.deb	
+opencode	opencode-desktop-linux-x86_64.AppImage	
+opencode	opencode-desktop-linux-x86_64.rpm	
+opencode	opencode-desktop-mac-arm64.dmg	
+opencode	opencode-desktop-mac-arm64.zip	macos-aarch64
+opencode	opencode-desktop-mac-x64.dmg	
+opencode	opencode-desktop-mac-x64.zip	macos-x86_64
+opencode	opencode-desktop-win-arm64.exe	windows-aarch64
+opencode	opencode-desktop-win-x64.exe	windows-x86_64
+opencode	opencode-linux-arm64-musl.tar.gz	linux-aarch64-musl
+opencode	opencode-linux-arm64.tar.gz	linux-aarch64
+opencode	opencode-linux-x64-baseline-musl.tar.gz	linux-x86_64-musl
+opencode	opencode-linux-x64-baseline.tar.gz	linux-x86_64
+opencode	opencode-linux-x64-musl.tar.gz	linux-x86_64-musl
+opencode	opencode-linux-x64.tar.gz	linux-x86_64
+opencode	opencode-windows-arm64.zip	windows-aarch64
+opencode	opencode-windows-x64-baseline.zip	windows-x86_64
+opencode	opencode-windows-x64.zip	windows-x86_64
+opossum	checksums.txt	
+opossum	opossum_1.2.0_darwin_arm64.tar.gz	macos-aarch64
+pi	SHA256SUMS	
+pi	pi-1.11.0-source.tar.gz	
+pi	pi-coding-agent-install-package-lock.json	
+pi	pi-coding-agent-install-package.json	
+pi	pi-darwin-arm64.tar.gz	macos-aarch64
+pi	pi-darwin-x64.tar.gz	macos-x86_64
+pi	pi-linux-arm64.tar.gz	linux-aarch64
+pi	pi-linux-x64.tar.gz	linux-x86_64
+pi	pi-windows-arm64.zip	windows-aarch64
+pi	pi-windows-x64.zip	windows-x86_64
+pi-mono	SHA256SUMS	
+pi-mono	pi-1.11.0-source.tar.gz	
+pi-mono	pi-coding-agent-install-package-lock.json	
+pi-mono	pi-coding-agent-install-package.json	
+pi-mono	pi-darwin-arm64.tar.gz	macos-aarch64
+pi-mono	pi-darwin-x64.tar.gz	macos-x86_64
+pi-mono	pi-linux-arm64.tar.gz	linux-aarch64
+pi-mono	pi-linux-x64.tar.gz	linux-x86_64
+pi-mono	pi-windows-arm64.zip	windows-aarch64
+pi-mono	pi-windows-x64.zip	windows-x86_64
+picoclaw	picoclaw-android-universal.zip	
+picoclaw	picoclaw_0.3.1_checksums.txt	
+picoclaw	picoclaw_Darwin_arm64.tar.gz	macos-aarch64
+picoclaw	picoclaw_Darwin_x86_64.tar.gz	macos-x86_64
+picoclaw	picoclaw_Freebsd_arm64.tar.gz	freebsd-aarch64
+picoclaw	picoclaw_Freebsd_armv6.tar.gz	
+picoclaw	picoclaw_Freebsd_armv7.tar.gz	
+picoclaw	picoclaw_Freebsd_x86_64.tar.gz	freebsd-x86_64
+picoclaw	picoclaw_Linux_arm64.tar.gz	linux-aarch64
+picoclaw	picoclaw_Linux_armv6.tar.gz	linux-armv7
+picoclaw	picoclaw_Linux_armv7.tar.gz	linux-armv7
+picoclaw	picoclaw_Linux_loong64.tar.gz	
+picoclaw	picoclaw_Linux_mipsle.tar.gz	
+picoclaw	picoclaw_Linux_riscv64.tar.gz	
+picoclaw	picoclaw_Linux_s390x.tar.gz	
+picoclaw	picoclaw_Linux_x86_64.tar.gz	linux-x86_64
+picoclaw	picoclaw_Netbsd_arm64.tar.gz	linux-aarch64
+picoclaw	picoclaw_Netbsd_x86_64.tar.gz	linux-x86_64
+picoclaw	picoclaw_Windows_arm64.zip	windows-aarch64
+picoclaw	picoclaw_Windows_x86_64.zip	windows-x86_64
+picoclaw	picoclaw_aarch64.deb	
+picoclaw	picoclaw_aarch64.rpm	
+picoclaw	picoclaw_armv6.deb	
+picoclaw	picoclaw_armv6.rpm	
+picoclaw	picoclaw_armv7.deb	
+picoclaw	picoclaw_armv7.rpm	
+picoclaw	picoclaw_loong64.deb	
+picoclaw	picoclaw_loong64.rpm	
+picoclaw	picoclaw_mipsle.deb	
+picoclaw	picoclaw_mipsle.rpm	
+picoclaw	picoclaw_riscv64.deb	
+picoclaw	picoclaw_riscv64.rpm	
+picoclaw	picoclaw_s390x.deb	
+picoclaw	picoclaw_s390x.rpm	
+picoclaw	picoclaw_x86_64.deb	
+picoclaw	picoclaw_x86_64.rpm	
+podman	podman-installer-macos-arm64.pkg	
+podman	podman-installer-windows-amd64.msi	
+podman	podman-installer-windows-arm64.msi	
+podman	podman-remote-release-darwin_arm64.zip	macos-aarch64
+podman	podman-remote-release-windows_amd64.zip	windows-x86_64
+podman	podman-remote-release-windows_arm64.zip	windows-aarch64
+podman	podman-remote-static-linux_amd64.tar.gz	linux-x86_64
+podman	podman-remote-static-linux_arm64.tar.gz	linux-aarch64
+podman	shasums	
+rclone	MD5SUMS	
+rclone	SHA1SUMS	
+rclone	SHA256SUMS	
+rclone	rclone-v1.76.1-aix-ppc64.zip	
+rclone	rclone-v1.76.1-freebsd-386.zip	
+rclone	rclone-v1.76.1-freebsd-amd64.zip	freebsd-x86_64
+rclone	rclone-v1.76.1-freebsd-arm-v6.zip	
+rclone	rclone-v1.76.1-freebsd-arm-v7.zip	
+rclone	rclone-v1.76.1-freebsd-arm.zip	
+rclone	rclone-v1.76.1-linux-386.deb	
+rclone	rclone-v1.76.1-linux-386.rpm	
+rclone	rclone-v1.76.1-linux-386.zip	linux-i686
+rclone	rclone-v1.76.1-linux-amd64.deb	
+rclone	rclone-v1.76.1-linux-amd64.rpm	
+rclone	rclone-v1.76.1-linux-amd64.zip	linux-x86_64
+rclone	rclone-v1.76.1-linux-arm-v6.deb	
+rclone	rclone-v1.76.1-linux-arm-v6.rpm	
+rclone	rclone-v1.76.1-linux-arm-v6.zip	linux-armv7
+rclone	rclone-v1.76.1-linux-arm-v7.deb	
+rclone	rclone-v1.76.1-linux-arm-v7.rpm	
+rclone	rclone-v1.76.1-linux-arm-v7.zip	linux-armv7
+rclone	rclone-v1.76.1-linux-arm.deb	
+rclone	rclone-v1.76.1-linux-arm.rpm	
+rclone	rclone-v1.76.1-linux-arm.zip	linux-armv7
+rclone	rclone-v1.76.1-linux-arm64.deb	
+rclone	rclone-v1.76.1-linux-arm64.rpm	
+rclone	rclone-v1.76.1-linux-arm64.zip	linux-aarch64
+rclone	rclone-v1.76.1-linux-mips.deb	
+rclone	rclone-v1.76.1-linux-mips.rpm	
+rclone	rclone-v1.76.1-linux-mips.zip	
+rclone	rclone-v1.76.1-linux-mipsle.deb	
+rclone	rclone-v1.76.1-linux-mipsle.rpm	
+rclone	rclone-v1.76.1-linux-mipsle.zip	
+rclone	rclone-v1.76.1-netbsd-386.zip	
+rclone	rclone-v1.76.1-netbsd-amd64.zip	
+rclone	rclone-v1.76.1-netbsd-arm-v6.zip	
+rclone	rclone-v1.76.1-netbsd-arm-v7.zip	
+rclone	rclone-v1.76.1-netbsd-arm.zip	
+rclone	rclone-v1.76.1-openbsd-386.zip	
+rclone	rclone-v1.76.1-openbsd-amd64.zip	
+rclone	rclone-v1.76.1-osx-amd64.zip	macos-x86_64
+rclone	rclone-v1.76.1-osx-arm64.zip	macos-aarch64
+rclone	rclone-v1.76.1-plan9-386.zip	
+rclone	rclone-v1.76.1-plan9-amd64.zip	
+rclone	rclone-v1.76.1-solaris-amd64.zip	
+rclone	rclone-v1.76.1-vendor.tar.gz	
+rclone	rclone-v1.76.1-windows-386.zip	windows-i686
+rclone	rclone-v1.76.1-windows-amd64.zip	windows-x86_64
+rclone	rclone-v1.76.1-windows-arm64.zip	windows-aarch64
+rclone	rclone-v1.76.1.tar.gz	
+rclone	version.txt	
+regclient	metadata.tgz	
+regclient	regbot-darwin-amd64	macos-x86_64
+regclient	regbot-darwin-amd64.cyclonedx.json	
+regclient	regbot-darwin-amd64.pem	
+regclient	regbot-darwin-amd64.sig	
+regclient	regbot-darwin-amd64.sigstore.json	
+regclient	regbot-darwin-amd64.spdx.json	
+regclient	regbot-darwin-arm64	macos-aarch64
+regclient	regbot-darwin-arm64.cyclonedx.json	
+regclient	regbot-darwin-arm64.pem	
+regclient	regbot-darwin-arm64.sig	
+regclient	regbot-darwin-arm64.sigstore.json	
+regclient	regbot-darwin-arm64.spdx.json	
+regclient	regbot-freebsd-amd64	freebsd-x86_64
+regclient	regbot-freebsd-amd64.cyclonedx.json	
+regclient	regbot-freebsd-amd64.pem	
+regclient	regbot-freebsd-amd64.sig	
+regclient	regbot-freebsd-amd64.sigstore.json	
+regclient	regbot-freebsd-amd64.spdx.json	
+regclient	regbot-linux-amd64	linux-x86_64
+regclient	regbot-linux-amd64.cyclonedx.json	
+regclient	regbot-linux-amd64.pem	
+regclient	regbot-linux-amd64.sig	
+regclient	regbot-linux-amd64.sigstore.json	
+regclient	regbot-linux-amd64.spdx.json	
+regclient	regbot-linux-arm64	linux-aarch64
+regclient	regbot-linux-arm64.cyclonedx.json	
+regclient	regbot-linux-arm64.pem	
+regclient	regbot-linux-arm64.sig	
+regclient	regbot-linux-arm64.sigstore.json	
+regclient	regbot-linux-arm64.spdx.json	
+regclient	regbot-linux-ppc64le	
+regclient	regbot-linux-ppc64le.cyclonedx.json	
+regclient	regbot-linux-ppc64le.pem	
+regclient	regbot-linux-ppc64le.sig	
+regclient	regbot-linux-ppc64le.sigstore.json	
+regclient	regbot-linux-ppc64le.spdx.json	
+regclient	regbot-linux-riscv64	
+regclient	regbot-linux-riscv64.cyclonedx.json	
+regclient	regbot-linux-riscv64.pem	
+regclient	regbot-linux-riscv64.sig	
+regclient	regbot-linux-riscv64.sigstore.json	
+regclient	regbot-linux-riscv64.spdx.json	
+regclient	regbot-linux-s390x	
+regclient	regbot-linux-s390x.cyclonedx.json	
+regclient	regbot-linux-s390x.pem	
+regclient	regbot-linux-s390x.sig	
+regclient	regbot-linux-s390x.sigstore.json	
+regclient	regbot-linux-s390x.spdx.json	
+regclient	regbot-windows-amd64.cyclonedx.json	
+regclient	regbot-windows-amd64.exe	windows-x86_64
+regclient	regbot-windows-amd64.pem	
+regclient	regbot-windows-amd64.sig	
+regclient	regbot-windows-amd64.sigstore.json	
+regclient	regbot-windows-amd64.spdx.json	
+regclient	regctl-darwin-amd64	macos-x86_64
+regclient	regctl-darwin-amd64.cyclonedx.json	
+regclient	regctl-darwin-amd64.pem	
+regclient	regctl-darwin-amd64.sig	
+regclient	regctl-darwin-amd64.sigstore.json	
+regclient	regctl-darwin-amd64.spdx.json	
+regclient	regctl-darwin-arm64	macos-aarch64
+regclient	regctl-darwin-arm64.cyclonedx.json	
+regclient	regctl-darwin-arm64.pem	
+regclient	regctl-darwin-arm64.sig	
+regclient	regctl-darwin-arm64.sigstore.json	
+regclient	regctl-darwin-arm64.spdx.json	
+regclient	regctl-freebsd-amd64	freebsd-x86_64
+regclient	regctl-freebsd-amd64.cyclonedx.json	
+regclient	regctl-freebsd-amd64.pem	
+regclient	regctl-freebsd-amd64.sig	
+regclient	regctl-freebsd-amd64.sigstore.json	
+regclient	regctl-freebsd-amd64.spdx.json	
+regclient	regctl-linux-amd64	linux-x86_64
+regclient	regctl-linux-amd64.cyclonedx.json	
+regclient	regctl-linux-amd64.pem	
+regclient	regctl-linux-amd64.sig	
+regclient	regctl-linux-amd64.sigstore.json	
+regclient	regctl-linux-amd64.spdx.json	
+regclient	regctl-linux-arm64	linux-aarch64
+regclient	regctl-linux-arm64.cyclonedx.json	
+regclient	regctl-linux-arm64.pem	
+regclient	regctl-linux-arm64.sig	
+regclient	regctl-linux-arm64.sigstore.json	
+regclient	regctl-linux-arm64.spdx.json	
+regclient	regctl-linux-ppc64le	
+regclient	regctl-linux-ppc64le.cyclonedx.json	
+regclient	regctl-linux-ppc64le.pem	
+regclient	regctl-linux-ppc64le.sig	
+regclient	regctl-linux-ppc64le.sigstore.json	
+regclient	regctl-linux-ppc64le.spdx.json	
+regclient	regctl-linux-riscv64	
+regclient	regctl-linux-riscv64.cyclonedx.json	
+regclient	regctl-linux-riscv64.pem	
+regclient	regctl-linux-riscv64.sig	
+regclient	regctl-linux-riscv64.sigstore.json	
+regclient	regctl-linux-riscv64.spdx.json	
+regclient	regctl-linux-s390x	
+regclient	regctl-linux-s390x.cyclonedx.json	
+regclient	regctl-linux-s390x.pem	
+regclient	regctl-linux-s390x.sig	
+regclient	regctl-linux-s390x.sigstore.json	
+regclient	regctl-linux-s390x.spdx.json	
+regclient	regctl-windows-amd64.cyclonedx.json	
+regclient	regctl-windows-amd64.exe	windows-x86_64
+regclient	regctl-windows-amd64.pem	
+regclient	regctl-windows-amd64.sig	
+regclient	regctl-windows-amd64.sigstore.json	
+regclient	regctl-windows-amd64.spdx.json	
+regclient	regsync-darwin-amd64	macos-x86_64
+regclient	regsync-darwin-amd64.cyclonedx.json	
+regclient	regsync-darwin-amd64.pem	
+regclient	regsync-darwin-amd64.sig	
+regclient	regsync-darwin-amd64.sigstore.json	
+regclient	regsync-darwin-amd64.spdx.json	
+regclient	regsync-darwin-arm64	macos-aarch64
+regclient	regsync-darwin-arm64.cyclonedx.json	
+regclient	regsync-darwin-arm64.pem	
+regclient	regsync-darwin-arm64.sig	
+regclient	regsync-darwin-arm64.sigstore.json	
+regclient	regsync-darwin-arm64.spdx.json	
+regclient	regsync-freebsd-amd64	freebsd-x86_64
+regclient	regsync-freebsd-amd64.cyclonedx.json	
+regclient	regsync-freebsd-amd64.pem	
+regclient	regsync-freebsd-amd64.sig	
+regclient	regsync-freebsd-amd64.sigstore.json	
+regclient	regsync-freebsd-amd64.spdx.json	
+regclient	regsync-linux-amd64	linux-x86_64
+regclient	regsync-linux-amd64.cyclonedx.json	
+regclient	regsync-linux-amd64.pem	
+regclient	regsync-linux-amd64.sig	
+regclient	regsync-linux-amd64.sigstore.json	
+regclient	regsync-linux-amd64.spdx.json	
+regclient	regsync-linux-arm64	linux-aarch64
+regclient	regsync-linux-arm64.cyclonedx.json	
+regclient	regsync-linux-arm64.pem	
+regclient	regsync-linux-arm64.sig	
+regclient	regsync-linux-arm64.sigstore.json	
+regclient	regsync-linux-arm64.spdx.json	
+regclient	regsync-linux-ppc64le	
+regclient	regsync-linux-ppc64le.cyclonedx.json	
+regclient	regsync-linux-ppc64le.pem	
+regclient	regsync-linux-ppc64le.sig	
+regclient	regsync-linux-ppc64le.sigstore.json	
+regclient	regsync-linux-ppc64le.spdx.json	
+regclient	regsync-linux-riscv64	
+regclient	regsync-linux-riscv64.cyclonedx.json	
+regclient	regsync-linux-riscv64.pem	
+regclient	regsync-linux-riscv64.sig	
+regclient	regsync-linux-riscv64.sigstore.json	
+regclient	regsync-linux-riscv64.spdx.json	
+regclient	regsync-linux-s390x	
+regclient	regsync-linux-s390x.cyclonedx.json	
+regclient	regsync-linux-s390x.pem	
+regclient	regsync-linux-s390x.sig	
+regclient	regsync-linux-s390x.sigstore.json	
+regclient	regsync-linux-s390x.spdx.json	
+regclient	regsync-windows-amd64.cyclonedx.json	
+regclient	regsync-windows-amd64.exe	windows-x86_64
+regclient	regsync-windows-amd64.pem	
+regclient	regsync-windows-amd64.sig	
+regclient	regsync-windows-amd64.sigstore.json	
+regclient	regsync-windows-amd64.spdx.json	
+ripgrep	ripgrep-16.0.0-aarch64-apple-darwin.tar.gz	macos-aarch64
+ripgrep	ripgrep-16.0.0-aarch64-apple-darwin.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+ripgrep	ripgrep-16.0.0-aarch64-pc-windows-msvc.zip.sha256	
+ripgrep	ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+ripgrep	ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+ripgrep	ripgrep-16.0.0-aarch64-unknown-linux-musl.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-gnueabihf.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-musleabi.tar.gz	linux-armv7-musl
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-musleabi.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+ripgrep	ripgrep-16.0.0-armv7-unknown-linux-musleabihf.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-i686-pc-windows-msvc.zip	windows-i686-msvc
+ripgrep	ripgrep-16.0.0-i686-pc-windows-msvc.zip.sha256	
+ripgrep	ripgrep-16.0.0-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+ripgrep	ripgrep-16.0.0-i686-unknown-linux-gnu.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-riscv64gc-unknown-linux-gnu.tar.gz	
+ripgrep	ripgrep-16.0.0-riscv64gc-unknown-linux-gnu.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-s390x-unknown-linux-gnu.tar.gz	
+ripgrep	ripgrep-16.0.0-s390x-unknown-linux-gnu.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-x86_64-apple-darwin.tar.gz	macos-x86_64
+ripgrep	ripgrep-16.0.0-x86_64-apple-darwin.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-x86_64-pc-windows-gnu.zip	windows-x86_64-gnu
+ripgrep	ripgrep-16.0.0-x86_64-pc-windows-gnu.zip.sha256	
+ripgrep	ripgrep-16.0.0-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+ripgrep	ripgrep-16.0.0-x86_64-pc-windows-msvc.zip.sha256	
+ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz.sha256	
+ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+ripgrep	ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz.sha256	
+ripgrep	ripgrep_16.0.0-1_amd64.deb	
+ripgrep	ripgrep_16.0.0-1_amd64.deb.sha256	
+rsync-win	rsync-win.zip	windows-aarch64,windows-i686,windows-x86_64
+rustdesk	rustdesk-1.5.5-0-x86_64.pkg.tar.zst	
+rustdesk	rustdesk-1.5.5-0.aarch64-suse.rpm	
+rustdesk	rustdesk-1.5.5-0.aarch64.rpm	
+rustdesk	rustdesk-1.5.5-0.x86_64-suse.rpm	
+rustdesk	rustdesk-1.5.5-0.x86_64.rpm	
+rustdesk	rustdesk-1.5.5-aarch64-signed.apk	
+rustdesk	rustdesk-1.5.5-aarch64.AppImage	
+rustdesk	rustdesk-1.5.5-aarch64.deb	
+rustdesk	rustdesk-1.5.5-aarch64.dmg	
+rustdesk	rustdesk-1.5.5-aarch64.exe	windows-aarch64
+rustdesk	rustdesk-1.5.5-aarch64.flatpak	linux-aarch64
+rustdesk	rustdesk-1.5.5-aarch64.msi	
+rustdesk	rustdesk-1.5.5-armv7-sciter.deb	
+rustdesk	rustdesk-1.5.5-armv7-signed.apk	
+rustdesk	rustdesk-1.5.5-riscv64.deb	
+rustdesk	rustdesk-1.5.5-universal-signed.apk	
+rustdesk	rustdesk-1.5.5-unsigned.tar.gz	
+rustdesk	rustdesk-1.5.5-x86-sciter.exe	windows-i686
+rustdesk	rustdesk-1.5.5-x86_64-sciter.deb	
+rustdesk	rustdesk-1.5.5-x86_64-sciter.flatpak	linux-x86_64
+rustdesk	rustdesk-1.5.5-x86_64-signed.apk	
+rustdesk	rustdesk-1.5.5-x86_64.AppImage	
+rustdesk	rustdesk-1.5.5-x86_64.deb	
+rustdesk	rustdesk-1.5.5-x86_64.dmg	
+rustdesk	rustdesk-1.5.5-x86_64.exe	windows-x86_64
+rustdesk	rustdesk-1.5.5-x86_64.flatpak	linux-x86_64
+rustdesk	rustdesk-1.5.5-x86_64.msi	
+rustdesk	rustdesk-update.json	
+rustdesk	rustdesk-update.json.sig	
+rustdesk	rustdesk.sbom.json	
+rustdesk-server	rustdesk-server-hbbr_1.1.16_amd64.deb	
+rustdesk-server	rustdesk-server-hbbr_1.1.16_arm64.deb	
+rustdesk-server	rustdesk-server-hbbr_1.1.16_armhf.deb	
+rustdesk-server	rustdesk-server-hbbr_1.1.16_i386.deb	
+rustdesk-server	rustdesk-server-hbbs_1.1.16_amd64.deb	
+rustdesk-server	rustdesk-server-hbbs_1.1.16_arm64.deb	
+rustdesk-server	rustdesk-server-hbbs_1.1.16_armhf.deb	
+rustdesk-server	rustdesk-server-hbbs_1.1.16_i386.deb	
+rustdesk-server	rustdesk-server-linux-amd64.zip	linux-x86_64
+rustdesk-server	rustdesk-server-linux-arm64v8.zip	linux-aarch64
+rustdesk-server	rustdesk-server-linux-armv7.zip	linux-armv7
+rustdesk-server	rustdesk-server-linux-i386.zip	linux-i686
+rustdesk-server	rustdesk-server-utils_1.1.16_amd64.deb	
+rustdesk-server	rustdesk-server-utils_1.1.16_arm64.deb	
+rustdesk-server	rustdesk-server-utils_1.1.16_armhf.deb	
+rustdesk-server	rustdesk-server-utils_1.1.16_i386.deb	
+rustdesk-server	rustdesk-server-windows-x86_64-unsigned.zip	windows-x86_64
+scrcpy	SHA256SUMS.txt	
+scrcpy	SHA256SUMS.txt.asc	
+scrcpy	scrcpy-linux-x86_64-v5.2.tar.gz	linux-x86_64
+scrcpy	scrcpy-macos-aarch64-v5.2.tar.gz	macos-aarch64
+scrcpy	scrcpy-macos-x86_64-v5.2.tar.gz	macos-x86_64
+scrcpy	scrcpy-server-v5.2	
+scrcpy	scrcpy-win32-v5.2.zip	windows-i686
+scrcpy	scrcpy-win64-v5.2.zip	windows-aarch64,windows-i686,windows-x86_64
+scrcpy	scrcpy-winarm64-v5.2.zip	
+siyuan	SHA256SUMS.txt	
+siyuan	siyuan-3.9.0-linux-arm64.AppImage	
+siyuan	siyuan-3.9.0-linux-arm64.deb	
+siyuan	siyuan-3.9.0-linux-arm64.rpm	
+siyuan	siyuan-3.9.0-linux-arm64.tar.gz	linux-aarch64
+siyuan	siyuan-3.9.0-linux.AppImage	
+siyuan	siyuan-3.9.0-linux.deb	
+siyuan	siyuan-3.9.0-linux.rpm	
+siyuan	siyuan-3.9.0-linux.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+siyuan	siyuan-3.9.0-mac-arm64.dmg	
+siyuan	siyuan-3.9.0-mac.dmg	
+siyuan	siyuan-3.9.0-win-arm64.exe	windows-aarch64
+siyuan	siyuan-3.9.0-win.exe	windows-aarch64,windows-i686,windows-x86_64
+siyuan	siyuan-3.9.0.apk	
+smartmontools	smartmontools-7.5.dmg	
+smartmontools	smartmontools-7.5.dmg.asc	
+smartmontools	smartmontools-7.5.dmg.md5	
+smartmontools	smartmontools-7.5.tar.gz	
+smartmontools	smartmontools-7.5.tar.gz.asc	
+smartmontools	smartmontools-7.5.tar.gz.md5	
+smartmontools	smartmontools-7.5.win32-setup.exe	windows-i686
+smartmontools	smartmontools-7.5.win32-setup.exe.asc	
+smartmontools	smartmontools-7.5.win32-setup.exe.md5	
+sshi	SHA256SUMS	
+sshi	sshi-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+sshi	sshi-linux-aarch64.tar.gz	linux-aarch64
+sshi	sshi-linux-armv7-musl.tar.gz	linux-armv7-musl
+sshi	sshi-linux-armv7.tar.gz	linux-armv7
+sshi	sshi-linux-i686-musl.tar.gz	linux-i686-musl
+sshi	sshi-linux-i686.tar.gz	linux-i686
+sshi	sshi-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+sshi	sshi-linux-x86_64.tar.gz	linux-x86_64
+sshi	sshi-macos-aarch64.tar.gz	macos-aarch64
+sshi	sshi-macos-x86_64.tar.gz	macos-x86_64
+sshi	sshi-windows-aarch64.exe	windows-aarch64
+sshi	sshi-windows-i686.exe	windows-i686
+sshi	sshi-windows-x86_64.exe	windows-x86_64
+ssync	SHA256SUMS	
+ssync	sshi-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+ssync	sshi-linux-aarch64.tar.gz	linux-aarch64
+ssync	sshi-linux-armv7-musl.tar.gz	linux-armv7-musl
+ssync	sshi-linux-armv7.tar.gz	linux-armv7
+ssync	sshi-linux-i686-musl.tar.gz	linux-i686-musl
+ssync	sshi-linux-i686.tar.gz	linux-i686
+ssync	sshi-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+ssync	sshi-linux-x86_64.tar.gz	linux-x86_64
+ssync	sshi-macos-aarch64.tar.gz	macos-aarch64
+ssync	sshi-macos-x86_64.tar.gz	macos-x86_64
+ssync	sshi-windows-aarch64.exe	windows-aarch64
+ssync	sshi-windows-i686.exe	windows-i686
+ssync	sshi-windows-x86_64.exe	windows-x86_64
+television	tv-0.15.9-aarch64-apple-darwin.sha256	
+television	tv-0.15.9-aarch64-apple-darwin.tar.gz	macos-aarch64
+television	tv-0.15.9-aarch64-unknown-linux-gnu.deb	
+television	tv-0.15.9-aarch64-unknown-linux-gnu.deb.sha256	
+television	tv-0.15.9-aarch64-unknown-linux-gnu.sha256	
+television	tv-0.15.9-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+television	tv-0.15.9-i686-unknown-linux-gnu.sha256	
+television	tv-0.15.9-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+television	tv-0.15.9-x86_64-apple-darwin.sha256	
+television	tv-0.15.9-x86_64-apple-darwin.tar.gz	macos-x86_64
+television	tv-0.15.9-x86_64-pc-windows-msvc.sha256	
+television	tv-0.15.9-x86_64-pc-windows-msvc.tar.gz	windows-x86_64-msvc
+television	tv-0.15.9-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+television	tv-0.15.9-x86_64-pc-windows-msvc.zip.sha256	
+television	tv-0.15.9-x86_64-unknown-linux-gnu.deb	
+television	tv-0.15.9-x86_64-unknown-linux-gnu.deb.sha256	
+television	tv-0.15.9-x86_64-unknown-linux-gnu.sha256	
+television	tv-0.15.9-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+television	tv-0.15.9-x86_64-unknown-linux-musl.deb	
+television	tv-0.15.9-x86_64-unknown-linux-musl.deb.sha256	
+television	tv-0.15.9-x86_64-unknown-linux-musl.sha256	
+television	tv-0.15.9-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+terminal	GroupPolicyTemplates_1.25.3551.0.zip	
+terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	windows-aarch64,windows-i686,windows-x86_64
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle	
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip	
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip	
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_x64.zip	
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_x86.zip	
+tmux-builds	LICENSES.tar.gz	
+tmux-builds	tmux-3.8a-linux-arm64.tar.gz	linux-aarch64
+tmux-builds	tmux-3.8a-linux-x86_64.tar.gz	linux-x86_64
+tmux-builds	tmux-3.8a-macos-arm64.tar.gz	macos-aarch64
+tmux-builds	tmux-3.8a-macos-x86_64.tar.gz	macos-x86_64
+tuios	checksums.txt	
+tuios	sketch_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	sketch_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	sketch_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
+tuios	sketch_0.13.3_Freebsd_x86_64.tar.gz	freebsd-x86_64
+tuios	sketch_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	sketch_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	sketch_0.13.3_Windows_arm64.tar.gz	windows-aarch64
+tuios	sketch_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+tuios	tml_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	tml_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	tml_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
+tuios	tml_0.13.3_Freebsd_x86_64.tar.gz	freebsd-x86_64
+tuios	tml_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	tml_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	tml_0.13.3_Windows_arm64.tar.gz	windows-aarch64
+tuios	tml_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+tuios	tplot_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	tplot_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	tplot_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
+tuios	tplot_0.13.3_Freebsd_x86_64.tar.gz	freebsd-x86_64
+tuios	tplot_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	tplot_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	tplot_0.13.3_Windows_arm64.tar.gz	windows-aarch64
+tuios	tplot_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+tuios	tuios-ghostty_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	tuios-ghostty_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	tuios-ghostty_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	tuios-ghostty_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	tuios-ghostty_0.13.3_Windows_arm64.tar.gz	windows-aarch64
+tuios	tuios-ghostty_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+tuios	tuios-plugins_0.13.3.tar.gz	
+tuios	tuios-web_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	tuios-web_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	tuios-web_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
+tuios	tuios-web_0.13.3_Freebsd_i386.tar.gz	
+tuios	tuios-web_0.13.3_Freebsd_x86_64.tar.gz	freebsd-x86_64
+tuios	tuios-web_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	tuios-web_0.13.3_Linux_armv6.tar.gz	linux-armv7
+tuios	tuios-web_0.13.3_Linux_armv7.tar.gz	linux-armv7
+tuios	tuios-web_0.13.3_Linux_i386.tar.gz	linux-i686
+tuios	tuios-web_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	tuios-web_0.13.3_Openbsd_arm64.tar.gz	linux-aarch64
+tuios	tuios-web_0.13.3_Openbsd_i386.tar.gz	linux-i686
+tuios	tuios-web_0.13.3_Openbsd_x86_64.tar.gz	linux-x86_64
+tuios	tuios-web_0.13.3_Windows_i386.tar.gz	windows-i686
+tuios	tuios-web_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+tuios	tuios_0.13.3_Android_arm64.tar.gz	linux-aarch64
+tuios	tuios_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
+tuios	tuios_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
+tuios	tuios_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
+tuios	tuios_0.13.3_Freebsd_i386.tar.gz	
+tuios	tuios_0.13.3_Freebsd_x86_64.tar.gz	freebsd-x86_64
+tuios	tuios_0.13.3_Linux_arm64.tar.gz	linux-aarch64
+tuios	tuios_0.13.3_Linux_armv6.tar.gz	linux-armv7
+tuios	tuios_0.13.3_Linux_armv7.tar.gz	linux-armv7
+tuios	tuios_0.13.3_Linux_i386.tar.gz	linux-i686
+tuios	tuios_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
+tuios	tuios_0.13.3_Openbsd_arm64.tar.gz	linux-aarch64
+tuios	tuios_0.13.3_Openbsd_i386.tar.gz	linux-i686
+tuios	tuios_0.13.3_Openbsd_x86_64.tar.gz	linux-x86_64
+tuios	tuios_0.13.3_Windows_i386.tar.gz	windows-i686
+tuios	tuios_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
+uv	dist-manifest.json	
+uv	sha256.sum	
+uv	source.tar.gz	
+uv	source.tar.gz.sha256	
+uv	uv-aarch64-apple-darwin.tar.gz	macos-aarch64
+uv	uv-aarch64-apple-darwin.tar.gz.sha256	
+uv	uv-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+uv	uv-aarch64-pc-windows-msvc.zip.sha256	
+uv	uv-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
+uv	uv-aarch64-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-aarch64-unknown-linux-musl.tar.gz	linux-aarch64-musl
+uv	uv-aarch64-unknown-linux-musl.tar.gz.sha256	
+uv	uv-arm-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+uv	uv-arm-unknown-linux-musleabihf.tar.gz.sha256	
+uv	uv-armv7-unknown-linux-gnueabihf.tar.gz	linux-armv7-gnu
+uv	uv-armv7-unknown-linux-gnueabihf.tar.gz.sha256	
+uv	uv-armv7-unknown-linux-musleabihf.tar.gz	linux-armv7-musl
+uv	uv-armv7-unknown-linux-musleabihf.tar.gz.sha256	
+uv	uv-i686-pc-windows-msvc.zip	windows-i686-msvc
+uv	uv-i686-pc-windows-msvc.zip.sha256	
+uv	uv-i686-unknown-linux-gnu.tar.gz	linux-i686-gnu
+uv	uv-i686-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-i686-unknown-linux-musl.tar.gz	linux-i686-musl
+uv	uv-i686-unknown-linux-musl.tar.gz.sha256	
+uv	uv-installer.ps1	
+uv	uv-installer.sh	
+uv	uv-powerpc64le-unknown-linux-gnu.tar.gz	
+uv	uv-powerpc64le-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-riscv64gc-unknown-linux-gnu.tar.gz	
+uv	uv-riscv64gc-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-riscv64gc-unknown-linux-musl.tar.gz	
+uv	uv-riscv64gc-unknown-linux-musl.tar.gz.sha256	
+uv	uv-s390x-unknown-linux-gnu.tar.gz	
+uv	uv-s390x-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-x86_64-apple-darwin.tar.gz	macos-x86_64
+uv	uv-x86_64-apple-darwin.tar.gz.sha256	
+uv	uv-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+uv	uv-x86_64-pc-windows-msvc.zip.sha256	
+uv	uv-x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
+uv	uv-x86_64-unknown-linux-gnu.tar.gz.sha256	
+uv	uv-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
+uv	uv-x86_64-unknown-linux-musl.tar.gz.sha256	
+wappman	wappman-linux-v1.0.6.tar.gz	linux-aarch64,linux-armv7,linux-i686,linux-x86_64
+wappman	wappman-linux-v1.0.6.tar.gz.sha256	
+waveterm	Wave-darwin-arm64-0.14.5.dmg	
+waveterm	Wave-darwin-arm64-0.14.5.zip	macos-aarch64
+waveterm	Wave-darwin-x64-0.14.5.dmg	
+waveterm	Wave-darwin-x64-0.14.5.zip	macos-x86_64
+waveterm	Wave-win32-x64-0.14.5.exe	windows-x86_64
+waveterm	Wave-win32-x64-0.14.5.msi	
+waveterm	Wave-win32-x64-0.14.5.zip	windows-x86_64
+waveterm	waveterm-linux-aarch64-0.14.5.pacman	linux-aarch64
+waveterm	waveterm-linux-aarch64-0.14.5.rpm	
+waveterm	waveterm-linux-amd64-0.14.5.deb	
+waveterm	waveterm-linux-arm64-0.14.5.AppImage	
+waveterm	waveterm-linux-arm64-0.14.5.deb	
+waveterm	waveterm-linux-arm64-0.14.5.zip	linux-aarch64
+waveterm	waveterm-linux-x64-0.14.5.pacman	linux-x86_64
+waveterm	waveterm-linux-x64-0.14.5.zip	linux-x86_64
+waveterm	waveterm-linux-x86_64-0.14.5.AppImage	
+waveterm	waveterm-linux-x86_64-0.14.5.rpm	
+waveterm	waveterm_0.14.5_amd64.snap	linux-x86_64
+waveterm	waveterm_0.14.5_arm64.snap	linux-aarch64
+wedi	SHA256SUMS	
+wedi	wedi-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+wedi	wedi-linux-aarch64.tar.gz	linux-aarch64
+wedi	wedi-linux-armv7-musl.tar.gz	linux-armv7-musl
+wedi	wedi-linux-armv7.tar.gz	linux-armv7
+wedi	wedi-linux-i686-musl.tar.gz	linux-i686-musl
+wedi	wedi-linux-i686.tar.gz	linux-i686
+wedi	wedi-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+wedi	wedi-linux-x86_64.tar.gz	linux-x86_64
+wedi	wedi-macos-aarch64.tar.gz	macos-aarch64
+wedi	wedi-macos-x86_64.tar.gz	macos-x86_64
+wedi	wedi-windows-i686.exe	windows-i686
+wedi	wedi-windows-x86_64.exe	windows-x86_64
+wemux	SHA256SUMS	
+wemux	wemux-service-windows-i686.exe	windows-i686
+wemux	wemux-service-windows-x86_64.exe	windows-x86_64
+wemux	wemux-tray-windows-i686.exe	windows-i686
+wemux	wemux-tray-windows-x86_64.exe	windows-x86_64
+wemux	wemux-windows-i686.exe	windows-i686
+wemux	wemux-windows-x86_64.exe	windows-x86_64
+wenfo	SHA256SUMS	
+wenfo	wenfo-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+wenfo	wenfo-linux-aarch64.tar.gz	linux-aarch64
+wenfo	wenfo-linux-armv7-musl.tar.gz	linux-armv7-musl
+wenfo	wenfo-linux-armv7.tar.gz	linux-armv7
+wenfo	wenfo-linux-i686-musl.tar.gz	linux-i686-musl
+wenfo	wenfo-linux-i686.tar.gz	linux-i686
+wenfo	wenfo-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+wenfo	wenfo-linux-x86_64.tar.gz	linux-x86_64
+wenfo	wenfo-macos-aarch64.tar.gz	macos-aarch64
+wenfo	wenfo-macos-x86_64.tar.gz	macos-x86_64
+wenfo	wenfo-windows-i686.exe	windows-i686
+wenfo	wenfo-windows-x86_64.exe	windows-x86_64
+weni	SHA256SUMS	
+weni	wenfo-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+weni	wenfo-linux-aarch64.tar.gz	linux-aarch64
+weni	wenfo-linux-armv7-musl.tar.gz	linux-armv7-musl
+weni	wenfo-linux-armv7.tar.gz	linux-armv7
+weni	wenfo-linux-i686-musl.tar.gz	linux-i686-musl
+weni	wenfo-linux-i686.tar.gz	linux-i686
+weni	wenfo-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+weni	wenfo-linux-x86_64.tar.gz	linux-x86_64
+weni	wenfo-macos-aarch64.tar.gz	macos-aarch64
+weni	wenfo-macos-x86_64.tar.gz	macos-x86_64
+weni	wenfo-windows-i686.exe	windows-i686
+weni	wenfo-windows-x86_64.exe	windows-x86_64
+wenv	SHA256SUMS	
+wenv	wenv-linux-aarch64-musl.tar.gz	linux-aarch64-musl
+wenv	wenv-linux-aarch64.tar.gz	linux-aarch64
+wenv	wenv-linux-armv7-musl.tar.gz	linux-armv7-musl
+wenv	wenv-linux-armv7.tar.gz	linux-armv7
+wenv	wenv-linux-i686-musl.tar.gz	linux-i686-musl
+wenv	wenv-linux-i686.tar.gz	linux-i686
+wenv	wenv-linux-x86_64-musl.tar.gz	linux-x86_64-musl
+wenv	wenv-linux-x86_64.tar.gz	linux-x86_64
+wenv	wenv-macos-aarch64.tar.gz	macos-aarch64
+wenv	wenv-macos-x86_64.tar.gz	macos-x86_64
+wenv	wenv-windows-i686.zip	windows-i686
+wenv	wenv-windows-x86_64.zip	windows-x86_64
+wincdu	wincdu_1.0.4_x64_free.zip	
+witr	SHA256SUMS	
+witr	witr-0.4.0-linux-amd64.apk	
+witr	witr-0.4.0-linux-amd64.deb	
+witr	witr-0.4.0-linux-amd64.rpm	
+witr	witr-0.4.0-linux-arm64.apk	
+witr	witr-0.4.0-linux-arm64.deb	
+witr	witr-0.4.0-linux-arm64.rpm	
+witr	witr-0.4.0-linux-loong64.apk	
+witr	witr-0.4.0-linux-loong64.deb	
+witr	witr-0.4.0-linux-loong64.rpm	
+witr	witr-all.1	
+witr	witr-completion-bash.1	
+witr	witr-completion-fish.1	
+witr	witr-completion-powershell.1	
+witr	witr-completion-zsh.1	
+witr	witr-completion.1	
+witr	witr-darwin-amd64	macos-x86_64
+witr	witr-darwin-arm64	macos-aarch64
+witr	witr-freebsd-amd64	freebsd-x86_64
+witr	witr-freebsd-arm64	freebsd-aarch64
+witr	witr-linux-amd64	linux-x86_64
+witr	witr-linux-arm64	linux-aarch64
+witr	witr-linux-loong64	
+witr	witr-windows-amd64.zip	windows-x86_64
+witr	witr-windows-arm64.zip	windows-aarch64
+witr	witr.1	
+yazi	yazi-aarch64-apple-darwin.zip	macos-aarch64
+yazi	yazi-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
+yazi	yazi-aarch64-unknown-linux-gnu.deb	
+yazi	yazi-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
+yazi	yazi-aarch64-unknown-linux-musl.deb	
+yazi	yazi-aarch64-unknown-linux-musl.zip	linux-aarch64-musl
+yazi	yazi-amd64.snap	linux-x86_64
+yazi	yazi-arm64.snap	linux-aarch64
+yazi	yazi-i686-unknown-linux-gnu.zip	linux-i686-gnu
+yazi	yazi-riscv64gc-unknown-linux-gnu.zip	
+yazi	yazi-sparc64-unknown-linux-gnu.zip	
+yazi	yazi-x86_64-apple-darwin.zip	macos-x86_64
+yazi	yazi-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
+yazi	yazi-x86_64-unknown-linux-gnu.deb	
+yazi	yazi-x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
+yazi	yazi-x86_64-unknown-linux-musl.deb	
+yazi	yazi-x86_64-unknown-linux-musl.zip	linux-x86_64-musl
+youtube-tui	youtube-tui-default_arch-x86_64	linux-x86_64
+youtube-tui	youtube-tui-full_arch-x86_64	linux-x86_64
+youtube-tui	youtube-tui-minimal_arch-x86_64	linux-x86_64
+youtube-tui	youtube-tui-mpvonly_arch-x86_64	linux-x86_64
