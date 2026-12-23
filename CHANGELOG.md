@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(update,bucket): `update` no longer fails forever after a bucket or package is removed; `bucket refresh` reports buckets it could not fetch; an unreachable bucket no longer makes every command refetch all buckets, it is retried on its own after an hour (audit CM-6, CM-11, CM-12, CM-13)
 - fix(update): `update <name>` no longer installs an older release over a newer direct-URL install (audit CM-5)
 - fix(update,add): an installed package is only updated from where it came from, so a bucket package of the same name no longer replaces or downgrades it; a name listed by several buckets installs once, from the first one (audit CM-1, CM-9)
 - fix(update): new releases behind tags such as `jq-1.8.2`, `RELEASE_7_5` or `0.6.0-beta` are detected; `1.0.0-rc.1` updates to `1.0.0` (audit CM-4)

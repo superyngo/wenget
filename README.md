@@ -300,9 +300,18 @@ running the same command again continues it. Leftovers older than 7 days are rem
 automatically.
 
 Bucket manifests and update checks retry a 5xx (or a 429 that is not an exhausted rate limit)
-twice. If a bucket still cannot be fetched, the cache keeps that bucket's last good packages and
-is retried on the next command, and `wenget update` exits with an error naming any package it
-could not check instead of reporting "All packages are up to date".
+twice. If a bucket still cannot be fetched, the cache keeps that bucket's last good packages, and
+only that bucket is tried again: after an hour, or right away with `wenget bucket refresh`, which
+lists every bucket it could not fetch.
+
+When `wenget update` could not check a package because its source did not answer, it names the
+package. It exits with an error if nothing else needed updating, and otherwise updates the rest and
+exits normally with a warning. A package that is no longer in its bucket, or whose bucket was
+removed, stays installed and only gives a warning.
+
+A package is only updated from where it was installed: its own bucket, or its own GitHub repository
+when it was added by URL. When several buckets list the same name, `wenget add` uses the one that was
+added first.
 
 ### Environment Variables
 

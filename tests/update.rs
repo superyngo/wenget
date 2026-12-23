@@ -14,11 +14,14 @@ use assert_cmd::Command;
 use tempfile::TempDir;
 
 type Routes = Arc<Mutex<HashMap<String, (u16, Vec<u8>)>>>;
+type Hits = Arc<Mutex<HashMap<String, usize>>>;
 
 /// Minimal HTTP/1.1 server answering from a mutable path -> (status, body) map
 struct Fixture {
     base: String,
     routes: Routes,
+    /// Requests seen per path
+    hits: Hits,
 }
 
 impl Fixture {
@@ -27,6 +30,8 @@ impl Fixture {
         let base = format!("http://{}", listener.local_addr().unwrap());
         let routes: Routes = Arc::default();
         let shared = routes.clone();
+        let hits: Hits = Arc::default();
+        let counter = hits.clone();
         std::thread::spawn(move || {
             for stream in listener.incoming().flatten() {
                 let mut reader = BufReader::new(&stream);
@@ -41,6 +46,7 @@ impl Fixture {
                 let mut parts = request_line.split_whitespace();
                 let method = parts.next().unwrap_or("");
                 let path = parts.next().unwrap_or("").to_string();
+                *counter.lock().unwrap().entry(path.clone()).or_default() += 1;
                 let (status, body) = shared
                     .lock()
                     .unwrap()
@@ -58,7 +64,7 @@ impl Fixture {
                 }
             }
         });
-        Self { base, routes }
+        Self { base, routes, hits }
     }
 
     fn set(&self, path: &str, status: u16, body: impl Into<Vec<u8>>) {
@@ -66,6 +72,10 @@ impl Fixture {
             .lock()
             .unwrap()
             .insert(path.to_string(), (status, body.into()));
+    }
+
+    fn hits(&self, path: &str) -> usize {
+        self.hits.lock().unwrap().get(path).copied().unwrap_or(0)
     }
 
     /// Publish release `tag` of `{owner}/demo`, whose program prints `demo-{owner}-{tag}`.
@@ -437,6 +447,13 @@ fn name_in_two_buckets_installs_once_from_the_first() {
     sb.ok(&["update", "-y"]);
     assert_eq!(sb.version(), "2.1.0");
     assert_eq!(sb.record()["source"]["name"], "a");
+
+    // ... and never move to another bucket when theirs is deleted
+    sb.ok(&["bucket", "del", "a"]);
+    sb.ok(&["update", "-y"]);
+    sb.ok(&["update", "-y", "demo"]);
+    assert_eq!(sb.version(), "2.1.0");
+    assert_eq!(sb.record()["source"]["name"], "a");
 }
 
 /// CM-5
@@ -451,4 +468,94 @@ fn named_update_never_downgrades_a_direct_url_install() {
         let text = sb.ok(args);
         assert_eq!(sb.version(), "1.0.0", "{text}");
     }
+}
+
+/// CM-6: only a bucket that failed to answer makes `update` fail
+#[test]
+fn update_fails_only_for_an_unreachable_bucket() {
+    let sb = Sandbox::with_demo_installed();
+    let demo = sb.fx.release("fx", "v1.0.0");
+
+    // Dropped from its bucket
+    sb.fx.set(
+        "/bucket/manifest.json",
+        200,
+        r#"{"packages":[],"scripts":[]}"#,
+    );
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let text = sb.ok(args);
+        assert!(text.contains("demo is no longer in bucket 'fx'"), "{text}");
+    }
+
+    // The bucket itself is down and there is no good copy that lists it (DL-2)
+    sb.fx.set("/bucket/manifest.json", 404, "");
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let (ok, text) = sb.run(args);
+        assert!(!ok && text.contains("Could not check"), "{text}");
+        assert!(!text.contains("up to date"), "{text}");
+    }
+
+    // Bucket down with a good copy: GitHub alone can still answer, but not when it is down too
+    sb.fx.publish("1.0.0");
+    sb.ok(&["bucket", "refresh"]);
+    sb.fx.set("/bucket/manifest.json", 404, "");
+    let latest = "/api/repos/fx/demo/releases/latest";
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let text = sb.ok(args);
+        assert!(text.contains("up to date"), "{text}");
+    }
+    sb.fx.set(latest, 404, "");
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let (ok, text) = sb.run(args);
+        assert!(!ok && text.contains("Could not check"), "{text}");
+        assert!(!text.contains("up to date"), "{text}");
+    }
+
+    // The bucket is removed
+    let other = sb.fx.bucket("other", &[demo]);
+    sb.ok(&["bucket", "add", "other", &other]);
+    sb.ok(&["bucket", "del", "fx"]);
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let text = sb.ok(args);
+        assert!(text.contains("bucket 'fx' is not configured"), "{text}");
+    }
+}
+
+/// CM-11, CM-12
+#[test]
+fn unreachable_bucket_is_reported_and_retried_alone() {
+    let sb = Sandbox::new();
+    let good = sb.fx.bucket("good", &[sb.fx.release("fx", "v1.0.0")]);
+    let bad = sb.fx.bucket("bad", &[]);
+    sb.ok(&["bucket", "add", "good", &good]);
+    sb.ok(&["bucket", "add", "bad", &bad]);
+    let text = sb.ok(&["bucket", "refresh"]);
+    assert!(text.contains("refreshed successfully"), "{text}");
+
+    sb.fx.set("/bad.json", 404, "");
+    let (_, text) = sb.run(&["bucket", "refresh"]);
+    assert!(!text.contains("refreshed successfully"), "{text}");
+    assert!(!text.contains("✓ bucket:bad"), "{text}");
+    assert!(text.contains("✓ bucket:good"), "{text}");
+
+    // The next commands use the cache as is
+    let before = (sb.fx.hits("/good.json"), sb.fx.hits("/bad.json"));
+    sb.ok(&["search", "demo"]);
+    sb.ok(&["list", "-a"]);
+    let after = (sb.fx.hits("/good.json"), sb.fx.hits("/bad.json"));
+    assert_eq!(after, before, "no refetch within the hour");
+
+    // An hour later only the failed bucket is asked again
+    let cache = sb.root().join("manifest-cache.json");
+    let mut json: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&cache).unwrap()).unwrap();
+    json["sources"]["bucket:bad"]["failed_at"] = "2020-01-01T00:00:00Z".into();
+    fs::write(&cache, json.to_string()).unwrap();
+    sb.fx.bucket("bad", &[]);
+    let text = sb.ok(&["search", "demo"]);
+    assert!(text.contains("demo"), "{text}");
+    assert_eq!(sb.fx.hits("/good.json"), before.0);
+    assert_eq!(sb.fx.hits("/bad.json"), before.1 + 1);
+    let text = sb.ok(&["list", "-a"]);
+    assert!(!text.contains("bad"), "recovered: {text}");
 }

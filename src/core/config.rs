@@ -130,21 +130,38 @@ impl Config {
     }
 
     /// Get or rebuild manifest cache
-    /// Returns the cache if valid, otherwise rebuilds it
+    ///
+    /// Returns the cache if valid, otherwise rebuilds it. A bucket that failed is asked again
+    /// after an hour, on its own; the other buckets keep their cached copy.
     pub fn get_or_rebuild_cache(&self) -> Result<ManifestCache> {
         let cache = self.load_cache()?;
 
         // Check if cache is valid
-        if cache.is_valid() && !cache.packages.is_empty() {
-            return Ok(cache);
+        if !cache.is_valid() || cache.sources.is_empty() {
+            return self.rebuild_cache();
+        }
+        if cache.sources.values().any(|info| info.retry_due()) {
+            return self.fetch_buckets(true);
         }
 
-        // Rebuild cache
-        self.rebuild_cache()
+        for (name, info) in &cache.sources {
+            if info.failed_at.is_some() {
+                log::warn!(
+                    "Last fetch of {name} failed; run 'wenget bucket refresh' to try again now"
+                );
+            }
+        }
+        Ok(cache)
     }
 
     /// Force rebuild manifest cache from buckets only
     pub fn rebuild_cache(&self) -> Result<ManifestCache> {
+        self.fetch_buckets(false)
+    }
+
+    /// Fetch every enabled bucket, or only the failed ones that are due (`retry_only`), and
+    /// save the resulting cache
+    fn fetch_buckets(&self, retry_only: bool) -> Result<ManifestCache> {
         use crate::core::bucket::Bucket;
         use crate::core::cache::build_cache_from_results;
         use crate::utils::HttpClient;
@@ -165,11 +182,22 @@ impl Config {
             return Ok(cache);
         }
 
-        let results: Vec<(Bucket, Result<SourceManifest>)> = std::thread::scope(|scope| {
+        let previous = self.load_cache().ok();
+        let skip = |bucket: &Bucket| {
+            let info = previous.as_ref().and_then(|p| p.bucket_info(&bucket.name));
+            retry_only && info.is_some_and(|info| !info.retry_due())
+        };
+
+        type Fetched = (Bucket, Option<Result<SourceManifest>>);
+        let results: Vec<Fetched> = std::thread::scope(|scope| {
             let handles: Vec<_> = enabled_buckets
                 .into_iter()
                 .map(|bucket| {
+                    let skip = skip(&bucket);
                     scope.spawn(move || {
+                        if skip {
+                            return (bucket, None);
+                        }
                         let name = bucket.name.clone();
                         let url = bucket.url.clone();
                         log::debug!("Fetching bucket '{}' from {}", name, url);
@@ -191,7 +219,7 @@ impl Config {
                                 enabled: bucket.enabled,
                                 priority: bucket.priority,
                             },
-                            fetch_result,
+                            Some(fetch_result),
                         )
                     })
                 })
@@ -200,8 +228,10 @@ impl Config {
             handles.into_iter().map(|h| h.join().unwrap()).collect()
         });
 
-        let previous = self.load_cache().ok();
-        let cache = build_cache_from_results(results, previous.as_ref());
+        let mut cache = build_cache_from_results(results, previous.as_ref());
+        if let Some(previous) = previous.filter(|_| retry_only) {
+            cache.last_updated = previous.last_updated; // the others were not refreshed
+        }
         self.save_cache(&cache)?;
         Ok(cache)
     }

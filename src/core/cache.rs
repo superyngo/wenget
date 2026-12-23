@@ -52,6 +52,10 @@ pub struct CachedSourceInfo {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_fetched: Option<DateTime<Utc>>,
 
+    /// When the latest fetch failed; the packages, if any, are then from `last_fetched`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failed_at: Option<DateTime<Utc>>,
+
     /// Bucket URL (for buckets)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -84,6 +88,17 @@ pub struct ManifestCache {
 /// Map key of a cache entry: the same repo or script may be listed by several buckets
 fn entry_key(source: &PackageSource, id: &str) -> String {
     format!("{}|{}", source.bucket_name().unwrap_or_default(), id)
+}
+
+/// How long to wait before asking an unreachable bucket again
+const FAILED_RETRY_SECONDS: i64 = 3600;
+
+impl CachedSourceInfo {
+    /// Whether the last fetch failed long enough ago to try again
+    pub fn retry_due(&self) -> bool {
+        self.failed_at
+            .is_some_and(|at| (Utc::now() - at).num_seconds() >= FAILED_RETRY_SECONDS)
+    }
 }
 
 fn default_ttl() -> i64 {
@@ -174,6 +189,17 @@ impl ManifestCache {
         age.num_seconds() < self.ttl_seconds
     }
 
+    /// The cached state of a configured bucket; None when it is not configured (or disabled)
+    pub fn bucket_info(&self, bucket: &str) -> Option<&CachedSourceInfo> {
+        self.sources.get(&format!("bucket:{bucket}"))
+    }
+
+    /// Whether `bucket` is configured but its last fetch failed
+    pub fn bucket_failed(&self, bucket: &str) -> bool {
+        self.bucket_info(bucket)
+            .is_some_and(|info| info.failed_at.is_some())
+    }
+
     /// Add a package to cache
     pub fn add_package(&mut self, package: Package, source: PackageSource) {
         let key = entry_key(&source, &package.repo);
@@ -226,10 +252,7 @@ impl ManifestCache {
     /// Sort key putting the first configured bucket first; bucket name and `id` break ties
     fn precedence<'a>(&self, source: &'a PackageSource, id: &'a str) -> (usize, &'a str, &'a str) {
         let bucket = source.bucket_name().unwrap_or_default();
-        let rank = self
-            .sources
-            .get(&format!("bucket:{bucket}"))
-            .map_or(usize::MAX, |info| info.rank);
+        let rank = self.bucket_info(bucket).map_or(usize::MAX, |i| i.rank);
         (rank, bucket, id)
     }
 }
@@ -242,23 +265,22 @@ impl Default for ManifestCache {
 
 /// Build a cache from per-bucket fetch results, given in order of precedence
 ///
-/// A bucket whose fetch failed keeps its packages, scripts and source entry from `previous`
-/// (the last good copy) instead of vanishing, and the new cache is marked expired so the next
-/// run retries the fetch.
+/// A bucket whose fetch failed keeps its packages and scripts from `previous` (the last good
+/// copy) instead of vanishing, and is marked with `failed_at`. A bucket that was not fetched
+/// (`None`) keeps everything from `previous`.
 pub fn build_cache_from_results(
-    buckets_with_results: Vec<(Bucket, Result<SourceManifest>)>,
+    buckets_with_results: Vec<(Bucket, Option<Result<SourceManifest>>)>,
     previous: Option<&ManifestCache>,
 ) -> ManifestCache {
     let mut cache = ManifestCache::new();
     cache.last_updated = Utc::now();
-    let mut any_failed = false;
 
     for (rank, (bucket, result)) in buckets_with_results.into_iter().enumerate() {
         let source_key = format!("bucket:{}", bucket.name);
         let now = Utc::now();
 
         match result {
-            Ok(manifest) => {
+            Some(Ok(manifest)) => {
                 let package_count = manifest.packages.len();
                 let script_count = manifest.scripts.len();
                 let total_count = package_count + script_count;
@@ -290,53 +312,54 @@ pub fn build_cache_from_results(
                         rank,
                         package_count: total_count,
                         last_fetched: Some(now),
+                        failed_at: None,
                         url: Some(bucket.url.clone()),
                     },
                 );
             }
-            Err(e) => {
-                log::warn!("Failed to fetch bucket '{}': {}", bucket.name, e);
-                any_failed = true;
+            unfetched => {
                 if let Some(prev) = previous {
-                    carry_over_bucket(&mut cache, prev, &bucket.name, &source_key, rank);
+                    carry_over_bucket(&mut cache, prev, &bucket.name);
+                }
+                let info = cache
+                    .sources
+                    .entry(source_key)
+                    .or_insert_with(|| CachedSourceInfo {
+                        source: PackageSource::Bucket {
+                            name: bucket.name.clone(),
+                        },
+                        rank,
+                        package_count: 0,
+                        last_fetched: None,
+                        failed_at: None,
+                        url: Some(bucket.url.clone()),
+                    });
+                info.rank = rank;
+                if let Some(Err(e)) = unfetched {
+                    log::warn!("Failed to fetch bucket '{}': {}", bucket.name, e);
+                    info.failed_at = Some(now);
                 }
             }
         }
     }
 
-    if any_failed {
-        cache.last_updated = Utc::now() - chrono::Duration::seconds(cache.ttl_seconds);
-    }
     cache
 }
 
 /// Copy one bucket's entries from `prev` into `cache`
-fn carry_over_bucket(
-    cache: &mut ManifestCache,
-    prev: &ManifestCache,
-    name: &str,
-    key: &str,
-    rank: usize,
-) {
-    let source = PackageSource::Bucket {
-        name: name.to_string(),
-    };
-    for (repo, cp) in &prev.packages {
-        if cp.source == source {
-            cache.packages.insert(repo.clone(), cp.clone());
+fn carry_over_bucket(cache: &mut ManifestCache, prev: &ManifestCache, name: &str) {
+    for (key, cp) in &prev.packages {
+        if cp.source.bucket_name() == Some(name) {
+            cache.packages.insert(key.clone(), cp.clone());
         }
     }
-    for (script, cs) in &prev.scripts {
-        if cs.source == source {
-            cache.scripts.insert(script.clone(), cs.clone());
+    for (key, cs) in &prev.scripts {
+        if cs.source.bucket_name() == Some(name) {
+            cache.scripts.insert(key.clone(), cs.clone());
         }
     }
-    if let Some(info) = prev.sources.get(key) {
-        let info = CachedSourceInfo {
-            rank,
-            ..info.clone()
-        };
-        cache.sources.insert(key.to_string(), info);
+    if let Some(info) = prev.bucket_info(name) {
+        cache.sources.insert(format!("bucket:{name}"), info.clone());
     }
 }
 
@@ -410,11 +433,11 @@ mod tests {
     }
 
     #[test]
-    fn failed_bucket_keeps_previous_packages_and_expires_cache() {
+    fn failed_bucket_keeps_previous_packages_and_is_marked() {
         let good = build_cache_from_results(
             vec![
-                (bucket("a"), Ok(manifest(&["x"]))),
-                (bucket("b"), Ok(manifest(&["y"]))),
+                (bucket("a"), Some(Ok(manifest(&["x"])))),
+                (bucket("b"), Some(Ok(manifest(&["y"])))),
             ],
             None,
         );
@@ -422,8 +445,8 @@ mod tests {
 
         let next = build_cache_from_results(
             vec![
-                (bucket("a"), Err(anyhow::anyhow!("HTTP 503"))),
-                (bucket("b"), Ok(manifest(&["y", "z"]))),
+                (bucket("a"), Some(Err(anyhow::anyhow!("HTTP 503")))),
+                (bucket("b"), Some(Ok(manifest(&["y", "z"])))),
             ],
             Some(&good),
         );
@@ -432,17 +455,18 @@ mod tests {
             "failed bucket a keeps its last good copy"
         );
         assert!(next.find_package("z", None).is_some());
-        assert!(next.sources.contains_key("bucket:a"));
-        assert!(
-            !next.is_valid(),
-            "a partial rebuild must be retried next run"
-        );
+        assert!(next.bucket_failed("a") && !next.bucket_failed("b"));
+        assert!(next.bucket_info("a").unwrap().last_fetched.is_some());
+        assert!(next.is_valid(), "the other buckets stay usable");
+        assert!(!next.bucket_info("a").unwrap().retry_due(), "just tried");
     }
 
     #[test]
     fn failed_bucket_without_previous_is_empty() {
-        let next = build_cache_from_results(vec![(bucket("a"), Err(anyhow::anyhow!("503")))], None);
+        let next =
+            build_cache_from_results(vec![(bucket("a"), Some(Err(anyhow::anyhow!("503"))))], None);
         assert!(next.packages.is_empty());
+        assert!(next.bucket_failed("a"));
     }
 
     #[test]
@@ -454,8 +478,8 @@ mod tests {
         };
         let cache = build_cache_from_results(
             vec![
-                (bucket("zeta"), Ok(named("1"))),
-                (bucket("alpha"), Ok(named("2"))),
+                (bucket("zeta"), Some(Ok(named("1")))),
+                (bucket("alpha"), Some(Ok(named("2")))),
             ],
             None,
         );
@@ -471,7 +495,8 @@ mod tests {
 
     #[test]
     fn cache_keyed_by_repo_from_an_older_version_still_loads() {
-        let mut cache = build_cache_from_results(vec![(bucket("a"), Ok(manifest(&["x"])))], None);
+        let mut cache =
+            build_cache_from_results(vec![(bucket("a"), Some(Ok(manifest(&["x"]))))], None);
         let entry = cache.packages.drain().next().unwrap().1;
         let (package, source) = (entry.package.clone(), entry.source.clone());
         cache.packages.insert(package.repo.clone(), entry);

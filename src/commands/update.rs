@@ -104,17 +104,7 @@ fn resolve_all_targets(
     // List upgradeable packages (also syncs latest package info into the cache)
     let (upgradeable, unchecked) = find_upgradeable(installed, github, cache);
 
-    if !unchecked.is_empty() {
-        let msg = format!(
-            "Could not check {} package(s) for updates: {}",
-            unchecked.len(),
-            unchecked.join(", ")
-        );
-        if upgradeable.is_empty() {
-            anyhow::bail!("{msg}");
-        }
-        eprintln!("{} {}", "Warning:".yellow(), msg);
-    }
+    report_unchecked(&unchecked, upgradeable.is_empty())?;
 
     if upgradeable.is_empty() {
         println!("{}", "All packages are up to date".green());
@@ -177,12 +167,17 @@ fn expand_upgrade_targets(
 }
 
 /// Filter out packages that are already up to date against the cache.
+///
+/// `refreshed` holds the repos whose cached version was just read from GitHub. Returns the
+/// packages left to upgrade and those that could not be checked.
 fn filter_up_to_date_targets(
     installed: &crate::core::InstalledSet,
     cache: &crate::core::cache::ManifestCache,
+    refreshed: &HashSet<String>,
     expanded: Vec<String>,
-) -> Vec<String> {
+) -> (Vec<String>, Vec<String>) {
     let mut filtered = Vec::new();
+    let mut unchecked = Vec::new();
     for key in expanded {
         if let Some(inst_pkg) = installed.get_package(&key) {
             match &inst_pkg.source {
@@ -192,6 +187,11 @@ fn filter_up_to_date_targets(
                         if let Some(cache_version) = &cached_pkg.package.version {
                             if is_newer_version(&inst_pkg.version, cache_version) {
                                 filtered.push(key);
+                            } else if cache.bucket_failed(bucket)
+                                && !refreshed.contains(&inst_pkg.repo_name)
+                            {
+                                warn_nothing_reachable(&key);
+                                unchecked.push(key);
                             } else {
                                 println!(
                                     "  • {} v{} is already up to date (latest: {})",
@@ -204,7 +204,7 @@ fn filter_up_to_date_targets(
                             filtered.push(key);
                         }
                     } else {
-                        warn_not_in_bucket(&key, bucket);
+                        handle_no_bucket_answer(cache, &key, bucket, &mut unchecked);
                     }
                 }
                 PackageSource::Script { .. } => {
@@ -222,6 +222,8 @@ fn filter_up_to_date_targets(
                                 };
                                 if needs_update {
                                     filtered.push(key);
+                                } else if cache.bucket_failed(bucket) {
+                                    handle_no_bucket_answer(cache, &key, bucket, &mut unchecked);
                                 } else {
                                     println!(
                                         "  • {} (script) is already up to date",
@@ -232,7 +234,7 @@ fn filter_up_to_date_targets(
                                 filtered.push(key);
                             }
                         } else {
-                            warn_not_in_bucket(&key, bucket);
+                            handle_no_bucket_answer(cache, &key, bucket, &mut unchecked);
                         }
                     } else {
                         print_no_update_source(&key);
@@ -250,17 +252,55 @@ fn filter_up_to_date_targets(
             filtered.push(key);
         }
     }
-    filtered
+    (filtered, unchecked)
 }
 
-/// Say why an installed package that its bucket does not list is left alone
-fn warn_not_in_bucket(name: &str, bucket: &str) {
+/// Handle an installed package or script whose bucket cannot say what the latest version is
+///
+/// Unchecked only when the bucket could not be fetched; a removed bucket, or one that dropped
+/// the package, is a lasting state and only warns.
+fn handle_no_bucket_answer(
+    cache: &crate::core::cache::ManifestCache,
+    name: &str,
+    bucket: &str,
+    unchecked: &mut Vec<String>,
+) {
+    let reason = if cache.bucket_failed(bucket) {
+        unchecked.push(name.to_string());
+        format!("{name} was not checked: bucket '{bucket}' could not be fetched")
+    } else if cache.bucket_info(bucket).is_some() {
+        format!("{name} is no longer in bucket '{bucket}', keeping the installed version")
+    } else {
+        format!("{name} was not checked: bucket '{bucket}' is not configured or is disabled")
+    };
+    eprintln!("{} {}", "Warning:".yellow(), reason);
+}
+
+/// Say that neither GitHub nor the bucket gave a current version
+fn warn_nothing_reachable(name: &str) {
     eprintln!(
-        "{} {} not found in bucket '{}', skipping update check",
+        "{} {} was not checked: neither GitHub nor its bucket could be reached",
         "Warning:".yellow(),
-        name,
-        bucket
+        name
     );
+}
+
+/// Name the packages that could not be checked: an error when there is nothing else to do,
+/// so a failed check never reads as "up to date", else a warning
+fn report_unchecked(unchecked: &[String], nothing_to_upgrade: bool) -> Result<()> {
+    if unchecked.is_empty() {
+        return Ok(());
+    }
+    let msg = format!(
+        "Could not check {} package(s) for updates: {}",
+        unchecked.len(),
+        unchecked.join(", ")
+    );
+    if nothing_to_upgrade {
+        anyhow::bail!("{msg}");
+    }
+    eprintln!("{} {}", "Warning:".yellow(), msg);
+    Ok(())
 }
 
 /// Say why a named package that came from a local file or plain URL is left alone
@@ -335,8 +375,11 @@ pub fn run(
     // For named updates, find_upgradeable was skipped, so sync the latest package info
     // for the targeted packages into the cache here.
     let to_run = if !update_all {
-        sync_bucket_packages_to_cache(&installed, &expanded, &github, &mut cache);
-        filter_up_to_date_targets(&installed, &cache, expanded)
+        let refreshed = sync_bucket_packages_to_cache(&installed, &expanded, &github, &mut cache);
+        let (targets, unchecked) =
+            filter_up_to_date_targets(&installed, &cache, &refreshed, expanded);
+        report_unchecked(&unchecked, targets.is_empty())?;
+        targets
     } else {
         expanded
     };
@@ -396,8 +439,7 @@ fn prepare_upgrade_jobs(
                         RepoMeta::from(&cached_pkg.package),
                     )
                 } else {
-                    warn_not_in_bucket(&repo_name, bucket_name);
-                    unchecked.push(repo_name.clone());
+                    handle_no_bucket_answer(cache, &repo_name, bucket_name, unchecked);
                     pb.inc(1);
                     continue;
                 }
@@ -432,13 +474,11 @@ fn prepare_upgrade_jobs(
 
                 // Look up the script in the refreshed cache
                 let cached_script = cache.find_script(&repo_name, Some(bucket));
-                if cached_script.is_none() {
-                    log::debug!("Script '{}' not found in cache, skipping update", repo_name);
+                let Some(cached_script) = cached_script else {
+                    handle_no_bucket_answer(cache, &repo_name, bucket, unchecked);
                     pb.inc(1);
                     continue;
-                }
-
-                let cached_script = cached_script.unwrap();
+                };
 
                 // Get the installable script URL for current platform
                 if let Some((_script_type, platform_info)) =
@@ -458,6 +498,9 @@ fn prepare_upgrade_jobs(
                             inst_pkg.download_url.clone().unwrap_or_default(),
                             cache_url.clone(),
                         ));
+                    } else if cache.bucket_failed(bucket) {
+                        // Only the bucket knows a script's latest version
+                        handle_no_bucket_answer(cache, &repo_name, bucket, unchecked);
                     }
                 }
 
@@ -512,6 +555,9 @@ fn handle_fetch_failure(
                     inst_version.to_string(),
                     cache_version.clone(),
                 ));
+            } else if source.bucket_name().is_some_and(|b| cache.bucket_failed(b)) {
+                warn_nothing_reachable(repo_name);
+                unchecked.push(repo_name.to_string());
             }
         } else {
             eprintln!(
@@ -628,13 +674,14 @@ fn find_upgradeable(
 ///
 /// Used for named updates (where `find_upgradeable` is skipped). Only bucket-sourced
 /// packages are synced — direct-repo packages are not stored in the cache and are always
-/// resolved live from the GitHub API.
+/// resolved live from the GitHub API. Returns the repos that were refreshed.
 fn sync_bucket_packages_to_cache(
     installed: &crate::core::InstalledSet,
     keys: &[String],
     github: &GitHubProvider,
     cache: &mut crate::core::cache::ManifestCache,
-) {
+) -> HashSet<String> {
+    let mut refreshed = HashSet::new();
     let mut synced = HashSet::new();
     let mut jobs: Vec<(String, String, RepoMeta)> = Vec::new();
     let mut source_map: HashMap<String, PackageSource> = HashMap::new();
@@ -674,6 +721,7 @@ fn sync_bucket_packages_to_cache(
             Ok(pkg) => {
                 if let Some(source) = source_map.remove(&repo_name) {
                     cache.add_package(pkg, source);
+                    refreshed.insert(repo_name);
                 }
             }
             Err(e) => log::debug!(
@@ -683,6 +731,7 @@ fn sync_bucket_packages_to_cache(
             ),
         }
     }
+    refreshed
 }
 
 /// Check for wenget updates and prompt user

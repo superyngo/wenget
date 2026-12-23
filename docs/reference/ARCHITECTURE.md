@@ -15,6 +15,11 @@ module's `//!` docs; vocabulary in [glossary.md](glossary.md).
 
 - The manifest cache has a 24-hour TTL (`core::cache`). Rebuild or invalidate it
   (`wenget bucket refresh` or `Config::invalidate_cache`) after bucket changes.
+- Entries are kept per bucket. A bucket that could not be fetched keeps its last good entries and is
+  marked `failed_at`; only that bucket is fetched again, after an hour. `rank` is the order of
+  precedence for a name found in several buckets (`priority`, then the order added).
+- `PackageResolver` keeps an installed name on its recorded source; other names take the first
+  bucket. `update` never substitutes another source.
 - Platform detection uses fuzzy matching for binary names; see
   [RESOURCE_FILTERING_RULES.md](RESOURCE_FILTERING_RULES.md).
 

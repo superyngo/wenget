@@ -195,18 +195,46 @@ fn run_refresh() -> Result<()> {
     println!("{}", "Summary:".bold());
 
     // Show source statistics
-    for (source_name, info) in &cache.sources {
+    let mut sources: Vec<_> = cache.sources.iter().collect();
+    sources.sort_by_key(|(_, info)| info.rank);
+    let mut failed = 0;
+    for (source_name, info) in sources {
+        if info.failed_at.is_none() {
+            println!(
+                "  {} {} - {} package(s)",
+                "✓".green(),
+                source_name,
+                info.package_count
+            );
+            continue;
+        }
+        failed += 1;
+        let kept = match info.last_fetched {
+            Some(at) => format!(
+                "keeping {} package(s) from {}",
+                info.package_count,
+                at.format("%Y-%m-%d %H:%M UTC")
+            ),
+            None => "no earlier copy to use".to_string(),
+        };
         println!(
-            "  {} {} - {} package(s)",
-            "✓".green(),
+            "  {} {} - could not be fetched, {}",
+            "✗".red(),
             source_name,
-            info.package_count
+            kept
         );
     }
 
     println!();
     println!("Total packages in cache: {}", cache.packages.len());
-    println!("{}", "Cache refreshed successfully!".green());
+    if failed > 0 {
+        println!(
+            "{}",
+            format!("{failed} bucket(s) could not be refreshed").yellow()
+        );
+    } else {
+        println!("{}", "Cache refreshed successfully!".green());
+    }
 
     Ok(())
 }
