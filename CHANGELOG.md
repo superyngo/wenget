@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(add): `add -v` without access to GitHub changes only the release tag and file name in the link, not the owner or repo name (audit IN-7)
 - fix(del,repair): `del` also removes leftovers of interrupted updates, so `repair` cannot bring a deleted package back; restores and duplicate records always pick the same copy (audit PL-7, PL-10)
 - fix(add,update,info): a rate limit or server error is shown as such; only a real 404 is reported as "not found" (audit CM-10, PL-8)
 - fix(config): a `config.toml` that cannot be parsed gives a warning and default settings instead of stopping every command, including `config` and `repair` (audit CM-3)

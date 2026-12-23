@@ -213,6 +213,9 @@ pub fn normalize_asset_for_matching(asset_name: &str) -> String {
         .to_lowercase()
 }
 
+/// Path between a repo and its release tag in an asset URL
+const DOWNLOAD_PATH: &str = "/releases/download/";
+
 /// Derive a package for a specific version by rewriting the cached download URLs.
 ///
 /// GitHub release assets always live at `.../releases/download/{tag}/{asset_name}`,
@@ -225,7 +228,8 @@ pub fn normalize_asset_for_matching(asset_name: &str) -> String {
 /// fails (the download later 404s) if the project uses a tag scheme that doesn't
 /// contain the version, or changed its asset naming between versions.
 ///
-/// Returns `None` when the cached version can't be used as a substitution anchor.
+/// Returns `None` when the cached version can't be used as a substitution anchor, or is not
+/// part of any release tag.
 pub fn derive_versioned_package(
     cached: &crate::core::Package,
     requested_version: &str,
@@ -237,22 +241,38 @@ pub fn derive_versioned_package(
         return None;
     }
 
-    let platforms = cached
-        .platforms
-        .iter()
-        .map(|(platform_id, binaries)| {
-            let rewritten = binaries
-                .iter()
-                .map(|b| crate::core::manifest::PlatformBinary {
-                    url: b.url.replace(old_ver, new_ver),
+    // Only the tag and the file name may change; the owner or repo can contain the version too
+    let rewrite_url = |url: &str| {
+        let (repo, asset) = url.split_once(DOWNLOAD_PATH)?;
+        let (tag, file) = asset.rsplit_once('/')?;
+        tag.contains(old_ver).then(|| {
+            let (tag, file) = (
+                tag.replace(old_ver, new_ver),
+                file.replace(old_ver, new_ver),
+            );
+            format!("{repo}{DOWNLOAD_PATH}{tag}/{file}")
+        })
+    };
+    let mut platforms = HashMap::new();
+    for (platform_id, binaries) in &cached.platforms {
+        let rewritten: Vec<_> = binaries
+            .iter()
+            .filter_map(|b| {
+                Some(crate::core::manifest::PlatformBinary {
+                    url: rewrite_url(&b.url)?,
                     size: 0,        // unknown for a derived URL
                     checksum: None, // cached checksum is for a different version
                     asset_name: b.asset_name.replace(old_ver, new_ver),
                 })
-                .collect();
-            (platform_id.clone(), rewritten)
-        })
-        .collect();
+            })
+            .collect();
+        if !rewritten.is_empty() {
+            platforms.insert(platform_id.clone(), rewritten);
+        }
+    }
+    if platforms.is_empty() {
+        return None;
+    }
 
     Some(crate::core::Package {
         name: cached.name.clone(),
@@ -962,6 +982,25 @@ mod tests {
     }
 
     #[test]
+    fn test_derive_versioned_package_touches_only_tag_and_file_name() {
+        let base = "https://github.com/v2ray3/mp3/releases/download";
+        let cached = cached_pkg("3", &format!("{base}/v3/mp3-3.zip"), "app-3.zip");
+        let derived = derive_versioned_package(&cached, "4").unwrap();
+        let bin = &derived.platforms["linux-armv7"][0];
+        assert_eq!(bin.url, format!("{base}/v4/mp4-4.zip"));
+        assert_eq!(bin.asset_name, "app-4.zip");
+
+        // Without the version in the tag, the link would still be the known release
+        for url in [
+            "https://github.com/x/y/releases/download/stable/y-1.0.0.zip",
+            "https://example.com/y-1.0.0.zip",
+        ] {
+            let cached = cached_pkg("1.0.0", url, "y-1.0.0.zip");
+            assert!(derive_versioned_package(&cached, "2.0.0").is_none());
+        }
+    }
+
+    #[test]
     fn test_derive_versioned_package_rejects_unusable_version() {
         let cached = cached_pkg(
             "local",
@@ -1063,7 +1102,7 @@ mod tests {
 
     #[test]
     fn target_custom_version_derives_then_fails() {
-        let cached = cached_pkg("1.0.0", "https://x/v1.0.0/a", "a");
+        let cached = cached_pkg("1.0.0", "https://x/releases/download/v1.0.0/a", "a");
         let t = target_package(&cached, &bucket(), Some("v1.1.0"), false, |v| {
             assert_eq!(v, Some("v1.1.0"));
             anyhow::bail!("down")
@@ -1071,7 +1110,7 @@ mod tests {
         assert_eq!(t.version, "1.1.0");
         assert_eq!(
             t.package.platforms["linux-armv7"][0].url,
-            "https://x/v1.1.0/a"
+            "https://x/releases/download/v1.1.0/a"
         );
 
         let unusable = cached_pkg("unknown", "u", "a");
