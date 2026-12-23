@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(add): `add -y` installs only a package's main program when it has one, and says how many variants it skipped; before, `add codex -y` installed 8 programs and failed on 2 more. To get the others, name them (`codex::app-server`) (PL-12)
 - docs: close PL-12; open PL-13 (list versions for `add -v`)
 - feat(add): `add <name> -v` without a value lists the latest versions, and an unknown version lists them too instead of showing a plan with another version's link; `-v` also works for a GitHub URL with only prereleases (PL-13)
+- docs: close PL-13
 
 ## [4.2.2] - 2026-12-23
 
