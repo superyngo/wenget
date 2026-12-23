@@ -81,7 +81,7 @@ Implementation: `BinarySelector::score_parsed`.
 1. Explicit OS keywords, **checked in the fixed order [MacOS, FreeBSD, Linux, Windows]** ("darwin" contains the substring "win", so historically macOS had to come before Windows; the current word-boundary matching in `ParsedAsset::contains_keyword` also prevents such substring false positives, and the order is kept for determinism):
    - Windows: `windows win64 win32 pc-windows win`
    - Linux: `linux unknown-linux`
-   - macOS: `darwin macos apple osx mac`
+   - macOS: `darwin macos macosx apple osx mac`
    - FreeBSD: `freebsd`
 2. Linux distribution names → Linux: `ubuntu debian fedora centos alpine opensuse suse gentoo manjaro archlinux`
 3. Arch Linux naming convention → Linux: filename contains `_arch-`/`-arch-` or ends with `_arch`/`-arch`

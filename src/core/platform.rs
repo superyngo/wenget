@@ -76,7 +76,7 @@ impl Os {
         match self {
             Os::Windows => &["windows", "win64", "win32", "pc-windows", "win"],
             Os::Linux => &["linux", "unknown-linux"],
-            Os::MacOS => &["darwin", "macos", "apple", "osx", "mac"],
+            Os::MacOS => &["darwin", "macos", "macosx", "apple", "osx", "mac"],
             Os::FreeBSD => &["freebsd"],
         }
     }
@@ -2122,6 +2122,16 @@ mod tests {
         assert_eq!(
             platforms_of("glow_3.1.0_Freebsd_x86_64.tar.gz"),
             ["freebsd-x86_64"]
+        );
+    }
+
+    /// PL-5
+    #[test]
+    fn test_macosx_is_macos() {
+        assert_eq!(platforms_of("tool-macosx_x86_64.zip"), ["macos-x86_64"]);
+        assert_eq!(
+            platforms_of("tool_macosx_11_0_arm64.tar.gz"),
+            ["macos-aarch64"]
         );
     }
 
