@@ -68,6 +68,44 @@ impl Fixture {
             .insert(path.to_string(), (status, body.into()));
     }
 
+    /// Publish release `tag` of `{owner}/demo`, whose program prints `demo-{owner}-{tag}`.
+    /// Returns its package entry for a bucket manifest.
+    fn release(&self, owner: &str, tag: &str) -> serde_json::Value {
+        let asset = format!("demo-{}.tar.gz", target_triple());
+        let asset_path = format!("/{owner}/demo/releases/download/{tag}/{asset}");
+        let archive = demo_archive(&format!("{owner}-{tag}"));
+        let (url, size) = (format!("{}{asset_path}", self.base), archive.len());
+        self.set(&asset_path, 200, archive);
+        let repo = format!("https://github.com/{owner}/demo");
+        self.set(
+            &format!("/api/repos/{owner}/demo"),
+            200,
+            serde_json::json!({ "name": "demo", "description": "d", "html_url": repo }).to_string(),
+        );
+        self.set(
+            &format!("/api/repos/{owner}/demo/releases/latest"),
+            200,
+            serde_json::json!({
+                "tag_name": tag,
+                "assets": [{ "name": asset, "browser_download_url": url, "size": size }]
+            })
+            .to_string(),
+        );
+        serde_json::json!({
+            "name": "demo", "description": "d", "repo": repo,
+            "version": tag.trim_start_matches('v'),
+            "platforms": { platform_key(): [{ "url": url, "size": size, "asset_name": asset }] }
+        })
+    }
+
+    /// Serve a bucket manifest holding `packages`; returns its URL
+    fn bucket(&self, name: &str, packages: &[serde_json::Value]) -> String {
+        let path = format!("/{name}.json");
+        let manifest = serde_json::json!({ "packages": packages, "scripts": [] });
+        self.set(&path, 200, manifest.to_string());
+        format!("{}{path}", self.base)
+    }
+
     /// Publish `demo` at `version` in both the bucket manifest and the release API
     fn publish(&self, version: &str) {
         self.publish_to(version, true);
@@ -159,13 +197,41 @@ struct Sandbox {
 }
 
 impl Sandbox {
-    /// Sandbox with the fixture bucket added and `demo` 1.0.0 installed
-    fn with_demo_installed() -> Self {
+    fn new() -> Self {
         let sb = Self {
             dir: TempDir::new().unwrap(),
             fx: Fixture::start(),
         };
         fs::create_dir_all(sb.dir.path().join("home")).unwrap();
+        sb
+    }
+
+    /// Run wenget; returns (exit ok, stdout + stderr)
+    fn run(&self, args: &[&str]) -> (bool, String) {
+        let out = self.wenget().args(args).output().unwrap();
+        let text = [out.stdout, out.stderr].concat();
+        (
+            out.status.success(),
+            String::from_utf8_lossy(&text).into_owned(),
+        )
+    }
+
+    /// Run wenget, requiring success; returns stdout + stderr
+    fn ok(&self, args: &[&str]) -> String {
+        let (ok, text) = self.run(args);
+        assert!(ok, "{args:?} failed: {text}");
+        text
+    }
+
+    /// The installed package record
+    fn record(&self) -> serde_json::Value {
+        let record = self.root().join("apps/demo/.wenget/package.json");
+        serde_json::from_str(&fs::read_to_string(record).unwrap()).unwrap()
+    }
+
+    /// Sandbox with the fixture bucket added and `demo` 1.0.0 installed
+    fn with_demo_installed() -> Self {
+        let sb = Self::new();
         sb.fx.publish("1.0.0");
         let bucket = format!("{}/bucket/manifest.json", sb.fx.base);
         sb.wenget()
@@ -193,10 +259,7 @@ impl Sandbox {
 
     /// Installed version from the package record
     fn version(&self) -> String {
-        let record = self.root().join("apps/demo/.wenget/package.json");
-        let json: serde_json::Value =
-            serde_json::from_str(&fs::read_to_string(record).unwrap()).unwrap();
-        json["version"].as_str().unwrap().to_string()
+        self.record()["version"].as_str().unwrap().to_string()
     }
 
     /// Output of running the installed `demo` launcher (Unix only)
@@ -261,4 +324,17 @@ fn update_falls_back_to_bucket_when_api_fails() {
     assert_eq!(sb.version(), "1.1.0", "upgraded from bucket data: {stdout}");
     #[cfg(unix)]
     assert_eq!(sb.run_demo(), "demo-1.1.0");
+}
+
+/// CM-4
+#[test]
+fn update_sees_new_release_behind_a_prefixed_tag() {
+    let sb = Sandbox::new();
+    let bucket = sb.fx.bucket("a", &[sb.fx.release("fx", "demo-1.0.0")]);
+    sb.ok(&["bucket", "add", "a", &bucket]);
+    sb.ok(&["add", "-y", "demo"]);
+
+    sb.fx.release("fx", "demo-2.0.0");
+    let text = sb.ok(&["update", "-y"]);
+    assert_eq!(sb.version(), "demo-2.0.0", "{text}");
 }

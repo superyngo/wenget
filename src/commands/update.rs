@@ -3,6 +3,7 @@
 use crate::commands::add;
 use crate::core::manifest::PackageSource;
 use crate::core::manifest::RepoMeta;
+use crate::core::version::{is_newer_version, should_update};
 use crate::core::{Config, Package};
 use crate::providers::GitHubProvider;
 use anyhow::Result;
@@ -92,48 +93,6 @@ fn parallel_fetch_packages(
         .into_iter()
         .map(|slot| slot.expect("every job slot is filled by a worker"))
         .collect()
-}
-
-/// Compare two dot-separated version strings.
-/// Returns true if `new` is strictly newer than `old`.
-fn is_newer_version(old: &str, new: &str) -> bool {
-    let parse_parts = |v: &str| {
-        v.trim_start_matches('v')
-            .split('.')
-            .filter_map(|s| s.parse::<u64>().ok())
-            .collect::<Vec<_>>()
-    };
-    let old_parts = parse_parts(old);
-    let new_parts = parse_parts(new);
-    for i in 0..old_parts.len().max(new_parts.len()) {
-        let a = old_parts.get(i).unwrap_or(&0);
-        let b = new_parts.get(i).unwrap_or(&0);
-        if b > a {
-            return true;
-        }
-        if b < a {
-            return false;
-        }
-    }
-    false
-}
-
-/// Decide whether `latest` should replace `installed`
-///
-/// Numeric versions must be strictly newer, so a stale or rolled-back "latest"
-/// release never downgrades. Tags with no numeric parts (e.g. `nightly`) fall
-/// back to "differs".
-fn should_update(installed: &str, latest: &str) -> bool {
-    let has_numeric = |v: &str| {
-        v.trim_start_matches('v')
-            .split('.')
-            .any(|s| s.parse::<u64>().is_ok())
-    };
-    if has_numeric(installed) && has_numeric(latest) {
-        is_newer_version(installed, latest)
-    } else {
-        installed != latest
-    }
 }
 
 /// Collect upgrade targets when updating all packages, or return None if already up-to-date.
@@ -1202,37 +1161,5 @@ mod tests {
         assert!(!is_installed_via_winget(std::path::Path::new(
             r"C:\Program Files\wenget\wenget.exe"
         )));
-    }
-
-    #[test]
-    fn test_should_update() {
-        assert!(should_update("1.0.0", "2.0.0"));
-        assert!(!should_update("2.0.0", "1.0.0"));
-        assert!(!should_update("v1.2.0", "1.2.0"));
-        assert!(should_update("nightly-1", "nightly-2"));
-        assert!(!should_update("nightly", "nightly"));
-    }
-
-    #[test]
-    fn test_is_newer_version() {
-        assert!(is_newer_version("1.0.0", "2.0.0"));
-        assert!(is_newer_version("1.73.2", "1.73.3"));
-        assert!(is_newer_version("0.10.12", "0.11.2"));
-        assert!(is_newer_version("0.9.0", "0.14.1"));
-        assert!(is_newer_version("1.0", "1.0.1"));
-        assert!(is_newer_version("1.3.0", "1.3.6"));
-
-        // Not newer — same version
-        assert!(!is_newer_version("1.0.0", "1.0.0"));
-
-        // Not newer — cache is older (the bug case)
-        assert!(!is_newer_version("1.73.3", "1.73.2"));
-        assert!(!is_newer_version("2.61.0", "2.60.0"));
-        assert!(!is_newer_version("0.14.1", "0.9.0"));
-        assert!(!is_newer_version("2.89.0", "2.88.1"));
-
-        // Handles v prefix
-        assert!(is_newer_version("1.0.0", "v2.0.0"));
-        assert!(!is_newer_version("v2.0.0", "1.0.0"));
     }
 }

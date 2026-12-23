@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(update): new releases behind tags such as `jq-1.8.2`, `RELEASE_7_5` or `0.6.0-beta` are detected; `1.0.0-rc.1` updates to `1.0.0` (audit CM-4)
 - docs: close D-2 and phase 1 of the audit fixes (IN-1, IN-2, IN-3, CM-2, CM-7, CM-8) in `BACKLOG.md`, open LA-1 and LA-2; README describes command-name conflicts
 - fix(add): `add <bucket script> -c NAME` keeps files and record under the script's own name, so `del <script>` removes everything; scripts installed with `-c` by older versions are cleaned up by `del NAME` (audit CM-7)
 - fix(rename): `rename X X`, or renaming to another command of the same package, is refused instead of deleting the launcher; `wenget` is reserved (audit CM-8)

@@ -15,6 +15,7 @@ pub mod privilege;
 pub mod registry;
 pub mod repair;
 pub mod store;
+pub mod version;
 
 // Re-export commonly used items
 pub use config::Config;
