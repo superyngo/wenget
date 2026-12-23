@@ -28,11 +28,6 @@ pub fn run(
     // Load the installed set
     let mut installed = config.load_installed()?;
 
-    if installed.packages.is_empty() {
-        println!("{}", "No packages installed".yellow());
-        return Ok(());
-    }
-
     if names.is_empty() {
         println!("{}", "No package names provided".yellow());
         println!("Usage: wenget del <name>...");
@@ -40,19 +35,14 @@ pub fn run(
     }
 
     let matching_packages = match_installed(&installed, &names)?;
-    if matching_packages.is_empty() {
-        println!(
-            "{}",
-            format!("No installed packages found matching: {:?}", names).yellow()
-        );
-        return Ok(());
+    let missing = missing_names(&installed, &names, variant_filter.as_deref())?;
+    if missing.len() == names.len() {
+        anyhow::bail!("Not installed: {}", missing.join(", "));
     }
 
     // Check for wenget self-deletion
     if matching_packages.contains(&"wenget".to_string()) && !force {
-        println!("{}", "Cannot delete wenget itself".red());
-        println!("Use --force if you really want to delete it");
-        return Ok(());
+        anyhow::bail!("Cannot delete wenget itself; use --force if you really want to");
     }
 
     // Group packages by repo: find repos and their variants
@@ -118,7 +108,34 @@ pub fn run(
         println!("  {} {} package(s) failed", "✗".red(), fail_count);
     }
 
+    if !missing.is_empty() {
+        anyhow::bail!("Not installed: {}", missing.join(", "));
+    }
+    if fail_count > 0 {
+        anyhow::bail!("{fail_count} package(s) could not be deleted");
+    }
     Ok(())
+}
+
+/// The `names` that match no installed package, or none with the requested variant
+fn missing_names(
+    installed: &crate::core::InstalledSet,
+    names: &[String],
+    variant_filter: Option<&str>,
+) -> Result<Vec<String>> {
+    let mut missing = Vec::new();
+    for name in names {
+        let found = match_installed(installed, std::slice::from_ref(name))?;
+        let has_variant = |key: &String| {
+            let variant = |p: &crate::core::InstalledPackage| p.variant.clone();
+            variant_filter.is_none()
+                || installed.get_package(key).and_then(variant).as_deref() == variant_filter
+        };
+        if !found.iter().any(has_variant) {
+            missing.push(name.clone());
+        }
+    }
+    Ok(missing)
 }
 
 /// Installed keys whose key or repo name matches any of the glob patterns in `names`

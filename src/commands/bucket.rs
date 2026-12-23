@@ -47,6 +47,17 @@ fn run_add(name: String, url: String) -> Result<()> {
     // Load bucket config
     let mut bucket_config = config.get_or_create_buckets()?;
 
+    if let Some(existing) = bucket_config.buckets.iter().find(|b| b.name == name) {
+        if existing.url != url {
+            anyhow::bail!(
+                "Bucket '{name}' already exists with another URL: {}",
+                existing.url
+            );
+        }
+        println!("{} Bucket '{}' is already added", "✓".green(), name);
+        return Ok(());
+    }
+
     // Create bucket
     let bucket = Bucket {
         name: name.clone(),
@@ -55,23 +66,19 @@ fn run_add(name: String, url: String) -> Result<()> {
         priority: 100,
     };
 
-    // Try to add bucket
-    if bucket_config.add_bucket(bucket) {
-        // Save config
-        config.save_buckets(&bucket_config)?;
+    bucket_config.add_bucket(bucket);
 
-        println!("{} Bucket '{}' added", "✓".green(), name);
-        println!("  URL: {}", url);
+    // Save config
+    config.save_buckets(&bucket_config)?;
 
-        // Invalidate cache so it will be rebuilt on next access
-        config.invalidate_cache()?;
+    println!("{} Bucket '{}' added", "✓".green(), name);
+    println!("  URL: {}", url);
 
-        println!();
-        println!("{}", "Cache will be rebuilt on next command.".cyan());
-    } else {
-        println!("{} Bucket '{}' already exists", "✗".red(), name);
-        return Ok(());
-    }
+    // Invalidate cache so it will be rebuilt on next access
+    config.invalidate_cache()?;
+
+    println!();
+    println!("{}", "Cache will be rebuilt on next command.".cyan());
 
     Ok(())
 }
@@ -82,11 +89,6 @@ fn run_del(names: Vec<String>) -> Result<()> {
 
     // Load bucket config
     let mut bucket_config = config.get_or_create_buckets()?;
-
-    if bucket_config.buckets.is_empty() {
-        println!("{}", "No buckets configured".yellow());
-        return Ok(());
-    }
 
     if names.is_empty() {
         println!("{}", "No bucket names provided".yellow());
@@ -132,6 +134,9 @@ fn run_del(names: Vec<String>) -> Result<()> {
     println!();
     println!("Total buckets: {}", bucket_config.buckets.len());
 
+    if not_found > 0 {
+        anyhow::bail!("{not_found} bucket(s) not found");
+    }
     Ok(())
 }
 

@@ -128,11 +128,14 @@ fn resolve_all_targets(
 }
 
 /// Expand target names to include all installed variants when upgrading a repo.
+///
+/// Also returns the names that are not installed.
 fn expand_upgrade_targets(
     installed: &crate::core::InstalledSet,
     to_upgrade: &[String],
-) -> Vec<String> {
+) -> (Vec<String>, Vec<String>) {
     let mut expanded = Vec::new();
+    let mut missing = Vec::new();
     for name in to_upgrade {
         // Check if this is a repo name or a specific variant
         if name.contains("::") {
@@ -145,6 +148,7 @@ fn expand_upgrade_targets(
                     "Warning:".yellow(),
                     name
                 );
+                missing.push(name.clone());
             }
             continue;
         }
@@ -161,6 +165,7 @@ fn expand_upgrade_targets(
                     "Warning:".yellow(),
                     name
                 );
+                missing.push(name.clone());
             }
         } else {
             for (key, _pkg) in variants {
@@ -168,7 +173,7 @@ fn expand_upgrade_targets(
             }
         }
     }
-    expanded
+    (expanded, missing)
 }
 
 /// Filter out packages that are already up to date against the cache.
@@ -316,6 +321,14 @@ fn print_no_update_source(name: &str) {
     );
 }
 
+/// Fail for names that are not installed, once everything else is done
+fn fail_missing(missing: &[String]) -> Result<()> {
+    if !missing.is_empty() {
+        anyhow::bail!("Not installed: {}", missing.join(", "));
+    }
+    Ok(())
+}
+
 /// Upgrade installed packages
 pub fn run(
     names: Vec<String>,
@@ -346,9 +359,10 @@ pub fn run(
     let config = Config::new()?;
     let mut installed = config.load_installed()?;
 
+    let update_all = names.is_empty() || (names.len() == 1 && names[0] == "all");
     if installed.packages.is_empty() {
         println!("{}", "No packages installed".yellow());
-        return Ok(());
+        return fail_missing(if update_all { &[] } else { &names });
     }
 
     // Force refresh bucket cache to ensure we have latest versions
@@ -359,7 +373,6 @@ pub fn run(
     let github = GitHubProvider::new()?;
 
     // Determine which packages to upgrade
-    let update_all = names.is_empty() || (names.len() == 1 && names[0] == "all");
     let to_upgrade: Vec<String> = if update_all {
         match resolve_all_targets(&installed, &github, &mut cache)? {
             Some(targets) => targets,
@@ -370,11 +383,11 @@ pub fn run(
     };
 
     // Expand: include all installed variants when upgrading a repo
-    let expanded = expand_upgrade_targets(&installed, &to_upgrade);
+    let (expanded, missing) = expand_upgrade_targets(&installed, &to_upgrade);
 
     if expanded.is_empty() {
         println!("{}", "No installed packages to update".yellow());
-        return Ok(());
+        return fail_missing(&missing);
     }
 
     // For named updates, find_upgradeable was skipped, so sync the latest package info
@@ -390,7 +403,7 @@ pub fn run(
     };
 
     if to_run.is_empty() {
-        return Ok(());
+        return fail_missing(&missing);
     }
 
     // Persist the API-synced package info so the add step (running in update_mode) reads
@@ -415,7 +428,8 @@ pub fn run(
             skip_checksum,
             ..Default::default()
         },
-    )
+    )?;
+    fail_missing(&missing)
 }
 
 /// Phase 1: resolve each repo's URL, handle local-only sources (scripts),

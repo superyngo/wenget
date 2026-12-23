@@ -106,16 +106,34 @@ fn bucket_add_list_del_round_trip() {
         .contains("Bucket 'fx' added"));
     assert!(sb
         .stdout(&["bucket", "add", "fx", &url])
-        .contains("already exists"));
+        .contains("already"));
+    // The same name for another URL is not what was asked for
+    let other = sb
+        .wenget()
+        .args(["bucket", "add", "fx", "http://127.0.0.1:9/other.json"])
+        .assert()
+        .failure();
+    let stderr = String::from_utf8_lossy(&other.get_output().stderr);
+    assert!(stderr.contains(&url), "{stderr}");
 
     let list = sb.stdout(&["bucket", "list"]);
     assert!(list.contains("fx") && list.contains(&url), "{list}");
     assert!(list.contains("Total: 1 bucket(s)"), "{list}");
 
-    let del = sb.stdout(&["bucket", "del", "fx", "nope"]);
+    // A missing name fails, after the others are done
+    let del = sb
+        .wenget()
+        .args(["bucket", "del", "fx", "nope"])
+        .assert()
+        .failure();
+    let del = String::from_utf8_lossy(&del.get_output().stdout);
     assert!(del.contains("1 bucket(s) deleted"), "{del}");
     assert!(del.contains("1 bucket(s) not found"), "{del}");
     assert!(del.contains("Total buckets: 0"), "{del}");
+    sb.wenget()
+        .args(["bucket", "del", "nope"])
+        .assert()
+        .failure();
 }
 
 #[test]

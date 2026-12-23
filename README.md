@@ -484,6 +484,8 @@ wenget supports the following platforms:
 
 If a package in a multi-package install fails, wenget reports it, continues with the remaining packages, and exits with a non-zero exit code (`1`) once the batch finishes.
 
+The same rule holds for names in general: `add`, `update`, `del`, `info`, `rename` and `bucket del` exit with `1` when a name you give does not exist, after handling the other names. Something that is already as requested (an installed package, a current version, a bucket already added with the same URL) exits with `0`, and so does a `search` without results.
+
 ## GitHub API Rate Limits
 
 wenget uses the GitHub API to fetch package information and download binaries. Be aware of GitHub's API rate limits:

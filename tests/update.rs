@@ -716,3 +716,36 @@ fn tag_prefix_is_hidden_from_displayed_versions() {
     let text = sb.ok(&["del", "-y", "demo"]);
     assert!(text.contains(" v1.1.0"), "{text}");
 }
+
+/// CM-14: a missing name exits with an error once the other names are done; a name that is
+/// already as requested does not
+#[test]
+fn missing_names_fail_and_satisfied_ones_do_not() {
+    let sb = Sandbox::with_demo_installed();
+    sb.ok(&["update", "-y", "demo"]);
+    sb.ok(&["add", "-y", "demo"]);
+
+    for args in [
+        &["update", "-y", "nope"][..],
+        &["update", "-y", "demo::nope"],
+        &["del", "-y", "nope"],
+        &["del", "-y", "no*"],
+        &["del", "-y", "demo", "--variant", "nope"],
+    ] {
+        let (ok, text) = sb.run(args);
+        assert!(!ok, "{args:?}: {text}");
+        assert_eq!(sb.version(), "1.0.0", "{args:?}");
+    }
+
+    sb.fx.publish("1.1.0");
+    let (ok, text) = sb.run(&["update", "-y", "nope", "demo"]);
+    assert!(!ok && text.contains("nope"), "{text}");
+    assert_eq!(sb.version(), "1.1.0");
+
+    let (ok, text) = sb.run(&["del", "-y", "nope", "demo"]);
+    assert!(!ok && text.contains("nope"), "{text}");
+    assert!(!sb.root().join("apps/demo").exists());
+    let (ok, _) = sb.run(&["update", "-y", "nope"]);
+    assert!(!ok, "nothing installed at all");
+    sb.ok(&["update", "-y"]);
+}
