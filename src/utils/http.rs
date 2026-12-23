@@ -121,6 +121,29 @@ impl HttpClient {
     }
 }
 
+/// A response with a failure status
+#[derive(Debug)]
+struct StatusError {
+    status: u16,
+    message: String,
+}
+
+impl std::fmt::Display for StatusError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+impl std::error::Error for StatusError {}
+
+/// Whether `error` was caused by a 404, the only answer that means "does not exist"
+pub fn is_not_found(error: &anyhow::Error) -> bool {
+    error
+        .chain()
+        .filter_map(|cause| cause.downcast_ref::<StatusError>())
+        .any(|e| e.status == 404)
+}
+
 /// Whether `url` may carry the GitHub token
 fn token_allowed(url: &str) -> bool {
     let Ok(parsed) = reqwest::Url::parse(url) else {
@@ -189,15 +212,17 @@ fn describe_status(
                 )
             })
             .unwrap_or_default();
-        return anyhow::anyhow!("GitHub API rate limit exceeded{} for {}", resets, url);
+        let message = format!("GitHub API rate limit exceeded{} for {}", resets, url);
+        return StatusError { status, message }.into();
     }
-    anyhow::anyhow!(
+    let message = format!(
         "HTTP {} for {}",
         reqwest::StatusCode::from_u16(status)
             .map(|s| s.to_string())
             .unwrap_or_else(|_| status.to_string()),
         url
-    )
+    );
+    StatusError { status, message }.into()
 }
 
 impl Default for HttpClient {
@@ -294,6 +319,8 @@ mod tests {
         // 403 with requests remaining is a real permission error, not a rate limit
         let msg = describe_status(403, Some("12"), None, "https://x").to_string();
         assert_eq!(msg, "HTTP 403 Forbidden for https://x");
+        let context = |status| describe_status(status, None, None, "https://x").context("wrapped");
+        assert!(is_not_found(&context(404)) && !is_not_found(&context(500)));
         let msg = describe_status(404, None, None, "https://x").to_string();
         assert_eq!(msg, "HTTP 404 Not Found for https://x");
     }

@@ -2,6 +2,7 @@
 
 use crate::core::manifest::RepoMeta;
 use crate::core::{BinaryAsset, BinarySelector, Package, PlatformBinary};
+use crate::utils::http::is_not_found;
 use crate::utils::HttpClient;
 use anyhow::{Context, Result};
 use serde::Deserialize;
@@ -85,7 +86,7 @@ impl GitHubProvider {
             vec![format!("v{}", tag), tag.to_string()]
         };
 
-        let mut last_error = None;
+        let mut not_found = None;
         for try_tag in tags_to_try {
             let url = format!(
                 "{}/repos/{}/{}/releases/tags/{}",
@@ -97,13 +98,17 @@ impl GitHubProvider {
 
             match self.http.get_json(&url) {
                 Ok(release) => return Ok(release),
-                Err(e) => last_error = Some(e),
+                Err(e) if is_not_found(&e) => not_found = Some(e),
+                Err(e) => {
+                    return Err(
+                        e.context(format!("Failed to fetch version '{tag}' of {owner}/{repo}"))
+                    )
+                }
             }
         }
 
-        Err(last_error.unwrap_or_else(|| {
-            anyhow::anyhow!("Version '{}' not found for {}/{}", tag, owner, repo)
-        }))
+        let e = not_found.expect("at least one tag was tried");
+        Err(e.context(format!("Version '{tag}' not found for {owner}/{repo}")))
     }
 
     /// Get repository information
@@ -139,12 +144,7 @@ impl GitHubProvider {
             .ok_or_else(|| anyhow::anyhow!("Invalid GitHub URL: {}", url))?;
 
         let release = match version {
-            Some(v) => self.fetch_release_by_tag(&owner, &repo, v).with_context(|| {
-                format!(
-                    "Version '{}' not found for {}/{}. Use 'wenget info {}' to see available versions.",
-                    v, owner, repo, repo
-                )
-            })?,
+            Some(v) => self.fetch_release_by_tag(&owner, &repo, v)?,
             None => self.fetch_latest_release(&owner, &repo)?,
         };
         let label = version.unwrap_or("latest");

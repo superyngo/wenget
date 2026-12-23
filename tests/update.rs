@@ -650,3 +650,44 @@ fn main_build_and_variants_install_from_their_own_libc() {
     assert_eq!(record("demo").0, "3.0.0", "{text}");
     assert_eq!(record("demo-lint").0, "2.0.0", "{text}");
 }
+
+/// CM-10: a name that GitHub refused to answer for is not "not found"
+#[test]
+fn github_errors_are_shown_for_a_direct_url_install() {
+    let sb = Sandbox::new();
+    sb.fx.release("fx", "v1.0.0");
+    sb.ok(&["add", "-y", FX]);
+    sb.fx
+        .set("/api/repos/fx/demo/releases/latest", 403, "limited");
+
+    let text = sb.ok(&["info", "demo"]);
+    assert!(
+        text.contains("HTTP 403") && text.contains("1.0.0"),
+        "{text}"
+    );
+    for args in [
+        &["info", FX][..],
+        &["update", "-y", "demo"],
+        &["update", "-y"],
+    ] {
+        let (ok, text) = sb.run(args);
+        assert!(!ok && text.contains("HTTP 403"), "{args:?}: {text}");
+        assert!(!text.contains("Not found"), "{args:?}: {text}");
+    }
+}
+
+/// PL-8: only a 404 means that a version does not exist
+#[test]
+fn a_version_is_not_found_only_on_404() {
+    let sb = Sandbox::with_demo_installed();
+    let (ok, text) = sb.run(&["add", "-y", "demo", "-v", "9.9.9"]);
+    assert!(!ok && text.contains("Version '9.9.9' not found"), "{text}");
+    assert_eq!(sb.version(), "1.0.0");
+
+    // The first tag form is refused, the second is a 404
+    sb.fx
+        .set("/api/repos/fx/demo/releases/tags/v9.9.9", 403, "limited");
+    let (ok, text) = sb.run(&["add", "-y", "demo", "-v", "9.9.9"]);
+    assert!(!ok && text.contains("HTTP 403"), "{text}");
+    assert!(!text.contains("Version '9.9.9' not found"), "{text}");
+}

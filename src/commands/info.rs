@@ -5,7 +5,7 @@
 
 use crate::core::manifest::InstalledPackage;
 use crate::core::Config;
-use crate::package_resolver::{PackageInput, PackageResolver, ResolvedPackage};
+use crate::package_resolver::{FetchFailed, PackageInput, PackageResolver, ResolvedPackage};
 use anyhow::Result;
 use colored::Colorize;
 
@@ -52,7 +52,7 @@ pub fn run(names: Vec<String>) -> Result<()> {
                     total_found += 1;
                 }
             }
-            Err(_) => {
+            Err(e) => {
                 // If not found as package, try as script
                 let bucket = installed
                     .get_package(name)
@@ -75,19 +75,24 @@ pub fn run(names: Vec<String>) -> Result<()> {
                         println!("{}", "─".repeat(80));
                         println!();
                     }
+                    if e.is::<FetchFailed>() {
+                        eprintln!("{} {:#}", "Warning:".yellow(), e);
+                    }
                     display_installed_only_info(name, inst_pkg)?;
                     total_found += 1;
                 } else {
-                    eprintln!("{} {}: Not found", "Error".red().bold(), name);
+                    if e.is::<FetchFailed>() {
+                        eprintln!("{} {}: {:#}", "Error".red().bold(), name, e);
+                    } else {
+                        eprintln!("{} {}: Not found", "Error".red().bold(), name);
+                    }
                     missing.push(name.as_str());
                 }
             }
         }
     }
 
-    if total_found == 0 {
-        println!("{}", "No packages or scripts found".yellow());
-    } else if total_found > 1 {
+    if total_found > 1 {
         println!();
         println!(
             "{}",
@@ -96,7 +101,7 @@ pub fn run(names: Vec<String>) -> Result<()> {
     }
 
     if !missing.is_empty() {
-        anyhow::bail!("Not found: {}", missing.join(", "));
+        anyhow::bail!("No information for: {}", missing.join(", "));
     }
 
     Ok(())

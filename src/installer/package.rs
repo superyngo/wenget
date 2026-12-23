@@ -60,7 +60,7 @@ fn version_or_unknown(pkg: &Package) -> String {
 /// GitHub API (`None` = latest).
 ///
 /// - `custom_version`: fetch that release; if the API fails, derive its URLs from the
-///   cached ones; if that is impossible the target is `Failed`.
+///   cached ones; if that is impossible, or the release does not exist, the target is `Failed`.
 /// - Update mode on a bucket package, or a direct repo URL: the cached data was just
 ///   refreshed, so no API call.
 /// - Otherwise: the latest release, falling back to the cached links.
@@ -79,18 +79,25 @@ pub fn target_package(
                 version,
                 status: TargetStatus::Fresh,
             },
-            Err(e) => match derive_versioned_package(cached, custom) {
-                Some(package) => Target {
-                    package,
-                    version,
-                    status: TargetStatus::Fresh,
-                },
-                None => Target {
-                    package: cached.clone(),
-                    version,
-                    status: TargetStatus::Failed(e.to_string()),
-                },
-            },
+            Err(e) => {
+                let derived = derive_versioned_package(cached, custom)
+                    .filter(|_| !crate::utils::http::is_not_found(&e));
+                match derived {
+                    Some(package) => {
+                        log::warn!("{e:#}; trying links made from the known release");
+                        Target {
+                            package,
+                            version,
+                            status: TargetStatus::Fresh,
+                        }
+                    }
+                    None => Target {
+                        package: cached.clone(),
+                        version,
+                        status: TargetStatus::Failed(format!("{e:#}")),
+                    },
+                }
+            }
         };
     }
 
@@ -112,7 +119,7 @@ pub fn target_package(
         },
         Err(e) => {
             log::warn!(
-                "Failed to fetch latest package info from GitHub API for {}: {}",
+                "Failed to fetch latest package info from GitHub API for {}: {:#}",
                 cached.name,
                 e
             );

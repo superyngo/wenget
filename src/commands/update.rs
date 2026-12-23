@@ -569,9 +569,10 @@ fn handle_fetch_failure(
         }
     } else {
         eprintln!(
-            "{} Failed to check updates for {}: API error and no cache available",
+            "{} Failed to check updates for {}: {:#}",
             "Warning:".yellow(),
-            repo_name
+            repo_name,
+            e
         );
         // Version "local" is a single file downloaded by URL, which may have no release to
         // check, so failing to check it must not fail the whole update

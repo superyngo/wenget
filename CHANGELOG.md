@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(add,update,info): a rate limit or server error is shown as such; only a real 404 is reported as "not found" (audit CM-10, PL-8)
 - fix(config): a `config.toml` that cannot be parsed gives a warning and default settings instead of stopping every command, including `config` and `repair` (audit CM-3)
 - docs: the audit fixes ship in one release at the end (decision D changed)
 - docs: close phase 3 of the audit fixes (PL-1 to PL-6, CM-15) in `BACKLOG.md`, open PL-11

@@ -16,7 +16,7 @@ use crate::installer::{
     local::install_local_file,
     read_local_script,
 };
-use crate::package_resolver::{PackageInput, PackageResolver, ResolvedPackage};
+use crate::package_resolver::{FetchFailed, PackageInput, PackageResolver, ResolvedPackage};
 use crate::providers::GitHubProvider;
 use anyhow::{Context, Result};
 use chrono::Utc;
@@ -968,8 +968,8 @@ fn resolve_inputs(
                     packages.push((original_name.to_string(), pkg_resolved));
                 }
             }
-            Err(e) if matches!(input, PackageInput::DirectUrl(_)) => {
-                // A URL never falls back to cache lookups: report the real cause
+            Err(e) if e.is::<FetchFailed>() => {
+                // GitHub was asked, so there is no name to look up: report the real cause
                 eprintln!("{} {}: {:#}", "Error".red().bold(), original_name, e);
                 failures += 1;
             }

@@ -78,6 +78,16 @@ impl ResolvedPackage {
     }
 }
 
+/// Context of an error that came from asking GitHub, unlike a name that nothing lists
+#[derive(Debug)]
+pub struct FetchFailed(String);
+
+impl std::fmt::Display for FetchFailed {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Failed to fetch package from: {}", self.0)
+    }
+}
+
 /// Package resolver for fetching package information
 pub struct PackageResolver<'a> {
     installed: &'a InstalledSet,
@@ -214,7 +224,7 @@ impl<'a> PackageResolver<'a> {
         let package = self
             .github
             .fetch_package(url, None, None)
-            .with_context(|| format!("Failed to fetch package from: {}", url))?;
+            .with_context(|| FetchFailed(url.to_string()))?;
 
         let source = PackageSource::DirectRepo {
             url: url.to_string(),
