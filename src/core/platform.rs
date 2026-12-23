@@ -332,11 +332,6 @@ impl FileExtension {
         // (`.whl`, `.flatpak`, `.sbom`, ...)
         let after_dot = lower.rsplit_once('.').map(|(_, ext)| ext);
 
-        // Exclude source archives
-        if lower.contains("source") || lower.contains("src") {
-            return false;
-        }
-
         // Check for platform keywords in filename (strong indicator of binary)
         let platform_keywords = [
             "windows", "win64", "win32", "linux", "darwin", "macos", "osx", "mac", "freebsd",
@@ -964,7 +959,6 @@ impl BinarySelector {
     /// Check if a filename should be excluded from selection
     fn should_exclude(filename: &str) -> bool {
         const EXCLUDES: &[&str] = &[
-            "source",
             ".deb",
             ".rpm",
             ".apk",
@@ -977,11 +971,18 @@ impl BinarySelector {
             ".sig",
             "checksums",
             "checksum",
-            ".txt",
-            ".md",
         ];
 
-        EXCLUDES.iter().any(|&e| filename.contains(e))
+        EXCLUDES.iter().any(|&e| filename.contains(e)) || Self::is_source_archive(filename)
+    }
+
+    /// Whether a lowercased name says "source" and states no architecture. A build of a program
+    /// that is itself called `src` does state one.
+    fn is_source_archive(filename: &str) -> bool {
+        let says_source = ["src", "source"]
+            .iter()
+            .any(|kw| ParsedAsset::contains_keyword(filename, kw));
+        says_source && ParsedAsset::detect_arch(filename, None).is_none()
     }
 
     /// Extract platform information from available assets
@@ -2228,6 +2229,30 @@ mod tests {
             "tool.linux-amd64",
         ] {
             assert_eq!(platforms_of(name), ["linux-x86_64"], "{name}");
+        }
+    }
+
+    /// PL-6
+    #[test]
+    fn test_source_archives_and_programs_named_src() {
+        for name in [
+            "src_linux_amd64",
+            "src-cli_7.6.0_linux_amd64.tar.gz",
+            "open-source-tool-linux-x64.zip",
+            "resourcer-linux-amd64.tar.gz",
+            "srcpd-linux-amd64",
+            "tool.mdbook-linux-amd64.tar.gz",
+        ] {
+            assert_eq!(platforms_of(name), ["linux-x86_64"], "{name}");
+        }
+        for name in [
+            "tool-linux-src.tar.gz",
+            "fresh-editor_0.5.13-1.debian-testing-source.tar.gz",
+            "tool-windows-source.zip",
+            "notes-linux-amd64.md",
+            "tool-linux-amd64.txt",
+        ] {
+            assert!(platforms_of(name).is_empty(), "{name}");
         }
     }
 

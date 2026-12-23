@@ -45,7 +45,7 @@ Implementation: `BinarySelector::score_parsed`.
 
 | Order | Rule | Implementation |
 |------|------|---------|
-| G1 | **Filename blocklist**: dropped if the filename contains any of `source`, `.deb`, `.rpm`, `.apk`, `.dmg`, `.pkg`, `.msi`, `.sha256`, `.sha512`, `.asc`, `.sig`, `checksums`, `checksum`, `.txt`, `.md` | `BinarySelector::should_exclude` |
+| G1 | **Filename blocklist**: dropped if the filename contains any of `.deb`, `.rpm`, `.apk`, `.dmg`, `.pkg`, `.msi`, `.sha256`, `.sha512`, `.asc`, `.sig`, `checksums`, `checksum`, or if it is a **source archive**: `src` or `source` as a whole word and no architecture stated (`src-cli_linux_amd64.tar.gz` is a program). `.md` and `.txt` are dropped by G3 | `BinarySelector::should_exclude`, `is_source_archive` |
 | G2 | **Unsupported architecture**: dropped if the filename contains any keyword of the `UNSUPPORTED_ARCHS` constant: s390x/s390, ppc64/ppc64le/ppc/powerpc/powerpc64/powerpc64le, riscv64/riscv32/riscv, mips/mips64/mipsel/mips64el, sparc64/sparc, alpha, sh4, hppa, ia64, loong64/loongarch64, m68k | `ParsedAsset::contains_unsupported_arch` + `UNSUPPORTED_ARCHS` constant |
 | G3 | **Unsupported extension**: dropped if `FileExtension::from_filename` returns `Unsupported` (supported list in 1.3) | `FileExtension::from_filename` |
 | G4 | **OS must match**: no OS detected, or detected OS ≠ target OS → dropped | `score_parsed` OS matching |
@@ -68,9 +68,8 @@ Implementation: `BinarySelector::score_parsed`.
 `.exe` → `.zip` → `.app.tar.gz` (macOS app bundle, `Unsupported`) → `.tar.gz`/`.tgz` → `.tar.xz` → `.tar.bz2` → `.7z` → bare-binary check → `Unsupported`.
 
 **Bare-binary check** (`is_likely_binary_without_extension`, in order):
-1. Exclude filenames containing `source` / `src`
-2. Filename contains a platform keyword (windows/win64/win32/linux/darwin/macos/osx/mac/freebsd/x86_64/amd64/x64/aarch64/arm64/armv7/i686/x86/i386) → a bare binary only if it has no extension: no dot, or the text after the last dot starts with a digit (`tool-v1.2.15-linux-x64`) or a platform keyword (`tool.linux-amd64`). Any other extension (`.whl`, `.flatpak`, `.snap`, `.zsync`, `.bundle`, …) is `Unsupported`
-3. No extension and the filename contains none of readme/license/copying/changelog/authors/news/todo/makefile/dockerfile/vagrantfile/gemfile/rakefile → treated as a bare binary
+1. Filename contains a platform keyword (windows/win64/win32/linux/darwin/macos/osx/mac/freebsd/x86_64/amd64/x64/aarch64/arm64/armv7/i686/x86/i386) → a bare binary only if it has no extension: no dot, or the text after the last dot starts with a digit (`tool-v1.2.15-linux-x64`) or a platform keyword (`tool.linux-amd64`). Any other extension (`.whl`, `.flatpak`, `.snap`, `.zsync`, `.bundle`, …) is `Unsupported`
+2. No extension and the filename contains none of readme/license/copying/changelog/authors/news/todo/makefile/dockerfile/vagrantfile/gemfile/rakefile → treated as a bare binary
 
 > Note: this list, G1 (`should_exclude`), and Stage 3's `is_excluded_file` are **three independent
 > lists serving different stages; do not merge them**.
