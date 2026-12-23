@@ -2,6 +2,7 @@
 
 use crate::core::cache::ManifestCache;
 use crate::core::manifest::{PackageSource, ScriptType};
+use crate::core::version::should_update;
 use crate::core::{Config, InstalledPackage, Platform, WenPaths};
 use crate::downloader;
 use crate::installer::package::{
@@ -1171,6 +1172,14 @@ fn classify_package_plan(
                     status,
                 });
             }
+        } else if s.opts.update_mode && !should_update(&inst_pkg.version, &version) {
+            println!(
+                "  {} {} v{} {}",
+                "•".cyan(),
+                check_name,
+                inst_pkg.version,
+                format!("(already up to date, latest release is {version})").dimmed()
+            );
         } else {
             println!(
                 "  {} {} v{} {} → {}",

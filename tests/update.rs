@@ -438,3 +438,17 @@ fn name_in_two_buckets_installs_once_from_the_first() {
     assert_eq!(sb.version(), "2.1.0");
     assert_eq!(sb.record()["source"]["name"], "a");
 }
+
+/// CM-5
+#[test]
+fn named_update_never_downgrades_a_direct_url_install() {
+    let sb = Sandbox::new();
+    sb.fx.release("fx", "v1.0.0");
+    sb.ok(&["add", "-y", FX]);
+    sb.fx.release("fx", "v0.9.0");
+
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let text = sb.ok(args);
+        assert_eq!(sb.version(), "1.0.0", "{text}");
+    }
+}
