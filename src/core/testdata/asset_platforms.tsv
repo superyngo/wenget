@@ -66,8 +66,8 @@ Komac	komac-setup-2.17.2-aarch64-pc-windows-msvc.exe	windows-aarch64-msvc
 Komac	komac-setup-2.17.2-x86_64-pc-windows-msvc.exe	windows-x86_64-msvc
 Komac	komac_2.17.2-1_amd64.deb	
 Komac	komac_2.17.2-1_arm64.deb	
-N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-arm64_20260629.tar.gz	linux-aarch64
-N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-x64_20260629.tar.gz	linux-x86_64
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-arm64_20260629.tar.gz	
+N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_android-bionic-x64_20260629.tar.gz	
 N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_linux-arm64_20260629.tar.gz	linux-aarch64
 N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_linux-x64_20260629.tar.gz	linux-x86_64
 N_m3u8DL-RE	N_m3u8DL-RE_v0.6.0-beta_osx-arm64_20260629.tar.gz	macos-aarch64
@@ -147,10 +147,10 @@ ai-config-manager	aimgr_3.9.0_linux_arm64.tar.gz	linux-aarch64
 ai-config-manager	aimgr_3.9.0_windows_amd64.zip	windows-x86_64
 ai-config-manager	aimgr_3.9.0_windows_arm64.zip	windows-aarch64
 ai-config-manager	checksums.txt	
-alist	alist-android-386.tar.gz	linux-i686
-alist	alist-android-amd64.tar.gz	linux-x86_64
+alist	alist-android-386.tar.gz	
+alist	alist-android-amd64.tar.gz	
 alist	alist-android-arm.tar.gz	
-alist	alist-android-arm64.tar.gz	linux-aarch64
+alist	alist-android-arm64.tar.gz	
 alist	alist-darwin-amd64.tar.gz	macos-x86_64
 alist	alist-darwin-arm64.tar.gz	macos-aarch64
 alist	alist-freebsd-amd64.tar.gz	freebsd-x86_64
@@ -203,7 +203,7 @@ antigravity-cli	agy_cli_mac_arm64.tar.gz	macos-aarch64
 antigravity-cli	agy_cli_mac_x64.tar.gz	macos-x86_64
 antigravity-cli	agy_cli_windows_arm64.zip	windows-aarch64
 antigravity-cli	agy_cli_windows_x64.zip	windows-x86_64
-aria2	aria2-1.37.0-aarch64-linux-android-build1.zip	linux-aarch64
+aria2	aria2-1.37.0-aarch64-linux-android-build1.zip	
 aria2	aria2-1.37.0-win-32bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
 aria2	aria2-1.37.0-win-64bit-build1.zip	windows-aarch64,windows-i686,windows-x86_64
 aria2	aria2-1.37.0.tar.bz2	
@@ -274,7 +274,7 @@ bottom	bottom_0.15.0-1_amd64.deb
 bottom	bottom_0.15.0-1_arm64.deb	
 bottom	bottom_0.15.0-1_armhf.deb	
 bottom	bottom_aarch64-apple-darwin.tar.gz	macos-aarch64
-bottom	bottom_aarch64-linux-android.tar.gz	linux-aarch64
+bottom	bottom_aarch64-linux-android.tar.gz	
 bottom	bottom_aarch64-pc-windows-gnullvm.zip	windows-aarch64-gnu
 bottom	bottom_aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
 bottom	bottom_aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
@@ -296,7 +296,7 @@ bottom	bottom_x86_64-unknown-freebsd.tar.gz	freebsd-x86_64
 bottom	bottom_x86_64-unknown-linux-gnu-2-17.tar.gz	linux-x86_64-gnu
 bottom	bottom_x86_64-unknown-linux-gnu.tar.gz	linux-x86_64-gnu
 bottom	bottom_x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
-bottom	bottom_x86_64-unknown-netbsd.tar.gz	linux-x86_64
+bottom	bottom_x86_64-unknown-netbsd.tar.gz	
 bottom	bottom_x86_64_installer.msi	
 bottom	choco.zip	
 bottom	completion.tar.gz	
@@ -326,16 +326,16 @@ bun	bun-freebsd-x64-baseline-profile.zip	freebsd-x86_64
 bun	bun-freebsd-x64-baseline.zip	freebsd-x86_64
 bun	bun-freebsd-x64-profile.zip	freebsd-x86_64
 bun	bun-freebsd-x64.zip	freebsd-x86_64
-bun	bun-linux-aarch64-android-profile.zip	linux-aarch64
-bun	bun-linux-aarch64-android.zip	linux-aarch64
+bun	bun-linux-aarch64-android-profile.zip	
+bun	bun-linux-aarch64-android.zip	
 bun	bun-linux-aarch64-musl-profile.zip	linux-aarch64-musl
 bun	bun-linux-aarch64-musl.zip	linux-aarch64-musl
 bun	bun-linux-aarch64-profile.zip	linux-aarch64
 bun	bun-linux-aarch64.zip	linux-aarch64
-bun	bun-linux-x64-android-baseline-profile.zip	linux-x86_64
-bun	bun-linux-x64-android-baseline.zip	linux-x86_64
-bun	bun-linux-x64-android-profile.zip	linux-x86_64
-bun	bun-linux-x64-android.zip	linux-x86_64
+bun	bun-linux-x64-android-baseline-profile.zip	
+bun	bun-linux-x64-android-baseline.zip	
+bun	bun-linux-x64-android-profile.zip	
+bun	bun-linux-x64-android.zip	
 bun	bun-linux-x64-baseline-profile.zip	linux-x86_64
 bun	bun-linux-x64-baseline.zip	linux-x86_64
 bun	bun-linux-x64-musl-baseline-profile.zip	linux-x86_64-musl
@@ -384,7 +384,7 @@ chezmoi	chezmoi-darwin-arm64	macos-aarch64
 chezmoi	chezmoi-linux-amd64	linux-x86_64
 chezmoi	chezmoi-linux-amd64-musl	linux-x86_64-musl
 chezmoi	chezmoi-windows-amd64.exe	windows-x86_64
-chezmoi	chezmoi_2.75.0_android_arm64.tar.gz	linux-aarch64
+chezmoi	chezmoi_2.75.0_android_arm64.tar.gz	
 chezmoi	chezmoi_2.75.0_android_arm64.tar.gz.sbom.json	
 chezmoi	chezmoi_2.75.0_checksums.txt	
 chezmoi	chezmoi_2.75.0_checksums.txt.sigstore.json	
@@ -457,15 +457,15 @@ chezmoi	chezmoi_2.75.0_linux_s390x.apk
 chezmoi	chezmoi_2.75.0_linux_s390x.deb	
 chezmoi	chezmoi_2.75.0_linux_s390x.tar.gz	
 chezmoi	chezmoi_2.75.0_linux_s390x.tar.gz.sbom.json	
-chezmoi	chezmoi_2.75.0_openbsd_amd64.tar.gz	linux-x86_64
+chezmoi	chezmoi_2.75.0_openbsd_amd64.tar.gz	
 chezmoi	chezmoi_2.75.0_openbsd_amd64.tar.gz.sbom.json	
-chezmoi	chezmoi_2.75.0_openbsd_arm64.tar.gz	linux-aarch64
+chezmoi	chezmoi_2.75.0_openbsd_arm64.tar.gz	
 chezmoi	chezmoi_2.75.0_openbsd_arm64.tar.gz.sbom.json	
 chezmoi	chezmoi_2.75.0_openbsd_armv5.tar.gz	
 chezmoi	chezmoi_2.75.0_openbsd_armv5.tar.gz.sbom.json	
 chezmoi	chezmoi_2.75.0_openbsd_armv6.tar.gz	
 chezmoi	chezmoi_2.75.0_openbsd_armv6.tar.gz.sbom.json	
-chezmoi	chezmoi_2.75.0_openbsd_i386.tar.gz	linux-i686
+chezmoi	chezmoi_2.75.0_openbsd_i386.tar.gz	
 chezmoi	chezmoi_2.75.0_openbsd_i386.tar.gz.sbom.json	
 chezmoi	chezmoi_2.75.0_windows_386.msix	
 chezmoi	chezmoi_2.75.0_windows_amd64.msix	
@@ -833,7 +833,7 @@ crush	crush-1.1.0-1.i386.rpm
 crush	crush-1.1.0-1.x86_64.rpm	
 crush	crush-1.1.0.tar.gz	
 crush	crush-1.1.0.tar.gz.sbom.json	
-crush	crush_1.1.0_Android_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Android_arm64.tar.gz	
 crush	crush_1.1.0_Android_arm64.tar.gz.sbom.json	
 crush	crush_1.1.0_Darwin_arm64.tar.gz	macos-aarch64
 crush	crush_1.1.0_Darwin_arm64.tar.gz.sbom.json	
@@ -855,21 +855,21 @@ crush	crush_1.1.0_Linux_i386.tar.gz	linux-i686
 crush	crush_1.1.0_Linux_i386.tar.gz.sbom.json	
 crush	crush_1.1.0_Linux_x86_64.tar.gz	linux-x86_64
 crush	crush_1.1.0_Linux_x86_64.tar.gz.sbom.json	
-crush	crush_1.1.0_Netbsd_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Netbsd_arm64.tar.gz	
 crush	crush_1.1.0_Netbsd_arm64.tar.gz.sbom.json	
-crush	crush_1.1.0_Netbsd_armv7.tar.gz	linux-armv7
+crush	crush_1.1.0_Netbsd_armv7.tar.gz	
 crush	crush_1.1.0_Netbsd_armv7.tar.gz.sbom.json	
-crush	crush_1.1.0_Netbsd_i386.tar.gz	linux-i686
+crush	crush_1.1.0_Netbsd_i386.tar.gz	
 crush	crush_1.1.0_Netbsd_i386.tar.gz.sbom.json	
-crush	crush_1.1.0_Netbsd_x86_64.tar.gz	linux-x86_64
+crush	crush_1.1.0_Netbsd_x86_64.tar.gz	
 crush	crush_1.1.0_Netbsd_x86_64.tar.gz.sbom.json	
-crush	crush_1.1.0_Openbsd_arm64.tar.gz	linux-aarch64
+crush	crush_1.1.0_Openbsd_arm64.tar.gz	
 crush	crush_1.1.0_Openbsd_arm64.tar.gz.sbom.json	
-crush	crush_1.1.0_Openbsd_armv7.tar.gz	linux-armv7
+crush	crush_1.1.0_Openbsd_armv7.tar.gz	
 crush	crush_1.1.0_Openbsd_armv7.tar.gz.sbom.json	
-crush	crush_1.1.0_Openbsd_i386.tar.gz	linux-i686
+crush	crush_1.1.0_Openbsd_i386.tar.gz	
 crush	crush_1.1.0_Openbsd_i386.tar.gz.sbom.json	
-crush	crush_1.1.0_Openbsd_x86_64.tar.gz	linux-x86_64
+crush	crush_1.1.0_Openbsd_x86_64.tar.gz	
 crush	crush_1.1.0_Openbsd_x86_64.tar.gz.sbom.json	
 crush	crush_1.1.0_Windows_arm64.zip	windows-aarch64
 crush	crush_1.1.0_Windows_arm64.zip.sbom.json	
@@ -1043,18 +1043,18 @@ eza	eza_x86_64-unknown-linux-musl.zip	linux-x86_64-musl
 eza	man-0.23.5.tar.gz	
 fastfetch	SHA256SUMS.txt	
 fastfetch	SHA512SUMS.txt	
-fastfetch	fastfetch-android-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-android-aarch64.tar.gz	
 fastfetch	fastfetch-android-aarch64.zip	
-fastfetch	fastfetch-android-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-android-amd64.tar.gz	
 fastfetch	fastfetch-android-amd64.zip	
-fastfetch	fastfetch-android-armv7-a.tar.gz	linux-armv7
+fastfetch	fastfetch-android-armv7-a.tar.gz	
 fastfetch	fastfetch-android-armv7-a.zip	
 fastfetch	fastfetch-freebsd-amd64.pkg	
 fastfetch	fastfetch-freebsd-amd64.tar.gz	freebsd-x86_64
 fastfetch	fastfetch-freebsd-amd64.zip	freebsd-x86_64
-fastfetch	fastfetch-haiku-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-haiku-amd64.tar.gz	
 fastfetch	fastfetch-haiku-amd64.zip	
-fastfetch	fastfetch-ios-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-ios-aarch64.tar.gz	
 fastfetch	fastfetch-ios-aarch64.zip	
 fastfetch	fastfetch-linux-aarch64-polyfilled.deb	
 fastfetch	fastfetch-linux-aarch64-polyfilled.rpm	
@@ -1096,13 +1096,13 @@ fastfetch	fastfetch-macos-universal.tar.gz	macos-aarch64,macos-x86_64
 fastfetch	fastfetch-macos-universal.zip	macos-aarch64,macos-x86_64
 fastfetch	fastfetch-musl-amd64.tar.gz	linux-x86_64-musl
 fastfetch	fastfetch-musl-amd64.zip	
-fastfetch	fastfetch-netbsd-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-netbsd-amd64.tar.gz	
 fastfetch	fastfetch-netbsd-amd64.zip	
-fastfetch	fastfetch-omnios-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-omnios-amd64.tar.gz	
 fastfetch	fastfetch-omnios-amd64.zip	
-fastfetch	fastfetch-openbsd-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-openbsd-amd64.tar.gz	
 fastfetch	fastfetch-openbsd-amd64.zip	
-fastfetch	fastfetch-solaris-amd64.tar.gz	linux-x86_64
+fastfetch	fastfetch-solaris-amd64.tar.gz	
 fastfetch	fastfetch-solaris-amd64.zip	
 fastfetch	fastfetch-tvos-aarch64.tar.gz	linux-aarch64
 fastfetch	fastfetch-tvos-aarch64.zip	
@@ -1217,7 +1217,7 @@ fresh	fresh-min-size-aarch64-unknown-linux-musl.tar.xz.sha256
 fresh	fresh-min-size-x86_64-unknown-linux-musl.tar.xz	linux-x86_64-musl
 fresh	fresh-min-size-x86_64-unknown-linux-musl.tar.xz.sha256	
 fresh	fresh.rb	
-fzf	fzf-0.76.0-android_arm64.tar.gz	linux-aarch64
+fzf	fzf-0.76.0-android_arm64.tar.gz	
 fzf	fzf-0.76.0-darwin_amd64.tar.gz	macos-x86_64
 fzf	fzf-0.76.0-darwin_arm64.tar.gz	macos-aarch64
 fzf	fzf-0.76.0-freebsd_amd64.tar.gz	freebsd-x86_64
@@ -1230,7 +1230,7 @@ fzf	fzf-0.76.0-linux_loong64.tar.gz
 fzf	fzf-0.76.0-linux_ppc64le.tar.gz	
 fzf	fzf-0.76.0-linux_riscv64.tar.gz	
 fzf	fzf-0.76.0-linux_s390x.tar.gz	
-fzf	fzf-0.76.0-openbsd_amd64.tar.gz	linux-x86_64
+fzf	fzf-0.76.0-openbsd_amd64.tar.gz	
 fzf	fzf-0.76.0-windows_amd64.msi	
 fzf	fzf-0.76.0-windows_amd64.zip	windows-x86_64
 fzf	fzf-0.76.0-windows_arm64.msi	
@@ -1280,19 +1280,19 @@ glow	glow_3.1.0_Linux_x86_64.tar.gz	linux-x86_64
 glow	glow_3.1.0_Linux_x86_64.tar.gz.sbom.json	
 glow	glow_3.1.0_Netbsd_arm.tar.gz	
 glow	glow_3.1.0_Netbsd_arm.tar.gz.sbom.json	
-glow	glow_3.1.0_Netbsd_arm64.tar.gz	linux-aarch64
+glow	glow_3.1.0_Netbsd_arm64.tar.gz	
 glow	glow_3.1.0_Netbsd_arm64.tar.gz.sbom.json	
-glow	glow_3.1.0_Netbsd_i386.tar.gz	linux-i686
+glow	glow_3.1.0_Netbsd_i386.tar.gz	
 glow	glow_3.1.0_Netbsd_i386.tar.gz.sbom.json	
-glow	glow_3.1.0_Netbsd_x86_64.tar.gz	linux-x86_64
+glow	glow_3.1.0_Netbsd_x86_64.tar.gz	
 glow	glow_3.1.0_Netbsd_x86_64.tar.gz.sbom.json	
 glow	glow_3.1.0_Openbsd_arm.tar.gz	
 glow	glow_3.1.0_Openbsd_arm.tar.gz.sbom.json	
-glow	glow_3.1.0_Openbsd_arm64.tar.gz	linux-aarch64
+glow	glow_3.1.0_Openbsd_arm64.tar.gz	
 glow	glow_3.1.0_Openbsd_arm64.tar.gz.sbom.json	
-glow	glow_3.1.0_Openbsd_i386.tar.gz	linux-i686
+glow	glow_3.1.0_Openbsd_i386.tar.gz	
 glow	glow_3.1.0_Openbsd_i386.tar.gz.sbom.json	
-glow	glow_3.1.0_Openbsd_x86_64.tar.gz	linux-x86_64
+glow	glow_3.1.0_Openbsd_x86_64.tar.gz	
 glow	glow_3.1.0_Openbsd_x86_64.tar.gz.sbom.json	
 glow	glow_3.1.0_Windows_arm64.zip	windows-aarch64
 glow	glow_3.1.0_Windows_arm64.zip.sbom.json	
@@ -1615,8 +1615,8 @@ picoclaw	picoclaw_Linux_mipsle.tar.gz
 picoclaw	picoclaw_Linux_riscv64.tar.gz	
 picoclaw	picoclaw_Linux_s390x.tar.gz	
 picoclaw	picoclaw_Linux_x86_64.tar.gz	linux-x86_64
-picoclaw	picoclaw_Netbsd_arm64.tar.gz	linux-aarch64
-picoclaw	picoclaw_Netbsd_x86_64.tar.gz	linux-x86_64
+picoclaw	picoclaw_Netbsd_arm64.tar.gz	
+picoclaw	picoclaw_Netbsd_x86_64.tar.gz	
 picoclaw	picoclaw_Windows_arm64.zip	windows-aarch64
 picoclaw	picoclaw_Windows_x86_64.zip	windows-x86_64
 picoclaw	picoclaw_aarch64.deb	
@@ -2076,12 +2076,12 @@ tuios	tuios-web_0.13.3_Linux_armv6.tar.gz	linux-armv7
 tuios	tuios-web_0.13.3_Linux_armv7.tar.gz	linux-armv7
 tuios	tuios-web_0.13.3_Linux_i386.tar.gz	linux-i686
 tuios	tuios-web_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
-tuios	tuios-web_0.13.3_Openbsd_arm64.tar.gz	linux-aarch64
-tuios	tuios-web_0.13.3_Openbsd_i386.tar.gz	linux-i686
-tuios	tuios-web_0.13.3_Openbsd_x86_64.tar.gz	linux-x86_64
+tuios	tuios-web_0.13.3_Openbsd_arm64.tar.gz	
+tuios	tuios-web_0.13.3_Openbsd_i386.tar.gz	
+tuios	tuios-web_0.13.3_Openbsd_x86_64.tar.gz	
 tuios	tuios-web_0.13.3_Windows_i386.tar.gz	windows-i686
 tuios	tuios-web_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
-tuios	tuios_0.13.3_Android_arm64.tar.gz	linux-aarch64
+tuios	tuios_0.13.3_Android_arm64.tar.gz	
 tuios	tuios_0.13.3_Darwin_arm64.tar.gz	macos-aarch64
 tuios	tuios_0.13.3_Darwin_x86_64.tar.gz	macos-x86_64
 tuios	tuios_0.13.3_Freebsd_arm64.tar.gz	freebsd-aarch64
@@ -2092,9 +2092,9 @@ tuios	tuios_0.13.3_Linux_armv6.tar.gz	linux-armv7
 tuios	tuios_0.13.3_Linux_armv7.tar.gz	linux-armv7
 tuios	tuios_0.13.3_Linux_i386.tar.gz	linux-i686
 tuios	tuios_0.13.3_Linux_x86_64.tar.gz	linux-x86_64
-tuios	tuios_0.13.3_Openbsd_arm64.tar.gz	linux-aarch64
-tuios	tuios_0.13.3_Openbsd_i386.tar.gz	linux-i686
-tuios	tuios_0.13.3_Openbsd_x86_64.tar.gz	linux-x86_64
+tuios	tuios_0.13.3_Openbsd_arm64.tar.gz	
+tuios	tuios_0.13.3_Openbsd_i386.tar.gz	
+tuios	tuios_0.13.3_Openbsd_x86_64.tar.gz	
 tuios	tuios_0.13.3_Windows_i386.tar.gz	windows-i686
 tuios	tuios_0.13.3_Windows_x86_64.tar.gz	windows-x86_64
 uv	dist-manifest.json	

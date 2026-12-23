@@ -448,6 +448,22 @@ const UNSUPPORTED_ARCHS: &[&str] = &[
     "loongarch64",
 ];
 
+/// Operating systems wenget does not install for (matched as whole words)
+const UNSUPPORTED_OSES: &[&str] = &[
+    "android",
+    "androideabi",
+    "ios",
+    "openbsd",
+    "netbsd",
+    "dragonfly",
+    "dragonflybsd",
+    "solaris",
+    "sunos",
+    "illumos",
+    "omnios",
+    "haiku",
+];
+
 impl ParsedAsset {
     /// Parse an asset filename into its components
     pub fn from_filename(filename: &str) -> Self {
@@ -541,6 +557,16 @@ impl ParsedAsset {
 
     /// Detect OS from filename
     fn detect_os(filename: &str, ext: FileExtension) -> (Option<Os>, bool) {
+        // Another OS, even next to a known one (`aarch64-linux-android`). The first word may be
+        // the program's own name, so there it only rules out guessing the OS further down.
+        let mut words = filename
+            .split(|c: char| !c.is_ascii_alphanumeric())
+            .map(|w| UNSUPPORTED_OSES.contains(&w));
+        let named_after_os = words.next() == Some(true);
+        if words.any(|unsupported| unsupported) {
+            return (None, false);
+        }
+
         // Check explicit OS keywords using word-boundary matching (see
         // `contains_keyword`) so generic keywords such as "mac" don't match
         // inside the package's own name (e.g. "komac").
@@ -551,6 +577,10 @@ impl ParsedAsset {
                     return (Some(os), false);
                 }
             }
+        }
+
+        if named_after_os {
+            return (None, false);
         }
 
         // Check Linux distribution names (e.g. "ubuntu", "arch" for Arch Linux)
@@ -2055,6 +2085,46 @@ mod tests {
         );
     }
 
+    /// The platforms one asset name is filed under, sorted
+    fn platforms_of(name: &str) -> Vec<String> {
+        let asset = BinaryAsset {
+            name: name.to_string(),
+            url: String::new(),
+            size: 0,
+        };
+        let mut ids: Vec<_> = BinarySelector::extract_platforms(&[asset])
+            .into_keys()
+            .collect();
+        ids.sort();
+        ids
+    }
+
+    /// PL-2
+    #[test]
+    fn test_unsupported_os_is_not_linux() {
+        for name in [
+            "glow_3.1.0_Openbsd_x86_64.tar.gz",
+            "crush_1.1.0_Netbsd_arm64.tar.gz",
+            "bottom_aarch64-linux-android.tar.gz",
+            "tool-armv7-linux-androideabi",
+            "fastfetch-haiku-amd64.tar.gz",
+            "fastfetch-omnios-amd64.tar.gz",
+            "fastfetch-ios-aarch64.tar.gz",
+            "android-arm64.tar.gz",
+        ] {
+            assert!(platforms_of(name).is_empty(), "{name}");
+        }
+        // A program may be named after such an OS
+        assert_eq!(
+            platforms_of("android-tools-linux-amd64.tar.gz"),
+            ["linux-x86_64"]
+        );
+        assert_eq!(
+            platforms_of("glow_3.1.0_Freebsd_x86_64.tar.gz"),
+            ["freebsd-x86_64"]
+        );
+    }
+
     /// Every asset in the latest release of every bucket package (2026-12-23) and the platforms
     /// it is filed under. After a rule change, run with `UPDATE_GOLDEN=1` and review the diff: a
     /// package must not lose its only asset for a platform.
@@ -2069,16 +2139,7 @@ mod tests {
         for line in golden.lines() {
             let mut cols = line.split('\t');
             let (pkg, name) = (cols.next().unwrap(), cols.next().unwrap());
-            let asset = BinaryAsset {
-                name: name.to_string(),
-                url: String::new(),
-                size: 0,
-            };
-            let mut ids: Vec<_> = BinarySelector::extract_platforms(&[asset])
-                .into_keys()
-                .collect();
-            ids.sort();
-            got += &format!("{pkg}\t{name}\t{}\n", ids.join(","));
+            got += &format!("{pkg}\t{name}\t{}\n", platforms_of(name).join(","));
         }
         if std::env::var_os("UPDATE_GOLDEN").is_some() {
             std::fs::write(path, got).unwrap();

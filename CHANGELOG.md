@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(platform): Android, iOS, OpenBSD, NetBSD, Solaris, illumos, OmniOS and Haiku builds are no longer offered or installed on Linux (audit PL-2)
 - test: golden fixture of the platforms every bucket asset is filed under
 - fix(bucket): `bucket refresh` exits with an error when a bucket could not be fetched
 - docs: close phase 2 of the audit fixes (CM-1, CM-4, CM-5, CM-6, CM-9, CM-11, CM-12, CM-13) in `BACKLOG.md`, open LA-3 and LA-4
