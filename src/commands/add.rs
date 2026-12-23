@@ -18,6 +18,7 @@ use crate::installer::{
 };
 use crate::package_resolver::{FetchFailed, PackageInput, PackageResolver, ResolvedPackage};
 use crate::providers::GitHubProvider;
+use crate::utils::http::is_not_found;
 use anyhow::{Context, Result};
 use chrono::Utc;
 use colored::Colorize;
@@ -110,6 +111,95 @@ pub fn run(names: Vec<String>, opts: InstallOptions) -> Result<()> {
     run_with(&config, &mut installed, None, names, opts)
 }
 
+/// `add <name>... -v` without a value: print the versions that can be installed
+pub fn list_versions(names: Vec<String>) -> Result<()> {
+    if names.is_empty() {
+        println!("Usage: wenget add <name|url>... -v");
+        return Ok(());
+    }
+    let config = Config::new()?;
+    if !config.is_initialized() {
+        config.init()?;
+    }
+    let installed = config.load_installed()?;
+    let cache = config.get_or_rebuild_cache()?;
+    let resolver = PackageResolver::new(&installed, &cache)?;
+    let github = GitHubProvider::new()?;
+
+    let mut failures = 0;
+    for name in &names {
+        let repos = if detect_input_type(name) != InputType::PackageName
+            || cache.find_script(name, None).is_some()
+        {
+            Err(anyhow::anyhow!("Only packages have versions to list"))
+        } else {
+            let own_repo = installed
+                .get_package(name)
+                .or_else(|| Some(installed.find_by_repo(name).first()?.1))
+                .and_then(|p| p.source.github_url());
+            match (PackageInput::parse(name), own_repo) {
+                // The repository is known, so its latest release is not needed
+                (PackageInput::DirectUrl(url), _) => Ok(vec![(name.clone(), url)]),
+                (_, Some(url)) => Ok(vec![(name.clone(), url.to_string())]),
+                (input, None) => resolver.resolve(&input).map(|found| {
+                    let is_glob = crate::core::fuzzy::is_glob(name);
+                    let label = |p: &str| if is_glob { p } else { name }.to_string();
+                    found
+                        .into_iter()
+                        .map(|r| (label(&r.package.name), r.package.repo))
+                        .collect()
+                }),
+            }
+        };
+        let repos = match repos {
+            Ok(repos) => repos,
+            Err(e) => {
+                eprintln!("{} {}: {:#}", "Error".red().bold(), name, e);
+                failures += 1;
+                continue;
+            }
+        };
+        for (label, repo) in repos {
+            if let Err(e) = print_versions(&github, &label, &repo) {
+                eprintln!("{} {}: {:#}", "Error".red().bold(), label, e);
+                failures += 1;
+            }
+        }
+    }
+
+    if failures > 0 {
+        anyhow::bail!("{} package(s) could not be listed", failures);
+    }
+    Ok(())
+}
+
+/// Print the versions of `repo` in the form that `-v` takes
+fn print_versions(github: &GitHubProvider, name: &str, repo: &str) -> Result<()> {
+    let tags = github.fetch_version_tags(repo)?;
+    let Some(latest) = tags.first() else {
+        println!("No installable version of {name} found");
+        return Ok(());
+    };
+    println!("{}", format!("Latest versions of {name}:").bold());
+    for tag in &tags {
+        println!("  {tag}");
+    }
+    println!("Install one with: wenget add {name} -v {latest}");
+    Ok(())
+}
+
+/// Report why the requested version cannot be installed; if it does not exist, list those that do
+fn report_version_error(github: &GitHubProvider, name: &str, repo: &str, e: &anyhow::Error) {
+    if !is_not_found(e) {
+        eprintln!("{} {}: {:#}", "Error".red().bold(), name, e);
+        return;
+    }
+    eprintln!("{} {}: {}", "Error".red().bold(), name, e);
+    if let Err(e) = print_versions(github, name, repo) {
+        log::warn!("{e:#}");
+    }
+}
+
 /// Install with state the caller already loaded
 ///
 /// `update` passes its `InstalledSet` and freshly synced `ManifestCache` so neither is
@@ -127,6 +217,10 @@ pub fn run_with(
 
     if names.is_empty() {
         println!("{}", "No package names or URLs provided".yellow());
+        if let Some(v) = &opts.version {
+            println!("'{v}' was read as the version. To list the versions of a package, put -v last: wenget add {v} -v");
+            return Ok(());
+        }
         println!("Usage: wenget add <name|url>...");
         println!();
         println!("Examples:");
@@ -842,11 +936,13 @@ fn install_packages(
     print_script_plan(installed, &scripts);
 
     if to_install.is_empty() && to_update.is_empty() && scripts.is_empty() {
-        println!();
-        println!(
-            "{}",
-            "All packages and scripts are already up to date".green()
-        );
+        if plan_failures == 0 {
+            println!();
+            println!(
+                "{}",
+                "All packages and scripts are already up to date".green()
+            );
+        }
         return Ok(failures);
     }
 
@@ -918,7 +1014,7 @@ fn resolve_inputs(
     cache: &ManifestCache,
     names: &[&String],
 ) -> Result<(Vec<(String, ResolvedPackage)>, Vec<ScriptJob>, usize)> {
-    let resolver = PackageResolver::new(installed, cache)?;
+    let resolver = PackageResolver::new(installed, cache)?.with_version(s.opts.version.as_deref());
     let mut packages = Vec::new();
     let mut scripts: Vec<ScriptJob> = Vec::new();
     let mut failures = 0;
@@ -987,6 +1083,12 @@ fn resolve_inputs(
             Err(e) if e.is::<FetchFailed>() => {
                 // GitHub was asked, so there is no name to look up: report the real cause
                 eprintln!("{} {}: {:#}", "Error".red().bold(), original_name, e);
+                if let (Some(_), PackageInput::DirectUrl(url)) = (&s.opts.version, &input) {
+                    if is_not_found(&e) {
+                        let listed = print_versions(&GitHubProvider::new()?, original_name, url);
+                        listed.unwrap_or_else(|e| log::warn!("{e:#}"));
+                    }
+                }
                 failures += 1;
             }
             Err(_) => match resolve_script(installed, cache, original_name) {
@@ -1088,6 +1190,13 @@ fn resolve_target_and_platform(
         s.opts.update_mode,
         |v| github.fetch_package(repo, v, Some((&resolved.package).into())),
     );
+    let target = match target {
+        Ok(target) => target,
+        Err(e) => {
+            report_version_error(github, &original_name, repo, &e);
+            return None;
+        }
+    };
     let version = target.version;
     let status = target.status;
     resolved.package = target.package;
@@ -1393,7 +1502,7 @@ struct PreparedBinaries<'a> {
     selected_indices: Vec<usize>,
 }
 
-/// Validate release status, locate platform binaries, and prompt for user selection
+/// Report the release status, locate platform binaries, and prompt for user selection
 fn prepare_plan_binaries<'a>(
     s: &Session,
     installed: &crate::core::InstalledSet,
@@ -1408,11 +1517,6 @@ fn prepare_plan_binaries<'a>(
     // The release was chosen during planning; report how it was obtained
     let pkg_to_install = &item.resolved.package;
     let using_fallback = match &item.status {
-        TargetStatus::Failed(e) => {
-            println!("  {} {}", "✗".red(), e);
-            report.fail(pkg_name.to_string());
-            return None;
-        }
         TargetStatus::Cached => {
             println!(
                 "  {} Using cached download links (GitHub API unavailable)",

@@ -40,8 +40,6 @@ pub enum TargetStatus {
     Fresh,
     /// The GitHub API failed; installing from the cached (bucket) download links
     Cached,
-    /// No usable release: the error to report at install time
-    Failed(String),
 }
 
 /// The release chosen for one resolved package
@@ -60,7 +58,7 @@ fn version_or_unknown(pkg: &Package) -> String {
 /// GitHub API (`None` = latest).
 ///
 /// - `custom_version`: fetch that release; if the API fails, derive its URLs from the
-///   cached ones; if that is impossible, or the release does not exist, the target is `Failed`.
+///   cached ones; if that is impossible, or the release does not exist, that is an error.
 /// - Update mode on a bucket package, or a direct repo URL: the cached data was just
 ///   refreshed, so no API call.
 /// - Otherwise: the latest release, falling back to the cached links.
@@ -70,48 +68,39 @@ pub fn target_package(
     custom_version: Option<&str>,
     update_mode: bool,
     fetch: impl Fn(Option<&str>) -> Result<Package>,
-) -> Target {
+) -> Result<Target> {
     if let Some(custom) = custom_version {
         let version = custom.trim_start_matches('v').to_string();
-        return match fetch(Some(custom)) {
-            Ok(package) => Target {
-                package,
-                version,
-                status: TargetStatus::Fresh,
-            },
+        let package = match fetch(Some(custom)) {
+            Ok(package) => package,
             Err(e) => {
                 let derived = derive_versioned_package(cached, custom)
                     .filter(|_| !crate::utils::http::is_not_found(&e));
-                match derived {
-                    Some(package) => {
-                        log::warn!("{e:#}; trying links made from the known release");
-                        Target {
-                            package,
-                            version,
-                            status: TargetStatus::Fresh,
-                        }
-                    }
-                    None => Target {
-                        package: cached.clone(),
-                        version,
-                        status: TargetStatus::Failed(format!("{e:#}")),
-                    },
-                }
+                let Some(package) = derived else {
+                    return Err(e);
+                };
+                log::warn!("{e:#}; trying links made from the known release");
+                package
             }
         };
+        return Ok(Target {
+            package,
+            version,
+            status: TargetStatus::Fresh,
+        });
     }
 
     let trusted = matches!(source, PackageSource::DirectRepo { .. })
         || (update_mode && matches!(source, PackageSource::Bucket { .. }));
     if trusted {
-        return Target {
+        return Ok(Target {
             package: cached.clone(),
             version: version_or_unknown(cached),
             status: TargetStatus::Fresh,
-        };
+        });
     }
 
-    match fetch(None) {
+    Ok(match fetch(None) {
         Ok(package) => Target {
             version: version_or_unknown(&package),
             package,
@@ -129,7 +118,7 @@ pub fn target_package(
                 status: TargetStatus::Cached,
             }
         }
-    }
+    })
 }
 
 /// Narrow a platform's binaries to the ones this install applies to.
@@ -1076,7 +1065,8 @@ mod tests {
         let t = target_package(&cached, &bucket(), None, false, |v| {
             assert_eq!(v, None);
             Ok(cached_pkg("2.0.0", "u", "a"))
-        });
+        })
+        .unwrap();
         assert_eq!(
             (t.version.as_str(), t.status),
             ("2.0.0", TargetStatus::Fresh)
@@ -1086,7 +1076,7 @@ mod tests {
     #[test]
     fn target_falls_back_to_cache_when_api_fails() {
         let cached = cached_pkg("1.0.0", "u", "a");
-        let t = target_package(&cached, &bucket(), None, false, |_| anyhow::bail!("rate"));
+        let t = target_package(&cached, &bucket(), None, false, |_| anyhow::bail!("rate")).unwrap();
         assert_eq!(
             (t.version.as_str(), t.status),
             ("1.0.0", TargetStatus::Cached)
@@ -1096,7 +1086,7 @@ mod tests {
     #[test]
     fn target_update_mode_bucket_skips_api() {
         let cached = cached_pkg("1.0.0", "u", "a");
-        let t = target_package(&cached, &bucket(), None, true, |_| panic!("no API call"));
+        let t = target_package(&cached, &bucket(), None, true, |_| panic!("no API call")).unwrap();
         assert_eq!(t.version, "1.0.0");
     }
 
@@ -1106,7 +1096,8 @@ mod tests {
         let t = target_package(&cached, &bucket(), Some("v1.1.0"), false, |v| {
             assert_eq!(v, Some("v1.1.0"));
             anyhow::bail!("down")
-        });
+        })
+        .unwrap();
         assert_eq!(t.version, "1.1.0");
         assert_eq!(
             t.package.platforms["linux-armv7"][0].url,
@@ -1117,7 +1108,7 @@ mod tests {
         let t = target_package(&unusable, &bucket(), Some("1.1.0"), false, |_| {
             anyhow::bail!("down")
         });
-        assert_eq!(t.status, TargetStatus::Failed("down".to_string()));
+        assert_eq!(t.unwrap_err().to_string(), "down");
     }
 
     #[test]

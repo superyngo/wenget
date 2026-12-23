@@ -53,9 +53,9 @@ pub enum Commands {
         #[arg(short = 'p', long = "platform")]
         platform: Option<String>,
 
-        /// Specify version to install (e.g., v1.0.0, 1.0.0)
+        /// Specify version to install (e.g., v1.0.0, 1.0.0); without a value, list the versions
         #[arg(short = 'v', long = "ver")]
-        pkg_version: Option<String>,
+        pkg_version: Option<Option<String>>,
 
         /// Specify variant to install (e.g., baseline, profile)
         #[arg(long = "variant")]

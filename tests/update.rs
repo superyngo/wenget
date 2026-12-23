@@ -692,6 +692,72 @@ fn a_version_is_not_found_only_on_404() {
     assert!(!text.contains("Version '9.9.9' not found"), "{text}");
 }
 
+/// PL-13: `-v` without a value, or with one that does not exist, lists what can be installed
+#[test]
+fn versions_are_listed_for_a_missing_or_unknown_one() {
+    const LIST: &str = "/api/repos/fx/demo/releases?per_page=30&page=1";
+    let sb = Sandbox::with_demo_installed();
+    let latest = "/api/repos/fx/demo/releases/latest";
+    let one: serde_json::Value =
+        serde_json::from_slice(&sb.fx.routes.lock().unwrap()[latest].1).unwrap();
+    let release = |tag: &str, prerelease: bool| {
+        let mut r = one.clone();
+        r["tag_name"] = tag.into();
+        r["prerelease"] = prerelease.into();
+        r
+    };
+    let mut list = vec![release("v3.0.0-rc", true), release("v2.9.9", false)];
+    list[1]["assets"] = serde_json::json!([]);
+    list.extend((0..12).map(|n| release(&format!("demo-v2.{n}.0"), false)));
+    sb.fx.set(LIST, 200, serde_json::json!(list).to_string());
+
+    for name in ["demo", FX, "de*"] {
+        let text = sb.ok(&["add", name, "-v"]);
+        assert_eq!(text.matches("\n  demo-v2.").count(), 10, "{text}");
+        assert!(!text.contains("-rc") && !text.contains("2.9.9"), "{text}");
+        assert!(!text.contains("Installing"), "{text}");
+    }
+
+    // The other packages of the command are still installed
+    let entry = sb.fx.release("b", "v1.0.0");
+    let other = serde_json::from_value::<serde_json::Map<_, _>>(entry).unwrap();
+    let mut other = serde_json::Value::Object(other);
+    other["name"] = "other".into();
+    let bucket = sb.fx.bucket("b", &[other]);
+    sb.ok(&["bucket", "add", "b", &bucket]);
+    let body = sb.fx.routes.lock().unwrap()["/api/repos/b/demo/releases/latest"].clone();
+    let tag = "/api/repos/b/demo/releases/tags/v1.0.0";
+    sb.fx.set(tag, body.0, body.1);
+    let (ok, text) = sb.run(&["add", "-y", "demo", "other", "-v", "1.0.0"]);
+    assert!(!ok && text.contains("Version '1.0.0' not found"), "{text}");
+    assert!(text.contains("  demo-v2.0.0"), "{text}");
+    assert!(!text.contains("fx/demo/releases/download"), "{text}");
+    assert!(!text.contains("up to date"), "{text}");
+    assert!(sb.root().join("apps/other").exists(), "{text}");
+
+    // Only prereleases: GitHub has no latest release, and the listed one is installable by URL
+    sb.ok(&["del", "-y", "demo"]);
+    let rc = release("v3.0.0-rc", true);
+    sb.fx.set(LIST, 200, serde_json::json!([rc]).to_string());
+    sb.fx.set(latest, 404, "none");
+    let info = serde_json::json!({ "name": "demo", "html_url": FX });
+    sb.fx.set("/api/repos/fx/demo", 200, info.to_string());
+    let (ok, text) = sb.run(&["add", "-y", FX, "-v", "9.9.9"]);
+    assert!(!ok && text.contains("  v3.0.0-rc"), "{text}");
+    let tag = "/api/repos/fx/demo/releases/tags/v3.0.0-rc";
+    sb.fx.set(tag, 200, rc.to_string());
+    sb.ok(&["add", "-y", FX, "-v", "v3.0.0-rc"]);
+    assert_eq!(sb.version(), "3.0.0-rc");
+
+    // A refusal is not an empty list
+    sb.fx.set(LIST, 403, "limited");
+    let (ok, text) = sb.run(&["add", "demo", "-v"]);
+    assert!(!ok && text.contains("HTTP 403"), "{text}");
+
+    let text = sb.ok(&["add", "-v", "demo"]);
+    assert!(text.contains("wenget add demo -v"), "{text}");
+}
+
 /// PL-9: a tag prefix is hidden, but kept in the record because `add -v` needs the full tag
 #[test]
 fn tag_prefix_is_hidden_from_displayed_versions() {

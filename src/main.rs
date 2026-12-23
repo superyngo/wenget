@@ -44,6 +44,12 @@ fn main() {
 
         Commands::Add {
             names,
+            pkg_version: Some(None),
+            ..
+        } => commands::add::list_versions(names),
+
+        Commands::Add {
+            names,
             yes,
             script_name,
             platform,
@@ -57,7 +63,7 @@ fn main() {
                 yes,
                 script_name,
                 platform,
-                version: pkg_version,
+                version: pkg_version.flatten(),
                 variant_filter: variant,
                 no_suffix,
                 skip_checksum,

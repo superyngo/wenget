@@ -111,6 +111,53 @@ impl GitHubProvider {
         Err(e.context(format!("Version '{tag}' not found for {owner}/{repo}")))
     }
 
+    /// The latest version tags of a repository that have something to install, newest first.
+    ///
+    /// Prereleases are given only when there is no stable release among the ones looked at.
+    pub fn fetch_version_tags(&self, repo_url: &str) -> Result<Vec<String>> {
+        // One release can list hundreds of assets, so pages are small and few
+        const PER_PAGE: usize = 30;
+        const MAX_PAGES: usize = 3;
+        const MAX_TAGS: usize = 10;
+
+        let (owner, repo) = Self::parse_github_url(repo_url)
+            .ok_or_else(|| anyhow::anyhow!("Invalid GitHub URL: {}", repo_url))?;
+        let (mut stable, mut prereleases) = (Vec::new(), Vec::new());
+        for page in 1..=MAX_PAGES {
+            let url = format!(
+                "{}/repos/{owner}/{repo}/releases?per_page={PER_PAGE}&page={page}",
+                api_base()
+            );
+            let releases: Vec<GitHubRelease> = self
+                .http
+                .get_json(&url)
+                .with_context(|| format!("Failed to list the versions of {owner}/{repo}"))?;
+            let is_last = releases.len() < PER_PAGE;
+            for release in releases {
+                if release.draft || Self::extract_platform_binaries(&release.assets).is_empty() {
+                    continue;
+                }
+                let tags = if release.prerelease {
+                    &mut prereleases
+                } else {
+                    &mut stable
+                };
+                tags.push(release.tag_name);
+            }
+            if is_last || stable.len() >= MAX_TAGS {
+                break;
+            }
+        }
+
+        let mut tags = if stable.is_empty() {
+            prereleases
+        } else {
+            stable
+        };
+        tags.truncate(MAX_TAGS);
+        Ok(tags)
+    }
+
     /// Get repository information
     pub fn fetch_repo_info(&self, owner: &str, repo: &str) -> Result<GitHubRepo> {
         let url = format!("{}/repos/{}/{}", api_base(), owner, repo);
@@ -264,6 +311,10 @@ pub struct GitHubRelease {
     pub tag_name: String,
     /// Release assets (downloadable files)
     pub assets: Vec<GitHubAsset>,
+    #[serde(default)]
+    pub prerelease: bool,
+    #[serde(default)]
+    pub draft: bool,
 }
 
 /// GitHub release asset (downloadable file)

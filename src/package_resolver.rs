@@ -8,6 +8,7 @@
 use crate::core::cache::ManifestCache;
 use crate::core::manifest::{InstalledSet, Package, PackageSource};
 use crate::providers::GitHubProvider;
+use crate::utils::http::is_not_found;
 use anyhow::{anyhow, Context, Result};
 use std::collections::BTreeSet;
 
@@ -93,6 +94,8 @@ pub struct PackageResolver<'a> {
     installed: &'a InstalledSet,
     cache: &'a ManifestCache,
     github: GitHubProvider,
+    /// The version asked for: a repository may have it without having a latest release
+    version: Option<&'a str>,
 }
 
 impl<'a> PackageResolver<'a> {
@@ -103,7 +106,14 @@ impl<'a> PackageResolver<'a> {
             installed,
             cache,
             github,
+            version: None,
         })
+    }
+
+    /// Resolve for the installation of `version`
+    pub fn with_version(mut self, version: Option<&'a str>) -> Self {
+        self.version = version;
+        self
     }
 
     /// Resolve package(s) from input
@@ -224,6 +234,11 @@ impl<'a> PackageResolver<'a> {
         let package = self
             .github
             .fetch_package(url, None, None)
+            .or_else(|e| match self.version {
+                // GitHub has no "latest" for a repository with only prereleases
+                Some(v) if is_not_found(&e) => self.github.fetch_package(url, Some(v), None),
+                _ => Err(e),
+            })
             .with_context(|| FetchFailed(url.to_string()))?;
 
         let source = PackageSource::DirectRepo {
