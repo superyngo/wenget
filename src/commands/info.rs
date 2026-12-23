@@ -31,7 +31,7 @@ pub fn run(names: Vec<String>) -> Result<()> {
     let cache = config.get_or_rebuild_cache()?;
 
     // Create resolver with shared cache reference
-    let resolver = PackageResolver::new(&config, &cache)?;
+    let resolver = PackageResolver::new(&installed, &cache)?;
 
     let mut total_found = 0;
     let mut missing = Vec::new();
@@ -54,7 +54,13 @@ pub fn run(names: Vec<String>) -> Result<()> {
             }
             Err(_) => {
                 // If not found as package, try as script
-                if let Some(cached_script) = cache.find_script(name) {
+                let bucket = installed
+                    .get_package(name)
+                    .and_then(|p| p.source.bucket_name());
+                if let Some(cached_script) = bucket
+                    .and_then(|b| cache.find_script(name, Some(b)))
+                    .or_else(|| cache.find_script(name, None))
+                {
                     if total_found > 0 {
                         println!();
                         println!("{}", "─".repeat(80));

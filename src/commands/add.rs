@@ -812,7 +812,7 @@ fn install_packages(
         None => config.get_or_rebuild_cache()?,
     };
 
-    let (packages, scripts, mut failures) = resolve_inputs(&session, config, &cache, &names)?;
+    let (packages, scripts, mut failures) = resolve_inputs(&session, installed, &cache, &names)?;
     if packages.is_empty() && scripts.is_empty() {
         println!("{}", "No packages or scripts to install".yellow());
         return Ok(failures);
@@ -895,11 +895,11 @@ fn install_packages(
 #[allow(clippy::type_complexity)]
 fn resolve_inputs(
     s: &Session,
-    config: &Config,
+    installed: &crate::core::InstalledSet,
     cache: &ManifestCache,
     names: &[&String],
 ) -> Result<(Vec<(String, ResolvedPackage)>, Vec<ScriptJob>, usize)> {
-    let resolver = PackageResolver::new(config, cache)?;
+    let resolver = PackageResolver::new(installed, cache)?;
     let mut packages = Vec::new();
     let mut scripts: Vec<ScriptJob> = Vec::new();
     let mut failures = 0;
@@ -970,7 +970,7 @@ fn resolve_inputs(
                 eprintln!("{} {}: {:#}", "Error".red().bold(), original_name, e);
                 failures += 1;
             }
-            Err(_) => match resolve_script(cache, original_name) {
+            Err(_) => match resolve_script(installed, cache, original_name) {
                 Some(job) => scripts.push(job),
                 None => failures += 1,
             },
@@ -981,8 +981,19 @@ fn resolve_inputs(
 }
 
 /// Look `name` up as a bucket script, printing why when it cannot be installed here
-fn resolve_script(cache: &ManifestCache, name: &str) -> Option<ScriptJob> {
-    let Some(cached_script) = cache.find_script(name) else {
+fn resolve_script(
+    installed: &crate::core::InstalledSet,
+    cache: &ManifestCache,
+    name: &str,
+) -> Option<ScriptJob> {
+    // An installed script stays with its bucket while that still lists it
+    let bucket = installed
+        .get_package(name)
+        .and_then(|p| p.source.bucket_name());
+    let found = bucket
+        .and_then(|b| cache.find_script(name, Some(b)))
+        .or_else(|| cache.find_script(name, None));
+    let Some(cached_script) = found else {
         let base = name.split("::").next().unwrap_or(name);
         let suggestions = crate::core::fuzzy::suggest(
             base,

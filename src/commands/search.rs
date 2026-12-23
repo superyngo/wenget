@@ -31,8 +31,8 @@ fn score_matches<'a>(
 
     // Score packages
     let mut matching_packages: Vec<_> = cache
-        .packages
-        .values()
+        .unique_packages()
+        .into_iter()
         .filter_map(|cached_pkg| {
             let pkg = &cached_pkg.package;
             let score = best_score(&pkg.name, &pkg.description, &pkg.repo)?;
@@ -51,8 +51,8 @@ fn score_matches<'a>(
 
     // Score scripts
     let mut matching_scripts: Vec<_> = cache
-        .scripts
-        .values()
+        .unique_scripts()
+        .into_iter()
         .filter_map(|cached_script| {
             let script = &cached_script.script;
             let score = best_score(&script.name, &script.description, &script.repo)?;

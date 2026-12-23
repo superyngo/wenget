@@ -151,11 +151,13 @@ impl Config {
         use std::time::Duration;
 
         let bucket_config = self.get_or_create_buckets()?;
-        let enabled_buckets: Vec<Bucket> = bucket_config
+        let mut enabled_buckets: Vec<Bucket> = bucket_config
             .enabled_buckets()
             .into_iter()
             .cloned()
             .collect();
+        // Highest priority first, then the order they were added
+        enabled_buckets.sort_by_key(|b| std::cmp::Reverse(b.priority));
 
         if enabled_buckets.is_empty() {
             let cache = ManifestCache::new();

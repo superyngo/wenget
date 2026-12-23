@@ -100,10 +100,9 @@ fn resolve_all_targets(
     installed: &crate::core::InstalledSet,
     github: &GitHubProvider,
     cache: &mut crate::core::cache::ManifestCache,
-    yes: bool,
 ) -> Result<Option<Vec<String>>> {
     // List upgradeable packages (also syncs latest package info into the cache)
-    let (upgradeable, unchecked) = find_upgradeable(installed, github, cache, yes)?;
+    let (upgradeable, unchecked) = find_upgradeable(installed, github, cache);
 
     if !unchecked.is_empty() {
         let msg = format!(
@@ -184,12 +183,12 @@ fn filter_up_to_date_targets(
     expanded: Vec<String>,
 ) -> Vec<String> {
     let mut filtered = Vec::new();
-    let cache_by_name = cache.packages_by_name();
     for key in expanded {
         if let Some(inst_pkg) = installed.get_package(&key) {
             match &inst_pkg.source {
-                PackageSource::Bucket { .. } => {
-                    if let Some(cached_pkg) = cache_by_name.get(inst_pkg.repo_name.as_str()) {
+                PackageSource::Bucket { name: bucket } => {
+                    if let Some(cached_pkg) = cache.find_package(&inst_pkg.repo_name, Some(bucket))
+                    {
                         if let Some(cache_version) = &cached_pkg.package.version {
                             if is_newer_version(&inst_pkg.version, cache_version) {
                                 filtered.push(key);
@@ -205,12 +204,14 @@ fn filter_up_to_date_targets(
                             filtered.push(key);
                         }
                     } else {
-                        filtered.push(key);
+                        warn_not_in_bucket(&key, bucket);
                     }
                 }
-                PackageSource::Script { origin, .. } => {
-                    if origin.starts_with("bucket:") {
-                        if let Some(cached_script) = cache.find_script(&inst_pkg.repo_name) {
+                PackageSource::Script { .. } => {
+                    if let Some(bucket) = inst_pkg.source.bucket_name() {
+                        if let Some(cached_script) =
+                            cache.find_script(&inst_pkg.repo_name, Some(bucket))
+                        {
                             if let Some((_, platform_info)) =
                                 crate::installer::script::installable_script(&cached_script.script)
                             {
@@ -231,14 +232,17 @@ fn filter_up_to_date_targets(
                                 filtered.push(key);
                             }
                         } else {
-                            filtered.push(key);
+                            warn_not_in_bucket(&key, bucket);
                         }
                     } else {
-                        filtered.push(key);
+                        print_no_update_source(&key);
                     }
                 }
-                _ => {
-                    // For direct repo, we let add::run handle it/check live
+                PackageSource::DirectRepo { .. } if inst_pkg.source.github_url().is_none() => {
+                    print_no_update_source(&key);
+                }
+                PackageSource::DirectRepo { .. } => {
+                    // Checked live against its own repo by the add step
                     filtered.push(key);
                 }
             }
@@ -247,6 +251,24 @@ fn filter_up_to_date_targets(
         }
     }
     filtered
+}
+
+/// Say why an installed package that its bucket does not list is left alone
+fn warn_not_in_bucket(name: &str, bucket: &str) {
+    eprintln!(
+        "{} {} not found in bucket '{}', skipping update check",
+        "Warning:".yellow(),
+        name,
+        bucket
+    );
+}
+
+/// Say why a named package that came from a local file or plain URL is left alone
+fn print_no_update_source(name: &str) {
+    println!(
+        "  • {} was installed from a file or URL without releases, so it cannot be updated",
+        name.bright_white()
+    );
 }
 
 /// Upgrade installed packages
@@ -294,7 +316,7 @@ pub fn run(
     // Determine which packages to upgrade
     let update_all = names.is_empty() || (names.len() == 1 && names[0] == "all");
     let to_upgrade: Vec<String> = if update_all {
-        match resolve_all_targets(&installed, &github, &mut cache, yes)? {
+        match resolve_all_targets(&installed, &github, &mut cache)? {
             Some(targets) => targets,
             None => return Ok(()),
         }
@@ -357,7 +379,6 @@ fn prepare_upgrade_jobs(
     upgradeable: &mut Vec<(String, String, String)>,
     unchecked: &mut Vec<String>,
 ) -> (Vec<FetchJob>, HashMap<String, JobMeta>) {
-    let cache_by_name = cache.packages_by_name();
     let mut jobs: Vec<FetchJob> = Vec::new();
     let mut job_meta: HashMap<String, JobMeta> = HashMap::new();
     for (repo_name, variants) in grouped {
@@ -367,7 +388,7 @@ fn prepare_upgrade_jobs(
         let (repo_url, meta) = match &inst_pkg.source {
             PackageSource::Bucket { name: bucket_name } => {
                 // Get package info from cache for bucket packages
-                let found = cache_by_name.get(repo_name.as_str());
+                let found = cache.find_package(&repo_name, Some(bucket_name));
 
                 if let Some(cached_pkg) = found {
                     (
@@ -375,16 +396,16 @@ fn prepare_upgrade_jobs(
                         RepoMeta::from(&cached_pkg.package),
                     )
                 } else {
-                    eprintln!(
-                        "{} Package {} not found in bucket {} cache, skipping update check",
-                        "Warning:".yellow(),
-                        repo_name,
-                        bucket_name
-                    );
+                    warn_not_in_bucket(&repo_name, bucket_name);
                     unchecked.push(repo_name.clone());
                     pb.inc(1);
                     continue;
                 }
+            }
+            PackageSource::DirectRepo { .. } if inst_pkg.source.github_url().is_none() => {
+                log::debug!("Skipping '{}' - no update source", repo_name);
+                pb.inc(1);
+                continue;
             }
             PackageSource::DirectRepo { url } => {
                 // Use the stored repo URL directly; only the version of the result is used
@@ -398,19 +419,19 @@ fn prepare_upgrade_jobs(
                     },
                 )
             }
-            PackageSource::Script { origin, .. } => {
+            PackageSource::Script { .. } => {
                 // Check if this is a bucket-sourced script
-                if !origin.starts_with("bucket:") {
+                let Some(bucket) = inst_pkg.source.bucket_name() else {
                     log::debug!(
                         "Skipping non-bucket script '{}' - no update source",
                         repo_name
                     );
                     pb.inc(1);
                     continue;
-                }
+                };
 
                 // Look up the script in the refreshed cache
-                let cached_script = cache.find_script(&repo_name);
+                let cached_script = cache.find_script(&repo_name, Some(bucket));
                 if cached_script.is_none() {
                     log::debug!("Script '{}' not found in cache, skipping update", repo_name);
                     pb.inc(1);
@@ -456,15 +477,17 @@ fn prepare_upgrade_jobs(
 }
 
 /// Handle cache fallback when GitHub API fetch fails for a package in Phase 3.
+///
+/// Only the package's own bucket entry can stand in; a direct-URL install has none.
 fn handle_fetch_failure(
     repo_name: &str,
+    source: &PackageSource,
     inst_version: &str,
     cache: &crate::core::cache::ManifestCache,
-    yes: bool,
     upgradeable: &mut Vec<(String, String, String)>,
     unchecked: &mut Vec<String>,
     e: &anyhow::Error,
-) -> Result<()> {
+) {
     // API failed - try to use cache version as fallback
     log::debug!(
         "GitHub API failed for {}: {}. Trying cache fallback...",
@@ -472,36 +495,12 @@ fn handle_fetch_failure(
         e
     );
 
-    // Find package in cache by repo_name.
-    // A linear scan is acceptable here: this branch only runs on API
-    // failure (rare), and `cache` may have been mutated by prior Ok
-    // results in this loop, so a pre-built name index would be stale.
-    if let Some(cached_pkg) = cache
-        .packages
-        .values()
-        .find(|p| p.package.name == repo_name)
-    {
+    let cached_pkg = source
+        .bucket_name()
+        .and_then(|bucket| cache.find_package(repo_name, Some(bucket)));
+    if let Some(cached_pkg) = cached_pkg {
         if let Some(cache_version) = &cached_pkg.package.version {
-            let should_upgrade = if inst_version == "local" {
-                if yes {
-                    true
-                } else {
-                    eprintln!(
-                        "{} {} is locally installed, cache has version {} available",
-                        "Info:".cyan(),
-                        repo_name,
-                        cache_version
-                    );
-                    crate::utils::prompt::confirm(&format!(
-                        "  Overwrite local {} with cached version {}?",
-                        repo_name, cache_version
-                    ))?
-                }
-            } else {
-                is_newer_version(inst_version, cache_version)
-            };
-
-            if should_upgrade {
+            if is_newer_version(inst_version, cache_version) {
                 eprintln!(
                     "{} Using cached version for {}: {} (API unavailable)",
                     "Info:".cyan(),
@@ -528,14 +527,12 @@ fn handle_fetch_failure(
             "Warning:".yellow(),
             repo_name
         );
-        // Version "local" is a direct-URL or local-file install with no update source, so
-        // failing to check it is expected and must not fail the whole update
+        // Version "local" is a single file downloaded by URL, which may have no release to
+        // check, so failing to check it must not fail the whole update
         if inst_version != "local" {
             unchecked.push(repo_name.to_string());
         }
     }
-
-    Ok(())
 }
 
 /// Phase 3: Apply parallel fetch results, mutate the cache, and record upgradeable packages.
@@ -543,10 +540,9 @@ fn apply_fetch_results(
     results: Vec<FetchResult>,
     job_meta: &HashMap<String, JobMeta>,
     cache: &mut crate::core::cache::ManifestCache,
-    yes: bool,
     upgradeable: &mut Vec<(String, String, String)>,
     unchecked: &mut Vec<String>,
-) -> Result<()> {
+) {
     for (repo_name, result) in results {
         let (source, inst_version) = match job_meta.get(&repo_name) {
             Some(meta) => meta.clone(),
@@ -574,18 +570,16 @@ fn apply_fetch_results(
             Err(e) => {
                 handle_fetch_failure(
                     &repo_name,
+                    &source,
                     &inst_version,
                     cache,
-                    yes,
                     upgradeable,
                     unchecked,
                     &e,
-                )?;
+                );
             }
         }
     }
-
-    Ok(())
 }
 
 /// `(name, installed version, latest version)`
@@ -596,8 +590,7 @@ fn find_upgradeable(
     installed: &crate::core::InstalledSet,
     github: &GitHubProvider,
     cache: &mut crate::core::cache::ManifestCache,
-    yes: bool,
-) -> Result<(Vec<Upgrade>, Vec<String>)> {
+) -> (Vec<Upgrade>, Vec<String>) {
     let mut upgradeable = Vec::new();
     let mut unchecked = Vec::new();
 
@@ -623,19 +616,12 @@ fn find_upgradeable(
 
     // Phase 3 (sequential): apply results — mutate the cache and resolve any prompts on the
     // main thread, where it is safe to do so.
-    apply_fetch_results(
-        results,
-        &job_meta,
-        cache,
-        yes,
-        &mut upgradeable,
-        &mut unchecked,
-    )?;
+    apply_fetch_results(results, &job_meta, cache, &mut upgradeable, &mut unchecked);
 
     pb.finish();
     println!();
 
-    Ok((upgradeable, unchecked))
+    (upgradeable, unchecked)
 }
 
 /// Sync the latest package info for the given installed keys into the cache.
@@ -653,19 +639,15 @@ fn sync_bucket_packages_to_cache(
     let mut jobs: Vec<(String, String, RepoMeta)> = Vec::new();
     let mut source_map: HashMap<String, PackageSource> = HashMap::new();
 
-    // Name-keyed index of the cache so per-key lookups are O(1) instead of
-    // an O(keys × cache) linear scan.
-    let cache_by_name = cache.packages_by_name();
-
     for key in keys {
         let inst_pkg = match installed.get_package(key) {
             Some(p) => p,
             None => continue,
         };
 
-        if !matches!(inst_pkg.source, PackageSource::Bucket { .. }) {
+        let PackageSource::Bucket { name: bucket } = &inst_pkg.source else {
             continue;
-        }
+        };
 
         // Refresh each repo only once even if multiple variants are listed.
         if !synced.insert(inst_pkg.repo_name.clone()) {
@@ -673,7 +655,7 @@ fn sync_bucket_packages_to_cache(
         }
 
         // Look up the repo URL from the cached bucket entry.
-        let cached = match cache_by_name.get(inst_pkg.repo_name.as_str()) {
+        let cached = match cache.find_package(&inst_pkg.repo_name, Some(bucket)) {
             Some(cached) => cached,
             None => continue,
         };

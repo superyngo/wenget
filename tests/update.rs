@@ -326,6 +326,8 @@ fn update_falls_back_to_bucket_when_api_fails() {
     assert_eq!(sb.run_demo(), "demo-1.1.0");
 }
 
+const FX: &str = "https://github.com/fx/demo";
+
 /// CM-4
 #[test]
 fn update_sees_new_release_behind_a_prefixed_tag() {
@@ -337,4 +339,102 @@ fn update_sees_new_release_behind_a_prefixed_tag() {
     sb.fx.release("fx", "demo-2.0.0");
     let text = sb.ok(&["update", "-y"]);
     assert_eq!(sb.version(), "demo-2.0.0", "{text}");
+}
+
+/// CM-1
+#[test]
+fn update_keeps_a_direct_url_install_on_its_own_repo() {
+    let sb = Sandbox::new();
+    sb.fx.release("fx", "v1.0.0");
+    sb.ok(&["add", "-y", FX]);
+    let bucket = sb.fx.bucket("other", &[sb.fx.release("other", "v0.5.0")]);
+    sb.ok(&["bucket", "add", "other", &bucket]);
+
+    for (version, args) in [
+        ("2.0.0", &["update", "-y"][..]),
+        ("3.0.0", &["update", "-y", "demo"][..]),
+    ] {
+        sb.fx.release("fx", &format!("v{version}"));
+        let text = sb.ok(args);
+        assert_eq!(sb.version(), version, "{text}");
+        assert_eq!(sb.record()["source"]["url"], FX);
+        #[cfg(unix)]
+        assert_eq!(sb.run_demo(), format!("demo-fx-v{version}"));
+    }
+
+    // With its own repo unreachable, the bucket's package is still no substitute
+    sb.fx.set("/api/repos/fx/demo/releases/latest", 404, "");
+    let bucket = sb.fx.bucket("other", &[sb.fx.release("other", "v9.0.0")]);
+    assert!(!bucket.is_empty());
+    sb.run(&["update", "-y"]);
+    assert_eq!(sb.version(), "3.0.0");
+}
+
+/// CM-1: files and scripts have no release to follow, so a namesake package never replaces them
+#[test]
+fn update_leaves_file_and_script_installs_of_the_same_name_alone() {
+    let sb = Sandbox::new();
+    let bucket = sb.fx.bucket("other", &[sb.fx.release("other", "v9.0.0")]);
+    let archive = sb.dir.path().join("demo.tar.gz");
+    fs::write(&archive, demo_archive("mine")).unwrap();
+    sb.ok(&["add", "-y", archive.to_str().unwrap()]);
+    sb.ok(&["bucket", "add", "other", &bucket]);
+
+    for args in [&["update", "-y"][..], &["update", "-y", "demo"][..]] {
+        let text = sb.ok(args);
+        assert_eq!(sb.version(), "local", "{text}");
+    }
+    sb.ok(&["del", "-y", "demo"]);
+
+    // A bucket script stays a script, also when a new version of it appears
+    if cfg!(windows) {
+        return; // the fixture script needs sh
+    }
+    let publish = |file: &str| {
+        sb.fx.set(&format!("/{file}"), 200, "#!/bin/sh\necho hi\n");
+        let script = serde_json::json!({ "packages": [], "scripts": [{
+            "name": "demo", "description": "d", "repo": "https://github.com/s/demo",
+            "platforms": { "bash": { "url": format!("{}/{file}", sb.fx.base) } }
+        }]});
+        sb.fx.set("/s.json", 200, script.to_string());
+    };
+    publish("demo.sh");
+    sb.ok(&["bucket", "del", "other"]);
+    sb.ok(&["bucket", "add", "s", &format!("{}/s.json", sb.fx.base)]);
+    sb.ok(&["add", "-y", "demo"]);
+    sb.ok(&["bucket", "add", "other", &bucket]);
+    publish("demo2.sh");
+    let text = sb.ok(&["update", "-y", "demo"]);
+    let url = sb.record()["download_url"].to_string();
+    assert!(url.contains("demo2.sh"), "{url}: {text}");
+}
+
+/// CM-9
+#[test]
+fn name_in_two_buckets_installs_once_from_the_first() {
+    let sb = Sandbox::new();
+    // `z` lists the same repo as `a` as well, so neither may hide the other
+    let fx = sb.fx.release("fx", "v2.0.0");
+    let a = sb.fx.bucket("a", std::slice::from_ref(&fx));
+    let b = sb.fx.bucket("b", &[sb.fx.release("other", "v5.0.0")]);
+    let z = sb.fx.bucket("z", &[fx]);
+    for (name, url) in [("a", &a), ("b", &b), ("z", &z)] {
+        sb.ok(&["bucket", "add", name, url]);
+    }
+
+    for input in ["demo", "de*"] {
+        let text = sb.ok(&["add", "-y", input]);
+        assert!(!text.contains("2 package(s)"), "{text}");
+        assert_eq!(sb.version(), "2.0.0", "{text}");
+        assert_eq!(sb.record()["source"]["name"], "a");
+        sb.ok(&["del", "-y", "demo"]);
+    }
+
+    // Updates stay with the bucket it came from, even when another lists a newer one
+    sb.ok(&["add", "-y", "demo"]);
+    sb.fx.release("other", "v6.0.0");
+    sb.fx.release("fx", "v2.1.0");
+    sb.ok(&["update", "-y"]);
+    assert_eq!(sb.version(), "2.1.0");
+    assert_eq!(sb.record()["source"]["name"], "a");
 }

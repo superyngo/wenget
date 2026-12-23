@@ -188,8 +188,8 @@ fn list_all_packages(config: &Config) -> Result<()> {
 
     // Filter packages that support current platform
     let mut packages: Vec<_> = cache
-        .packages
-        .values()
+        .unique_packages()
+        .into_iter()
         .map(|cp| &cp.package)
         .filter(|pkg| {
             platform_ids
@@ -200,8 +200,8 @@ fn list_all_packages(config: &Config) -> Result<()> {
 
     // Filter scripts that are compatible with current OS
     let mut scripts: Vec<_> = cache
-        .scripts
-        .values()
+        .unique_scripts()
+        .into_iter()
         .map(|cs| &cs.script)
         .filter(|script| script.is_compatible_with_current_platform())
         .collect();

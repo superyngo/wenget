@@ -8,7 +8,7 @@ use crate::core::manifest::{Package, PackageSource, ScriptItem, SourceManifest};
 use anyhow::{Context, Result};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::PathBuf;
 
@@ -41,6 +41,10 @@ pub struct CachedSourceInfo {
     #[serde(flatten)]
     pub source: PackageSource,
 
+    /// Position among the configured buckets; the lowest wins when a name is in several
+    #[serde(default)]
+    pub rank: usize,
+
     /// Number of packages from this source
     pub package_count: usize,
 
@@ -69,12 +73,17 @@ pub struct ManifestCache {
     /// Source information
     pub sources: HashMap<String, CachedSourceInfo>,
 
-    /// Cached packages (key: repo URL)
+    /// Cached packages (key: `entry_key` of bucket and repo URL)
     pub packages: HashMap<String, CachedPackage>,
 
-    /// Cached scripts (key: script name)
+    /// Cached scripts (key: `entry_key` of bucket and script name)
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
     pub scripts: HashMap<String, CachedScript>,
+}
+
+/// Map key of a cache entry: the same repo or script may be listed by several buckets
+fn entry_key(source: &PackageSource, id: &str) -> String {
+    format!("{}|{}", source.bucket_name().unwrap_or_default(), id)
 }
 
 fn default_ttl() -> i64 {
@@ -111,7 +120,16 @@ impl ManifestCache {
 
         // Try to parse JSON
         match try_parse_json::<Self>(&content, path) {
-            Ok(cache) => Ok(cache),
+            Ok(mut cache) => {
+                // Caches written by older versions use the bare repo URL or script name as key
+                cache.packages = (cache.packages.into_values())
+                    .map(|c| (entry_key(&c.source, &c.package.repo), c))
+                    .collect();
+                cache.scripts = (cache.scripts.into_values())
+                    .map(|c| (entry_key(&c.source, &c.script.name), c))
+                    .collect();
+                Ok(cache)
+            }
             Err(parse_error) => {
                 log::warn!("Failed to parse manifest-cache.json: {}", parse_error);
 
@@ -158,34 +176,61 @@ impl ManifestCache {
 
     /// Add a package to cache
     pub fn add_package(&mut self, package: Package, source: PackageSource) {
-        let repo = package.repo.clone();
-        self.packages
-            .insert(repo, CachedPackage { package, source });
+        let key = entry_key(&source, &package.repo);
+        self.packages.insert(key, CachedPackage { package, source });
     }
 
     /// Add a script to cache
     pub fn add_script(&mut self, script: ScriptItem, source: PackageSource) {
-        let name = script.name.clone();
-        self.scripts.insert(name, CachedScript { script, source });
+        let key = entry_key(&source, &script.name);
+        self.scripts.insert(key, CachedScript { script, source });
     }
 
-    /// Build a name → cached package index for bulk name-based lookups.
-    ///
-    /// The `packages` map is keyed by repo URL, but update/check flows look
-    /// packages up by name. Building this index once turns repeated O(n×m)
-    /// linear scans into O(n + m). When duplicate names exist across buckets,
-    /// the first one encountered wins (matching `find_package` semantics).
-    pub fn packages_by_name(&self) -> HashMap<&str, &CachedPackage> {
-        let mut index = HashMap::with_capacity(self.packages.len());
-        for cp in self.packages.values() {
-            index.entry(cp.package.name.as_str()).or_insert(cp);
-        }
-        index
+    /// Find a package by exact name, in `bucket` only when given, else in the bucket that
+    /// comes first
+    pub fn find_package(&self, name: &str, bucket: Option<&str>) -> Option<&CachedPackage> {
+        self.packages
+            .values()
+            .filter(|c| c.package.name == name)
+            .filter(|c| bucket.is_none() || c.source.bucket_name() == bucket)
+            .min_by_key(|c| self.precedence(&c.source, &c.package.repo))
     }
 
-    /// Find a script by name
-    pub fn find_script(&self, name: &str) -> Option<&CachedScript> {
-        self.scripts.get(name)
+    /// Find a script by name, with the same bucket rules as `find_package`
+    pub fn find_script(&self, name: &str, bucket: Option<&str>) -> Option<&CachedScript> {
+        self.scripts
+            .values()
+            .filter(|c| c.script.name == name)
+            .filter(|c| bucket.is_none() || c.source.bucket_name() == bucket)
+            .min_by_key(|c| self.precedence(&c.source, &c.script.name))
+    }
+
+    /// Packages for listings: a repo listed by several buckets appears once
+    pub fn unique_packages(&self) -> Vec<&CachedPackage> {
+        let mut packages: Vec<_> = self.packages.values().collect();
+        packages.sort_by_key(|c| self.precedence(&c.source, &c.package.repo));
+        let mut seen = HashSet::new();
+        packages.retain(|c| seen.insert(c.package.repo.as_str()));
+        packages
+    }
+
+    /// Scripts for listings: a name listed by several buckets appears once
+    pub fn unique_scripts(&self) -> Vec<&CachedScript> {
+        let mut scripts: Vec<_> = self.scripts.values().collect();
+        scripts.sort_by_key(|c| self.precedence(&c.source, &c.script.name));
+        let mut seen = HashSet::new();
+        scripts.retain(|c| seen.insert(c.script.name.as_str()));
+        scripts
+    }
+
+    /// Sort key putting the first configured bucket first; bucket name and `id` break ties
+    fn precedence<'a>(&self, source: &'a PackageSource, id: &'a str) -> (usize, &'a str, &'a str) {
+        let bucket = source.bucket_name().unwrap_or_default();
+        let rank = self
+            .sources
+            .get(&format!("bucket:{bucket}"))
+            .map_or(usize::MAX, |info| info.rank);
+        (rank, bucket, id)
     }
 }
 
@@ -195,7 +240,7 @@ impl Default for ManifestCache {
     }
 }
 
-/// Build a cache from per-bucket fetch results
+/// Build a cache from per-bucket fetch results, given in order of precedence
 ///
 /// A bucket whose fetch failed keeps its packages, scripts and source entry from `previous`
 /// (the last good copy) instead of vanishing, and the new cache is marked expired so the next
@@ -208,7 +253,7 @@ pub fn build_cache_from_results(
     cache.last_updated = Utc::now();
     let mut any_failed = false;
 
-    for (bucket, result) in buckets_with_results {
+    for (rank, (bucket, result)) in buckets_with_results.into_iter().enumerate() {
         let source_key = format!("bucket:{}", bucket.name);
         let now = Utc::now();
 
@@ -242,6 +287,7 @@ pub fn build_cache_from_results(
                         source: PackageSource::Bucket {
                             name: bucket.name.clone(),
                         },
+                        rank,
                         package_count: total_count,
                         last_fetched: Some(now),
                         url: Some(bucket.url.clone()),
@@ -252,7 +298,7 @@ pub fn build_cache_from_results(
                 log::warn!("Failed to fetch bucket '{}': {}", bucket.name, e);
                 any_failed = true;
                 if let Some(prev) = previous {
-                    carry_over_bucket(&mut cache, prev, &bucket.name, &source_key);
+                    carry_over_bucket(&mut cache, prev, &bucket.name, &source_key, rank);
                 }
             }
         }
@@ -265,7 +311,13 @@ pub fn build_cache_from_results(
 }
 
 /// Copy one bucket's entries from `prev` into `cache`
-fn carry_over_bucket(cache: &mut ManifestCache, prev: &ManifestCache, name: &str, key: &str) {
+fn carry_over_bucket(
+    cache: &mut ManifestCache,
+    prev: &ManifestCache,
+    name: &str,
+    key: &str,
+    rank: usize,
+) {
     let source = PackageSource::Bucket {
         name: name.to_string(),
     };
@@ -280,7 +332,11 @@ fn carry_over_bucket(cache: &mut ManifestCache, prev: &ManifestCache, name: &str
         }
     }
     if let Some(info) = prev.sources.get(key) {
-        cache.sources.insert(key.to_string(), info.clone());
+        let info = CachedSourceInfo {
+            rank,
+            ..info.clone()
+        };
+        cache.sources.insert(key.to_string(), info);
     }
 }
 
@@ -317,8 +373,7 @@ mod tests {
         cache.add_package(package.clone(), source.clone());
         assert_eq!(cache.packages.len(), 1);
 
-        let index = cache.packages_by_name();
-        let cached = index["test"];
+        let cached = cache.find_package("test", None).unwrap();
         assert_eq!(cached.package.name, "test");
         assert_eq!(cached.source, source);
     }
@@ -372,12 +427,11 @@ mod tests {
             ],
             Some(&good),
         );
-        let names = next.packages_by_name();
         assert!(
-            names.contains_key("x"),
+            next.find_package("x", Some("a")).is_some(),
             "failed bucket a keeps its last good copy"
         );
-        assert!(names.contains_key("z"));
+        assert!(next.find_package("z", None).is_some());
         assert!(next.sources.contains_key("bucket:a"));
         assert!(
             !next.is_valid(),
@@ -389,5 +443,48 @@ mod tests {
     fn failed_bucket_without_previous_is_empty() {
         let next = build_cache_from_results(vec![(bucket("a"), Err(anyhow::anyhow!("503")))], None);
         assert!(next.packages.is_empty());
+    }
+
+    #[test]
+    fn first_bucket_wins_unless_one_is_named() {
+        let named = |version: &str| {
+            let mut m = manifest(&["x"]);
+            m.packages[0].version = Some(version.to_string());
+            m
+        };
+        let cache = build_cache_from_results(
+            vec![
+                (bucket("zeta"), Ok(named("1"))),
+                (bucket("alpha"), Ok(named("2"))),
+            ],
+            None,
+        );
+        let version = |b| {
+            let found = cache.find_package("x", b)?;
+            found.package.version.as_deref()
+        };
+        assert_eq!(version(None), Some("1"));
+        assert_eq!(version(Some("alpha")), Some("2"));
+        assert_eq!(version(Some("gone")), None);
+        assert_eq!(cache.unique_packages().len(), 1);
+    }
+
+    #[test]
+    fn cache_keyed_by_repo_from_an_older_version_still_loads() {
+        let mut cache = build_cache_from_results(vec![(bucket("a"), Ok(manifest(&["x"])))], None);
+        let entry = cache.packages.drain().next().unwrap().1;
+        let (package, source) = (entry.package.clone(), entry.source.clone());
+        cache.packages.insert(package.repo.clone(), entry);
+        let mut json = serde_json::to_value(&cache).unwrap();
+        let info = json["sources"]["bucket:a"].as_object_mut().unwrap();
+        info.remove("rank").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("cache.json");
+        fs::write(&path, json.to_string()).unwrap();
+
+        let mut loaded = ManifestCache::load(&path).unwrap();
+        assert!(loaded.find_package("x", Some("a")).is_some());
+        loaded.add_package(package, source);
+        assert_eq!(loaded.packages.len(), 1, "refreshed in place");
     }
 }

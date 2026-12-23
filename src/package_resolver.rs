@@ -6,10 +6,10 @@
 //! - Determining the bucket source of cached packages
 
 use crate::core::cache::ManifestCache;
-use crate::core::manifest::{Package, PackageSource};
-use crate::core::Config;
+use crate::core::manifest::{InstalledSet, Package, PackageSource};
 use crate::providers::GitHubProvider;
 use anyhow::{anyhow, Context, Result};
+use std::collections::BTreeSet;
 
 /// Represents the type of package input
 #[derive(Debug, Clone)]
@@ -80,17 +80,17 @@ impl ResolvedPackage {
 
 /// Package resolver for fetching package information
 pub struct PackageResolver<'a> {
-    config: &'a Config,
+    installed: &'a InstalledSet,
     cache: &'a ManifestCache,
     github: GitHubProvider,
 }
 
 impl<'a> PackageResolver<'a> {
     /// Create a new package resolver with pre-loaded cache
-    pub fn new(config: &'a Config, cache: &'a ManifestCache) -> Result<Self> {
+    pub fn new(installed: &'a InstalledSet, cache: &'a ManifestCache) -> Result<Self> {
         let github = GitHubProvider::new()?;
         Ok(Self {
-            config,
+            installed,
             cache,
             github,
         })
@@ -112,7 +112,6 @@ impl<'a> PackageResolver<'a> {
     }
 
     /// Resolve package from cache (supports glob patterns)
-    /// Falls back to checking installed packages if not found in cache
     fn resolve_from_cache(&self, name: &str) -> Result<Vec<ResolvedPackage>> {
         // Handle repo::variant format - extract base name for cache lookup
         let base_name = if let Some(pos) = name.find("::") {
@@ -121,42 +120,22 @@ impl<'a> PackageResolver<'a> {
             name
         };
 
-        // Filter packages by name pattern
-        let matches: Vec<_> = if is_glob(base_name) {
-            // Glob pattern matching
-            self.cache
+        if is_glob(base_name) {
+            let names: BTreeSet<&str> = self
+                .cache
                 .packages
                 .values()
-                .filter(|cached| glob_match(&cached.package.name, base_name))
-                .collect()
-        } else {
-            // Exact name matching
-            self.cache
-                .packages
-                .values()
-                .filter(|cached| cached.package.name == base_name)
-                .collect()
-        };
-
-        if !matches.is_empty() {
-            // Found in cache - return these matches
-            return Ok(matches
-                .into_iter()
-                .map(|cached| ResolvedPackage::new(cached.package.clone(), cached.source.clone()))
-                .collect());
-        }
-
-        // Not found in cache - check if it's an installed package from direct URL
-        // Note: Only check for exact name match, not glob patterns
-        if !is_glob(name) {
-            let installed = self.config.load_installed()?;
-            if let Some(inst_pkg) = installed.get_package(name) {
-                // Check if it's a DirectRepo source
-                if let PackageSource::DirectRepo { url } = &inst_pkg.source {
-                    // Fetch the package info from the URL
-                    return self.resolve_from_url(url).map(|pkg| vec![pkg]);
-                }
+                .map(|cached| cached.package.name.as_str())
+                .filter(|n| glob_match(n, base_name))
+                .collect();
+            if !names.is_empty() {
+                let found = names
+                    .into_iter()
+                    .filter_map(|n| self.resolve_name(n, n).transpose());
+                return found.collect();
             }
+        } else if let Some(found) = self.resolve_name(name, base_name)? {
+            return Ok(vec![found]);
         }
 
         // Provide more detailed error message
@@ -204,6 +183,30 @@ impl<'a> PackageResolver<'a> {
                 ))
             }
         }
+    }
+
+    /// Resolve one exact name (`key` is the full `repo::variant`, `name` its repo part)
+    ///
+    /// An installed package stays with its source: its own GitHub repo, or its own bucket.
+    /// Everything else comes from the first configured bucket that has the name.
+    fn resolve_name(&self, key: &str, name: &str) -> Result<Option<ResolvedPackage>> {
+        let installed = self
+            .installed
+            .get_package(key)
+            .or_else(|| Some(self.installed.find_by_repo(name).first()?.1));
+        if let Some(url) = installed.and_then(|p| p.source.github_url()) {
+            return self.resolve_from_url(url).map(Some);
+        }
+
+        let own_bucket = installed.and_then(|p| p.source.bucket_name());
+        let is_script = installed.is_some_and(|p| matches!(p.source, PackageSource::Script { .. }));
+        if is_script && own_bucket.is_some() && self.cache.find_script(name, own_bucket).is_some() {
+            return Ok(None); // left to the caller's script lookup
+        }
+        let cached = own_bucket
+            .and_then(|b| self.cache.find_package(name, Some(b)))
+            .or_else(|| self.cache.find_package(name, None));
+        Ok(cached.map(|c| ResolvedPackage::new(c.package.clone(), c.source.clone())))
     }
 
     /// Resolve package from GitHub URL

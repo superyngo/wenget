@@ -295,6 +295,26 @@ pub enum PackageSource {
     },
 }
 
+impl PackageSource {
+    /// The bucket this came from, for packages and bucket scripts (`bucket:NAME`)
+    pub fn bucket_name(&self) -> Option<&str> {
+        match self {
+            Self::Bucket { name } => Some(name),
+            Self::Script { origin, .. } => origin.strip_prefix("bucket:"),
+            Self::DirectRepo { .. } => None,
+        }
+    }
+
+    /// The GitHub repository of a direct-URL install; None for local files and other hosts,
+    /// which have nowhere to look for updates
+    pub fn github_url(&self) -> Option<&str> {
+        match self {
+            Self::DirectRepo { url } if url.starts_with("https://github.com/") => Some(url),
+            _ => None,
+        }
+    }
+}
+
 /// Highest package-record schema version this build understands.
 ///
 /// A record above this version is skipped on load, never rewritten: a downgrade
