@@ -306,8 +306,8 @@ lists every bucket it could not fetch and exits with an error.
 
 When `wenget update` could not check a package because its source did not answer, it names the
 package. It exits with an error if nothing else needed updating, and otherwise updates the rest and
-exits normally with a warning. A package that is no longer in its bucket, or whose bucket was
-removed, stays installed and only gives a warning.
+exits normally with a warning. A package that is no longer in its bucket, whose bucket was
+removed, or whose variant is no longer published stays installed and only gives a warning.
 
 A package is only updated from where it was installed: its own bucket, or its own GitHub repository
 when it was added by URL. When several buckets list the same name, `wenget add` uses the one that was

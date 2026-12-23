@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(update): an installed variant that is no longer published only gives a warning, with the command to remove it, instead of failing every `update`
 - fix(bucket): `bucket create` writes entries in a fixed order and keeps the timestamp when nothing changed, so a regenerated manifest only shows real changes (audit CM-15)
 - fix(platform,add): on glibc Linux `add codex` offers codex itself instead of a side tool, and an existing wrong install is corrected by its next update (audit PL-1)
 - fix(platform): programs with `src` or `source` in their name, such as `src-cli`, can be installed (audit PL-6)

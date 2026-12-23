@@ -1437,6 +1437,9 @@ fn prepare_plan_binaries<'a>(
     if filtered_binaries.is_empty() {
         if let Some(filter) = effective_variant_filter {
             print_missing_variant(binaries, pkg_name, filter, update_mode, yes);
+            if update_mode {
+                return None; // stays installed, like a package dropped from its bucket
+            }
         }
         report.fail(pkg_name.to_string());
         return None;
@@ -1566,10 +1569,12 @@ fn print_missing_variant(
         print_available_variants(binaries, pkg_name);
     } else if yes {
         println!(
-            "  {} Variant '{}' no longer available for {}, skipping",
+            "  {} Variant '{}' no longer available for {}, skipping (remove it with 'wenget del {}::{}')",
             "⚠".yellow(),
             filter,
-            pkg_name
+            pkg_name,
+            pkg_name,
+            filter
         );
     } else {
         println!(

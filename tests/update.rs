@@ -637,4 +637,16 @@ fn main_build_and_variants_install_from_their_own_libc() {
     let text = sb.ok(&["update", "-y"]);
     assert_eq!(record("demo"), ("2.0.0".into(), main), "{text}");
     assert_eq!(record("demo-lint"), ("2.0.0".into(), lint), "{text}");
+
+    // A variant that is gone stays installed and does not fail the update
+    let path = "/api/repos/fx/demo/releases/latest";
+    release("v3.0.0");
+    let body = sb.fx.routes.lock().unwrap()[path].1.clone();
+    let mut json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    json["assets"].as_array_mut().unwrap().remove(0);
+    sb.fx.set(path, 200, json.to_string());
+    let text = sb.ok(&["update", "-y"]);
+    assert!(text.contains("wenget del demo::lint"), "{text}");
+    assert_eq!(record("demo").0, "3.0.0", "{text}");
+    assert_eq!(record("demo-lint").0, "2.0.0", "{text}");
 }
