@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 and 1 done; phase 2 next
+Status: In progress — approved 2026-12-23, phases 0 to 2 done; phase 3 next
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -82,6 +82,13 @@ found on the way are open as LA-1 and LA-2 in [BACKLOG.md](BACKLOG.md).
    - `bucket refresh` marks stale buckets instead of printing ✓.
    - Only the failed bucket is retried (decision B).
    - README describes the result. Re-run the DL-2 reproduction so that fix does not regress.
+
+Outcome (2026-12-23): all eight reproduced through the real binary in `tests/update.rs`, then fixed;
+DL-2 reproduction still errors as intended. Beyond the plan's wording: `update -y` also replaced
+local-file installs with a bucket package of the same name, so files without a GitHub source are now
+skipped; cache entries are keyed per bucket, because two buckets listing one repo hid each other;
+bucket `priority`, when set by hand, goes before the configured order. `bucket refresh` still exits 0
+when a bucket failed. Related gaps are open as LA-3 and LA-4 in [BACKLOG.md](BACKLOG.md).
 
 ## Phase 3: install the right asset
 

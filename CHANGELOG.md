@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- docs: close phase 2 of the audit fixes (CM-1, CM-4, CM-5, CM-6, CM-9, CM-11, CM-12, CM-13) in `BACKLOG.md`, open LA-3 and LA-4
 - fix(update,bucket): `update` no longer fails forever after a bucket or package is removed; `bucket refresh` reports buckets it could not fetch; an unreachable bucket no longer makes every command refetch all buckets, it is retried on its own after an hour (audit CM-6, CM-11, CM-12, CM-13)
 - fix(update): `update <name>` no longer installs an older release over a newer direct-URL install (audit CM-5)
 - fix(update,add): an installed package is only updated from where it came from, so a bucket package of the same name no longer replaces or downgrades it; a name listed by several buckets installs once, from the first one (audit CM-1, CM-9)
