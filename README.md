@@ -123,7 +123,7 @@ wenget del ripgrep
   - `--variant <name>` - Install a specific variant (e.g., `--variant baseline`)
   - `--no-suffix` - Don't append variant suffix to command name
   - `--skip-checksum` - Install unverified when the checksum lookup fails on the network (a mismatch still aborts)
-  - `-y, --yes` - Skip confirmation prompts
+  - `-y, --yes` - Skip confirmation prompts. When a release has several variants, only the main one is installed; name the others to get them (e.g. `codex::app-server`)
 - `wenget info <name|url>...` (alias: `i`) - Show package information from buckets or GitHub repository
 - `wenget del <name>...` (aliases: `remove`, `rm`, `uninstall`) - Uninstall packages
   - `-f, --force` - Allow deleting the `wenget` package itself (refused otherwise); does not skip the confirmation prompt

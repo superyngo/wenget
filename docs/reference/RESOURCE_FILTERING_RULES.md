@@ -170,7 +170,7 @@ and extraction, `add` and `update` run these three steps in order:
 3. **Platform package selection (`select_packages_for_platform`, `src/commands/add.rs`)**:
    - **One candidate**: selected automatically.
    - **Several candidates**:
-     - With `--yes` / `-y`: in update mode (meaning the asset template match failed and the release layout may have changed), print a warning and pick the first binary as a best effort; outside update mode (first install), select all of them.
+     - With `--yes` / `-y`: in update mode (meaning the asset template match failed and the release layout may have changed), print a warning and pick the first binary as a best effort; outside update mode (first install), select the package's own build (the candidate without a variant name) and print how many variants were skipped; when there is none, the package is a set of separate tools (e.g. `regclient`), so select all of them.
      - Without `--yes`: list every candidate's name and size in a `ui.multi_select` menu for the user to choose.
 
 ---

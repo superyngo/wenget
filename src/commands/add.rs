@@ -677,7 +677,7 @@ fn dedupe_same_variant(
 ///
 /// If only one binary: auto-select.
 /// In update mode with multiple binaries (asset-name matching failed): pick first with warning.
-/// In add mode with --yes: select all.
+/// In add mode with --yes: select the package's own build, or all when there is none.
 /// Otherwise: show MultiSelect dialog.
 fn select_packages_for_platform(
     pkg_name: &str,
@@ -704,7 +704,23 @@ fn select_packages_for_platform(
             );
             return Ok(vec![0]);
         }
-        // Add mode with --yes: select all
+        // Add mode with --yes: the package's own build, when it has one
+        let variant = |b: &crate::core::manifest::PlatformBinary| {
+            crate::core::manifest::extract_variant_from_asset(&b.asset_name, pkg_name)
+        };
+        if let Some(main) = binaries.iter().position(|b| variant(b).is_none()) {
+            let example = binaries.iter().find_map(variant).unwrap_or_default();
+            println!(
+                "  {} Skipping {} other variant(s) of {}; name one to install it, e.g. {}::{}",
+                "ℹ".cyan(),
+                binaries.len() - 1,
+                pkg_name,
+                pkg_name,
+                example
+            );
+            return Ok(vec![main]);
+        }
+        // No own build: the package is a set of separate tools
         println!(
             "  {} Found {} packages for {}, selecting all (--yes)",
             "ℹ".cyan(),
@@ -1802,6 +1818,33 @@ mod tests {
             "bun",
         );
         assert_eq!(kept.len(), 2);
+    }
+
+    #[test]
+    fn yes_selects_the_own_build_or_all_separate_tools() {
+        let bins = |names: &[&str]| -> Vec<crate::core::manifest::PlatformBinary> {
+            names
+                .iter()
+                .map(|a| crate::core::manifest::PlatformBinary {
+                    url: format!("https://example.com/{a}"),
+                    size: 1,
+                    checksum: None,
+                    asset_name: a.to_string(),
+                })
+                .collect()
+        };
+        let ui = crate::utils::prompt::TerminalUi; // `--yes` never prompts
+        let select = |pkg, b: &[_]| select_packages_for_platform(pkg, b, true, false, &ui).unwrap();
+
+        let codex = bins(&[
+            "bwrap-aarch64-unknown-linux-musl.tar.gz",
+            "codex-aarch64-unknown-linux-musl.tar.gz",
+            "codex-symbols-aarch64-unknown-linux-musl.tar.gz",
+        ]);
+        assert_eq!(select("codex", &codex), [1]);
+
+        let regclient = bins(&["regbot-linux-arm64", "regctl-linux-arm64"]);
+        assert_eq!(select("regclient", &regclient), [0, 1]);
     }
 
     #[test]
