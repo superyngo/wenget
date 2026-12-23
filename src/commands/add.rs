@@ -771,8 +771,10 @@ impl Session<'_> {
         pkg: &crate::core::Package,
     ) -> Vec<crate::core::platform::PlatformMatch> {
         match self.platform_override {
-            Some(o) => Platform::match_override(o, &pkg.platforms),
-            None => self.current_platform.find_best_match(&pkg.platforms),
+            Some(o) => Platform::match_override(o, &pkg.name, &pkg.platforms),
+            None => self
+                .current_platform
+                .find_best_match(&pkg.name, &pkg.platforms),
         }
     }
 
@@ -1046,7 +1048,8 @@ fn resolve_script(
 struct PlanCandidate {
     original_name: String,
     resolved: ResolvedPackage,
-    platform_match: crate::core::platform::PlatformMatch,
+    /// Usable platforms, best first; never empty
+    platform_matches: Vec<crate::core::platform::PlatformMatch>,
     version: String,
     status: TargetStatus,
 }
@@ -1085,15 +1088,43 @@ fn resolve_target_and_platform(
         );
         return None;
     }
-    let platform_match = matches[0].clone();
 
     Some(PlanCandidate {
         original_name,
         resolved,
-        platform_match,
+        platform_matches: matches,
         version,
         status,
     })
+}
+
+/// The best platform, or for a named or installed variant the best one that has it: a side tool
+/// may be built for one libc only
+fn platform_with_variant(
+    s: &Session,
+    package: &crate::core::Package,
+    matches: &[crate::core::platform::PlatformMatch],
+    input: &str,
+    installed: Option<&crate::core::InstalledPackage>,
+) -> crate::core::platform::PlatformMatch {
+    let installed = installed.filter(|_| s.opts.update_mode);
+    let variant = input
+        .split("::")
+        .nth(1)
+        .or(s.opts.variant_filter.as_deref())
+        .or_else(|| installed?.variant.as_deref());
+    let stored_asset = installed.map(|p| p.asset_name.as_str());
+    let has_variant = |m: &&crate::core::platform::PlatformMatch| {
+        package.platforms.get(&m.platform_id).is_some_and(|b| {
+            variant.is_some()
+                && !filter_binaries(b, &package.name, stored_asset, variant).is_empty()
+        })
+    };
+    matches
+        .iter()
+        .find(has_variant)
+        .unwrap_or(&matches[0])
+        .clone()
 }
 
 /// Print only the binary URL(s) matching the previously installed asset (update-mode preview)
@@ -1127,6 +1158,17 @@ fn print_upgrade_urls(
     }
 }
 
+/// The installed key an input stands for, with its variant if one is named
+fn planned_key(s: &Session, input: &str, pkg_name: &str) -> String {
+    if input.contains("::") {
+        input.to_string()
+    } else if let Some(filter) = s.opts.variant_filter.as_deref() {
+        crate::core::manifest::generate_installed_key(pkg_name, Some(filter))
+    } else {
+        pkg_name.to_string()
+    }
+}
+
 /// Classify a resolved package candidate into new install, reinstall, upgrade, or skipped
 fn classify_package_plan(
     s: &Session,
@@ -1138,19 +1180,20 @@ fn classify_package_plan(
     let PlanCandidate {
         original_name,
         resolved,
-        platform_match,
+        platform_matches,
         version,
         status,
     } = candidate;
 
     let pkg_name = resolved.package.name.clone();
-    let check_name = if original_name.contains("::") {
-        original_name.clone()
-    } else if let Some(filter) = s.opts.variant_filter.as_deref() {
-        crate::core::manifest::generate_installed_key(&pkg_name, Some(filter))
-    } else {
-        pkg_name.clone()
-    };
+    let check_name = planned_key(s, &original_name, &pkg_name);
+    let platform_match = platform_with_variant(
+        s,
+        &resolved.package,
+        &platform_matches,
+        &original_name,
+        installed.get_package(&check_name),
+    );
 
     if let Some(inst_pkg) = installed.get_package(&check_name) {
         if inst_pkg.version == version {

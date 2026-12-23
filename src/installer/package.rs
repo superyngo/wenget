@@ -129,7 +129,8 @@ pub fn target_package(
 ///
 /// In update mode the previously installed asset name (`stored_asset`) is matched as
 /// a version-free template first; this survives stale or misdetected variant names.
-/// Then the named `variant` filter applies; with neither, every binary is kept.
+/// Then the named `variant` filter applies. With neither, an update keeps to the package's main
+/// build if there is one, and an install gets every binary.
 pub fn filter_binaries(
     binaries: &[PlatformBinary],
     pkg_name: &str,
@@ -156,7 +157,15 @@ pub fn filter_binaries(
             })
             .cloned()
             .collect(),
-        None => binaries.to_vec(),
+        None => {
+            let is_main = |b: &&PlatformBinary| {
+                crate::core::manifest::extract_variant_from_asset(&b.asset_name, pkg_name).is_none()
+            };
+            if stored_asset.is_some() && binaries.iter().any(|b| is_main(&b)) {
+                return binaries.iter().filter(is_main).cloned().collect();
+            }
+            binaries.to_vec()
+        }
     }
 }
 

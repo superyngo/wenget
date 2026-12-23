@@ -118,7 +118,7 @@ otherwise Glibc):
 
 ### 2.2 Matching flow (`Platform::find_best_match`)
 
-1. **Phase 1, exact match**: libc and compiler variants (`-gnu` / `-musl` / `-msvc`) are all handled here. `Platform::possible_identifiers` produces exact identifiers in order based on the runtime libc (score `1000 - priority index`, i.e. 1000, 999, 998), each checked against the platform map.
+1. **Phase 1, exact match**: libc and compiler variants (`-gnu` / `-musl` / `-msvc`) are all handled here. `Platform::possible_identifiers` produces exact identifiers in order based on the runtime libc (score `1000 - priority index`, i.e. 1000, 999, 998), each checked against the platform map. An identifier holding the package's **main build** (an asset for which `extract_variant_from_asset` finds no variant) gets +100, so a side tool built for the preferred libc never wins over the program itself; without any main build the libc order decides.
 2. **Phase 2, compatible fallback** (only when Phase 1 finds nothing; produced by `Platform::fallback_identifiers`):
 
 | Current platform | Fallback targets | Type | Score | Needs user confirmation |
@@ -140,11 +140,19 @@ score, highest first.
 
 ### 2.3 User override (`Platform::match_override`, the `-p/--platform` flag or the `preferred_platform` setting)
 
-1. Override string **exactly equals** a platform map key → used directly (score 1000).
+1. Override string **exactly equals** a platform map key → used directly (score 1000), unless it names no libc, holds no main build, and another libc of that platform does; then step 2 applies.
 2. Otherwise parsed loosely with `ParsedAsset::from_filename` (accepts Rust target triples such as `aarch64-unknown-linux-musl` and loose forms such as `windows-x64`):
    - Both OS and arch parsed → go through `find_best_match`
    - Only OS → fill in the arch with `Os::default_arch` (fails for FreeBSD, which has no default)
 3. If the override names a compiler/libc (e.g. musl) and that variant exists → **moved to first place** (score 2000).
+
+---
+
+### 2.4 Named and installed variants (`platform_with_variant`, `src/commands/add.rs`)
+
+For `name::variant`, `--variant`, or the update of an installed variant, the best platform that
+**has** that variant is used instead of the best one overall. An update of a package without a
+variant whose previous asset is gone moves to the main build (`filter_binaries`).
 
 ---
 

@@ -671,6 +671,13 @@ impl ParsedAsset {
     }
 }
 
+/// Whether `binaries` include the package's own build rather than only its variants
+fn has_main_build(pkg_name: &str, binaries: &[crate::core::manifest::PlatformBinary]) -> bool {
+    binaries.iter().any(|b| {
+        crate::core::manifest::extract_variant_from_asset(&b.asset_name, pkg_name).is_none()
+    })
+}
+
 /// Platform information
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Platform {
@@ -759,8 +766,12 @@ impl Platform {
     ///
     /// Note: Works with Vec<PlatformBinary> - checks if platform key exists,
     /// regardless of how many binaries are available for that platform.
+    ///
+    /// Among the exact matches, one holding the package's main build beats one that only holds
+    /// side tools (`codex-npm-linux-x64`), whatever the libc.
     pub fn find_best_match(
         &self,
+        pkg_name: &str,
         available_platforms: &HashMap<String, Vec<crate::core::manifest::PlatformBinary>>,
     ) -> Vec<PlatformMatch> {
         let mut matches = Vec::new();
@@ -768,11 +779,16 @@ impl Platform {
         // Phase 1: Try exact matches (same OS + arch)
         let exact_ids = self.possible_identifiers();
         for (priority, id) in exact_ids.iter().enumerate() {
-            if available_platforms.contains_key(id) {
+            if let Some(binaries) = available_platforms.get(id) {
+                let main = if has_main_build(pkg_name, binaries) {
+                    100
+                } else {
+                    0
+                };
                 matches.push(PlatformMatch {
                     platform_id: id.clone(),
                     fallback_type: None,
-                    score: 1000 - priority, // Higher priority = higher score
+                    score: 1000 + main - priority, // Higher priority = higher score
                 });
             }
         }
@@ -823,15 +839,32 @@ impl Platform {
     /// (e.g. `aarch64-unknown-linux-musl`) or loose forms (e.g. `windows-x64`).
     ///
     /// Resolution order:
-    /// 1. Exact match against an available platform key.
+    /// 1. Exact match against an available platform key, unless the string names no libc and
+    ///    the main build is under another libc of that platform.
     /// 2. Parse os/arch/compiler from the string and use `find_best_match`,
     ///    preferring the requested compiler/libc variant when it is available.
     pub fn match_override(
         override_str: &str,
+        pkg_name: &str,
         available_platforms: &HashMap<String, Vec<crate::core::manifest::PlatformBinary>>,
     ) -> Vec<PlatformMatch> {
+        let parsed = ParsedAsset::from_filename(override_str);
+
         // 1. Direct exact key match (internal identifier form).
-        if available_platforms.contains_key(override_str) {
+        let main_is_elsewhere = |binaries: &[_]| {
+            parsed.compiler.is_none()
+                && !has_main_build(pkg_name, binaries)
+                && [Compiler::Gnu, Compiler::Musl, Compiler::Msvc]
+                    .iter()
+                    .filter_map(|c| {
+                        available_platforms.get(&format!("{override_str}-{}", c.as_str()))
+                    })
+                    .any(|b| has_main_build(pkg_name, b))
+        };
+        if available_platforms
+            .get(override_str)
+            .is_some_and(|binaries| !main_is_elsewhere(binaries))
+        {
             return vec![PlatformMatch {
                 platform_id: override_str.to_string(),
                 fallback_type: None,
@@ -840,7 +873,6 @@ impl Platform {
         }
 
         // 2. Parse a lenient platform string (Rust triples, loose forms, etc.).
-        let parsed = ParsedAsset::from_filename(override_str);
         let (os, arch) = match (parsed.os, parsed.arch) {
             (Some(os), Some(arch)) => (os, arch),
             // Arch missing but OS present: fall back to the OS default arch.
@@ -852,7 +884,7 @@ impl Platform {
         };
 
         let platform = Platform::new(os, arch);
-        let mut matches = platform.find_best_match(available_platforms);
+        let mut matches = platform.find_best_match(pkg_name, available_platforms);
 
         // If a specific compiler/libc was requested (e.g. musl), prefer that
         // variant by boosting it to the front when it is available.
@@ -1609,7 +1641,7 @@ mod tests {
         );
 
         let platform = Platform::new(Os::Linux, Arch::X86_64);
-        let matches = platform.find_best_match(&available);
+        let matches = platform.find_best_match("tool", &available);
 
         assert_eq!(matches.len(), 1);
         assert!(matches[0].fallback_type.is_some());
@@ -1642,7 +1674,7 @@ mod tests {
         );
 
         // Rust target triple with musl should resolve to the musl variant.
-        let matches = Platform::match_override("aarch64-unknown-linux-musl", &available);
+        let matches = Platform::match_override("aarch64-unknown-linux-musl", "tool", &available);
         assert!(!matches.is_empty());
         assert_eq!(matches[0].platform_id, "linux-aarch64-musl");
     }
@@ -1662,7 +1694,7 @@ mod tests {
             }],
         );
 
-        let matches = Platform::match_override("linux-aarch64-musl", &available);
+        let matches = Platform::match_override("linux-aarch64-musl", "tool", &available);
         assert_eq!(matches.len(), 1);
         assert!(matches[0].fallback_type.is_none());
         assert_eq!(matches[0].platform_id, "linux-aarch64-musl");
@@ -1685,7 +1717,7 @@ mod tests {
         );
 
         // Requesting musl should still resolve to the available aarch64 build.
-        let matches = Platform::match_override("aarch64-unknown-linux-musl", &available);
+        let matches = Platform::match_override("aarch64-unknown-linux-musl", "tool", &available);
         assert!(!matches.is_empty());
         assert_eq!(matches[0].platform_id, "linux-aarch64");
     }
@@ -1706,7 +1738,7 @@ mod tests {
         );
 
         let platform = Platform::new(Os::MacOS, Arch::Aarch64);
-        let matches = platform.find_best_match(&available);
+        let matches = platform.find_best_match("tool", &available);
 
         assert_eq!(matches.len(), 1);
         assert!(matches[0].fallback_type.is_some());
@@ -1745,7 +1777,7 @@ mod tests {
         );
 
         let platform = Platform::new(Os::Linux, Arch::X86_64);
-        let matches = platform.find_best_match(&available);
+        let matches = platform.find_best_match("tool", &available);
 
         // Should prefer exact match (musl) over fallback (i686)
         assert!(!matches.is_empty());
@@ -2189,7 +2221,7 @@ mod tests {
             HashMap::from([("linux-x86_64".to_string(), list)])
         };
         let arm = Platform::new(Os::Linux, Arch::Aarch64);
-        let m = arm.find_best_match(&available(&["wappman-linux-v1.0.6.tar.gz"]));
+        let m = arm.find_best_match("tool", &available(&["wappman-linux-v1.0.6.tar.gz"]));
         assert_eq!(m.len(), 1);
         assert_eq!(m[0].platform_id, "linux-x86_64");
         assert_eq!(m[0].fallback_type, Some(FallbackType::UnknownArch));
@@ -2199,10 +2231,10 @@ mod tests {
             &["tool-linux-x64.tar.gz"][..],
             &["tool-linux", "t-linux-x64"],
         ] {
-            assert!(arm.find_best_match(&available(assets)).is_empty());
+            assert!(arm.find_best_match("tool", &available(assets)).is_empty());
         }
         let native = Platform::new(Os::Linux, Arch::X86_64);
-        let m = native.find_best_match(&available(&["wappman-linux-v1.0.6.tar.gz"]));
+        let m = native.find_best_match("tool", &available(&["wappman-linux-v1.0.6.tar.gz"]));
         assert_eq!(m[0].fallback_type, None);
     }
 
@@ -2254,6 +2286,62 @@ mod tests {
         ] {
             assert!(platforms_of(name).is_empty(), "{name}");
         }
+    }
+
+    /// PL-1
+    #[test]
+    fn test_main_build_beats_libc_order() {
+        let list = |assets: &[&str]| -> Vec<_> {
+            assets
+                .iter()
+                .map(|a| crate::core::manifest::PlatformBinary {
+                    url: String::new(),
+                    size: 0,
+                    checksum: None,
+                    asset_name: a.to_string(),
+                })
+                .collect()
+        };
+        let mut available = HashMap::from([
+            (
+                "linux-x86_64-gnu".to_string(),
+                list(&["codex-zsh-x86_64-unknown-linux-gnu.tar.gz"]),
+            ),
+            (
+                "linux-x86_64".to_string(),
+                list(&["codex-npm-linux-x64-0.179.0.tgz"]),
+            ),
+            (
+                "linux-x86_64-musl".to_string(),
+                list(&[
+                    "codex-x86_64-unknown-linux-musl.tar.gz",
+                    "codex-exec-x86_64-unknown-linux-musl.tar.gz",
+                ]),
+            ),
+        ]);
+        let linux = Platform::new(Os::Linux, Arch::X86_64);
+        let best = |a: &_| linux.find_best_match("codex", a)[0].platform_id.clone();
+        let picked = |o, a: &_| {
+            Platform::match_override(o, "codex", a)[0]
+                .platform_id
+                .clone()
+        };
+
+        assert_eq!(best(&available), "linux-x86_64-musl");
+        assert_eq!(picked("linux-x86_64", &available), "linux-x86_64-musl");
+        // A libc named explicitly is honored
+        assert_eq!(picked("linux-x86_64-gnu", &available), "linux-x86_64-gnu");
+        assert_eq!(
+            picked("x86_64-unknown-linux-gnu", &available),
+            "linux-x86_64-gnu"
+        );
+
+        // Without a main build anywhere, the libc order decides as before
+        available.remove("linux-x86_64-musl");
+        let ids = linux.possible_identifiers();
+        let first = ids.into_iter().find(|id| available.contains_key(id));
+        assert_eq!(Some(best(&available)), first);
+        assert_eq!(picked("linux-x86_64", &available), "linux-x86_64");
     }
 
     /// Every asset in the latest release of every bucket package (2026-12-23) and the platforms

@@ -560,3 +560,81 @@ fn unreachable_bucket_is_reported_and_retried_alone() {
     let text = sb.ok(&["list", "-a"]);
     assert!(!text.contains("bad"), "recovered: {text}");
 }
+
+/// PL-1: a side tool built for the preferred libc must not win over the program itself, and an
+/// installed variant is still updated from the libc it exists for
+#[cfg(unix)]
+#[test]
+fn main_build_and_variants_install_from_their_own_libc() {
+    let sb = Sandbox::new();
+    let release = |tag: &str| {
+        let assets: Vec<_> = [
+            "demo-lint-x86_64-unknown-linux-gnu.tar.gz",
+            "demo-exec-x86_64-unknown-linux-musl.tar.gz",
+            "demo-x86_64-unknown-linux-musl.tar.gz",
+        ]
+        .iter()
+        .map(|asset| {
+            let path = format!("/dl/{tag}/{asset}");
+            let archive = demo_archive(&format!("{asset}-{tag}"));
+            let size = archive.len();
+            sb.fx.set(&path, 200, archive);
+            let url = format!("{}{path}", sb.fx.base);
+            serde_json::json!({ "name": asset, "browser_download_url": url, "size": size })
+        })
+        .collect();
+        sb.fx.set(
+            "/api/repos/fx/demo/releases/latest",
+            200,
+            serde_json::json!({ "tag_name": tag, "assets": assets }).to_string(),
+        );
+    };
+    let record = |dir: &str| -> (String, String) {
+        let path = sb
+            .root()
+            .join("apps")
+            .join(dir)
+            .join(".wenget/package.json");
+        let json: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let get = |k: &str| json[k].as_str().unwrap().to_string();
+        (get("version"), get("asset_name"))
+    };
+    let (main, lint) = (
+        "demo-x86_64-unknown-linux-musl.tar.gz".to_string(),
+        "demo-lint-x86_64-unknown-linux-gnu.tar.gz".to_string(),
+    );
+    release("v1.0.0");
+    let mut entry = sb.fx.release("fx", "v1.0.0");
+    entry["platforms"] = serde_json::json!({
+        "linux-x86_64-gnu": [{ "url": "http://127.0.0.1:9/a", "size": 1, "asset_name": lint }],
+        "linux-x86_64-musl": [{ "url": "http://127.0.0.1:9/b", "size": 1, "asset_name": main }],
+    });
+    release("v1.0.0");
+    let bucket = sb.fx.bucket("fx", &[entry]);
+    sb.ok(&["bucket", "add", "fx", &bucket]);
+    fs::write(
+        sb.root().join("config.toml"),
+        "preferred_platform = \"linux-x86_64\"\n",
+    )
+    .unwrap();
+
+    let text = sb.ok(&["add", "-y", "demo"]);
+    assert_eq!(record("demo"), ("1.0.0".into(), main.clone()), "{text}");
+    let text = sb.ok(&["add", "-y", "demo::lint"]);
+    assert_eq!(
+        record("demo-lint"),
+        ("1.0.0".into(), lint.clone()),
+        "{text}"
+    );
+
+    // An older wenget installed the side tool as `demo`: the update brings the program itself
+    let path = sb.root().join("apps/demo/.wenget/package.json");
+    let old = fs::read_to_string(&path).unwrap().replace(&main, &lint);
+    fs::write(&path, old).unwrap();
+
+    release("v2.0.0");
+    let text = sb.ok(&["update", "-y"]);
+    assert_eq!(record("demo"), ("2.0.0".into(), main), "{text}");
+    assert_eq!(record("demo-lint"), ("2.0.0".into(), lint), "{text}");
+}

@@ -870,9 +870,9 @@ fn select_self_binary(package: &Package) -> Result<&crate::core::PlatformBinary>
 
     let matches = match preferred.as_deref() {
         Some(pref) if override_matches_host(pref, current_platform) => {
-            let m = Platform::match_override(pref, &package.platforms);
+            let m = Platform::match_override(pref, &package.name, &package.platforms);
             if m.is_empty() {
-                current_platform.find_best_match(&package.platforms)
+                current_platform.find_best_match(&package.name, &package.platforms)
             } else {
                 m
             }
@@ -883,9 +883,9 @@ fn select_self_binary(package: &Package) -> Result<&crate::core::PlatformBinary>
                 "ℹ".cyan(),
                 pref
             );
-            current_platform.find_best_match(&package.platforms)
+            current_platform.find_best_match(&package.name, &package.platforms)
         }
-        None => current_platform.find_best_match(&package.platforms),
+        None => current_platform.find_best_match(&package.name, &package.platforms),
     };
 
     if matches.is_empty() {
