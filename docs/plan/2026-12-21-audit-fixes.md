@@ -172,7 +172,8 @@ Outcome (2026-12-23): fixed.
 - IN-9 and IN-10 can only be proven by a release, so they wait in "Pending verification".
 - LA-5 was added to this phase by the owner. If the `custom_bin_path` line itself is broken, the
   default directory is still used.
-- The Windows check found UN-1 and UN-2 (`del self`), which are open.
+- The Windows check found UN-1 and UN-2 (`del self`). Fixed in 7a72a30 with the owner's approval and checked
+  the same way, against v4.2.1, as an ASCII and a non-ASCII user (run 51224726221).
 
 ## Phase 6: release and regenerate the bucket
 
