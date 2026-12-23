@@ -276,3 +276,22 @@ fn install_refuses_to_replace_a_user_file() {
         .success();
     assert_eq!(fs::read_to_string(&mine).unwrap(), "my program");
 }
+
+/// PL-7: `repair` must not bring back a package the user deleted
+#[test]
+fn deleted_package_is_not_restored_from_leftovers() {
+    let sb = Sandbox::new();
+    let script = sb.script();
+    sb.wenget()
+        .args(["add", "-y", arg(&script)])
+        .assert()
+        .success();
+    let leftover = sb.root().join("apps").join("hello.old-123");
+    fs::create_dir_all(leftover.join(".wenget")).unwrap();
+    fs::copy(sb.record("hello"), leftover.join(".wenget/package.json")).unwrap();
+
+    sb.wenget().args(["del", "-y", "hello"]).assert().success();
+    sb.wenget().args(["repair", "--force"]).assert().success();
+    assert!(!sb.app_dir("hello").exists(), "hello came back");
+    assert!(!leftover.exists());
+}

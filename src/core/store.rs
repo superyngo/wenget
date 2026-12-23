@@ -4,7 +4,7 @@
 //! its **package record**. The set of installed packages is the set of app
 //! directories carrying a readable record; no global index exists (ADR 0001).
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -75,13 +75,28 @@ impl InstalledStore {
 
         for entry in &entries {
             if let ScanEntry::Loaded { key, package, .. } = entry {
-                if set.packages.contains_key(key) {
+                if let Some(other) = set.get_package(key) {
+                    // Its own directory, which updates write to, comes before the newest install
+                    let own_dir = self.paths.app_dir(key);
+                    let rank = |p: &InstalledPackage| {
+                        (Path::new(&p.install_path) == own_dir, p.installed_at)
+                    };
+                    let better = rank(package) > rank(other);
+                    let (used, unused) = if better {
+                        (package, other)
+                    } else {
+                        (other, package)
+                    };
                     log::warn!(
-                        "Two app directories describe package '{}'; keeping the first. \
+                        "Two app directories describe package '{}'; using {}, not {}. \
                          Run `wenget repair` for details.",
-                        key
+                        key,
+                        used.install_path,
+                        unused.install_path
                     );
-                    continue;
+                    if !better {
+                        continue;
+                    }
                 }
                 set.upsert_package(key.clone(), package.clone());
             }
@@ -215,31 +230,8 @@ impl InstalledStore {
 
     /// Classify every entry under `{root}/apps/`
     pub fn scan_app_dirs(&self) -> Result<Vec<ScanEntry>> {
-        let apps_dir = self.paths.apps_dir();
-        if !apps_dir.exists() {
-            return Ok(Vec::new());
-        }
-
         let mut entries = Vec::new();
-        let read_dir = fs::read_dir(&apps_dir)
-            .with_context(|| format!("Failed to read {}", apps_dir.display()))?;
-
-        for dir_entry in read_dir {
-            let dir_entry = match dir_entry {
-                Ok(e) => e,
-                Err(e) => {
-                    log::warn!("Skipping unreadable entry under apps/: {}", e);
-                    continue;
-                }
-            };
-
-            let path = dir_entry.path();
-            if !path.is_dir() {
-                continue;
-            }
-
-            let name = dir_entry.file_name().to_string_lossy().to_string();
-
+        for path in sorted_dirs(&self.paths.apps_dir())? {
             // The staging directory itself is normal furniture; only its
             // contents are residue from an interrupted swap.
             if path == self.paths.staging_dir() {
@@ -253,7 +245,10 @@ impl InstalledStore {
                 continue;
             }
 
-            if name.starts_with('.') || is_old_install_residue(&name) {
+            let hidden = path
+                .file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with('.'));
+            if hidden || retired_from(&path).is_some() {
                 entries.push(ScanEntry::Residue(path));
                 continue;
             }
@@ -348,7 +343,7 @@ impl InstalledStore {
 
     /// Installed keys claimed by more than one app directory in `entries`
     pub fn duplicate_keys(entries: &[ScanEntry]) -> Vec<(String, Vec<PathBuf>)> {
-        let mut by_key: HashMap<String, Vec<PathBuf>> = HashMap::new();
+        let mut by_key: BTreeMap<String, Vec<PathBuf>> = BTreeMap::new();
         for entry in entries {
             if let ScanEntry::Loaded { key, dir, .. } = entry {
                 by_key.entry(key.clone()).or_default().push(dir.clone());
@@ -407,38 +402,30 @@ impl InstalledStore {
             }
         }
 
-        let apps_dir = self.paths.apps_dir();
-        if apps_dir.exists() {
-            for entry in fs::read_dir(&apps_dir)
-                .with_context(|| format!("Failed to read {}", apps_dir.display()))?
-                .filter_map(|e| e.ok())
-            {
-                let name = entry.file_name().to_string_lossy().to_string();
-                if !is_old_install_residue(&name) {
+        let mut retired: BTreeMap<PathBuf, Vec<(u64, PathBuf)>> = BTreeMap::new();
+        for dir in sorted_dirs(&self.paths.apps_dir())? {
+            if let Some((app_dir, stamp)) = retired_from(&dir) {
+                retired.entry(app_dir).or_default().push((stamp, dir));
+            }
+        }
+        for (app_dir, mut copies) in retired {
+            // A kill between the two swap renames leaves only retired copies; put the best one
+            // back: the newest with a readable record
+            if !app_dir.exists() {
+                copies.sort_by_key(|(stamp, dir)| (has_readable_record(dir), *stamp));
+                let Some((_, best)) = copies.pop() else {
                     continue;
+                };
+                if let Err(e) = fs::rename(&best, &app_dir) {
+                    log::warn!("Could not restore {}: {}", best.display(), e);
+                    continue; // these may be the only copies
                 }
-                let path = entry.path();
-                // A kill between the two swap renames leaves only the retired
-                // directory; it is then the sole copy, so put it back.
-                if let Some((base, _)) = name.rsplit_once(".old-") {
-                    let original = apps_dir.join(base);
-                    if !base.is_empty() && !original.exists() {
-                        match fs::rename(&path, &original) {
-                            Ok(()) => {
-                                eprintln!(
-                                    "Restored {} from {}",
-                                    original.display(),
-                                    path.display()
-                                );
-                                continue;
-                            }
-                            Err(e) => log::warn!("Could not restore {}: {}", path.display(), e),
-                        }
-                    }
-                }
-                match fs::remove_dir_all(&path) {
-                    Ok(()) => removed.push(path),
-                    Err(e) => log::warn!("Could not remove {}: {}", path.display(), e),
+                eprintln!("Restored {} from {}", app_dir.display(), best.display());
+            }
+            for (_, dir) in copies {
+                match fs::remove_dir_all(&dir) {
+                    Ok(()) => removed.push(dir),
+                    Err(e) => log::warn!("Could not remove {}: {}", dir.display(), e),
                 }
             }
         }
@@ -447,10 +434,57 @@ impl InstalledStore {
     }
 }
 
-/// `foo.old-1730000000` — residue from an interrupted swap
-fn is_old_install_residue(name: &str) -> bool {
-    name.rsplit_once(".old-")
-        .is_some_and(|(_, stamp)| !stamp.is_empty() && stamp.chars().all(|c| c.is_ascii_digit()))
+/// The app directory and time stamp of `apps/foo.old-1730000000`, residue from an interrupted swap
+fn retired_from(dir: &Path) -> Option<(PathBuf, u64)> {
+    let (base, stamp) = dir.file_name()?.to_str()?.rsplit_once(".old-")?;
+    if base.is_empty() || !stamp.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    Some((dir.with_file_name(base), stamp.parse().ok()?))
+}
+
+/// Remove the retired copies of `app_dir`, so that `repair` cannot bring a deleted package back
+pub fn remove_retired_copies(app_dir: &Path) -> Result<()> {
+    let Some(apps_dir) = app_dir.parent() else {
+        return Ok(());
+    };
+    for dir in sorted_dirs(apps_dir)? {
+        if retired_from(&dir).is_some_and(|(original, _)| original == app_dir) {
+            fs::remove_dir_all(&dir)
+                .with_context(|| format!("Failed to remove {}", dir.display()))?;
+        }
+    }
+    Ok(())
+}
+
+/// Whether `dir` holds a record this or a newer wenget can read; unlike a scan, never
+/// quarantines a broken one
+fn has_readable_record(dir: &Path) -> bool {
+    let record = fs::read_to_string(dir.join(".wenget").join("package.json")).unwrap_or_default();
+    serde_json::from_str::<serde_json::Value>(&record).is_ok_and(|value| {
+        let version = value.get("meta_version").and_then(|v| v.as_u64());
+        version.is_some_and(|v| v > u64::from(CURRENT_SCHEMA_VERSION))
+            || serde_json::from_value::<InstalledPackage>(value).is_ok()
+    })
+}
+
+/// The directories in `parent` in name order; none when it does not exist
+fn sorted_dirs(parent: &Path) -> Result<Vec<PathBuf>> {
+    if !parent.exists() {
+        return Ok(Vec::new());
+    }
+    let mut dirs = Vec::new();
+    for entry in
+        fs::read_dir(parent).with_context(|| format!("Failed to read {}", parent.display()))?
+    {
+        match entry {
+            Ok(e) if e.path().is_dir() => dirs.push(e.path()),
+            Ok(_) => {}
+            Err(e) => log::warn!("Skipping unreadable entry under apps/: {}", e),
+        }
+    }
+    dirs.sort();
+    Ok(dirs)
 }
 
 /// Serialize to a sibling `.tmp`, fsync, then rename over the target
@@ -916,5 +950,55 @@ mod tests {
             s.load().unwrap().get_package("tool").unwrap().version,
             "1.0.0"
         );
+    }
+
+    /// Write a record for `key` into `apps/{dir}`, `age` days old
+    fn copy_of(s: &InstalledStore, key: &str, dir: &str, version: &str, age: i64) {
+        let mut p = pkg(key, None);
+        p.version = version.to_string();
+        p.installed_at = Utc::now() - chrono::Duration::days(age);
+        let record_dir = s.paths().apps_dir().join(dir).join(".wenget");
+        std::fs::create_dir_all(&record_dir).unwrap();
+        write_record_atomically(&record_dir.join("package.json"), &p).unwrap();
+    }
+
+    #[test]
+    fn test_sweep_restores_newest_readable_copy() {
+        let tmp = TempDir::new().unwrap();
+        let s = store(&tmp);
+        // As numbers, 1000 is newer than 999; the newest of all has no readable record
+        copy_of(&s, "tool", "tool.old-999", "1.0.0", 3);
+        copy_of(&s, "tool", "tool.old-1000", "2.0.0", 2);
+        copy_of(&s, "tool", "tool.old-2000", "3.0.0", 1);
+        let broken = s.paths().apps_dir().join("tool.old-2000");
+        std::fs::write(broken.join(".wenget").join("package.json"), "{").unwrap();
+        // The only copy is kept even without a readable record
+        let sole = s.paths().apps_dir().join("other.old-5");
+        std::fs::create_dir_all(&sole).unwrap();
+
+        let swept = s.sweep_residue().unwrap();
+        assert_eq!(swept.len(), 2, "{swept:?}");
+        assert_eq!(
+            s.load().unwrap().get_package("tool").unwrap().version,
+            "2.0.0"
+        );
+        assert!(s.paths().apps_dir().join("other").exists());
+    }
+
+    #[test]
+    fn test_duplicate_key_prefers_own_directory_then_newest() {
+        let tmp = TempDir::new().unwrap();
+        let s = store(&tmp);
+        copy_of(&s, "own", "a-own", "2.0.0", 0);
+        copy_of(&s, "own", "own", "1.0.0", 9);
+        copy_of(&s, "own", "z-own", "3.0.0", 0);
+        for (i, version) in ["1.0.0", "2.0.0", "3.0.0", "4.0.0"].iter().enumerate() {
+            let age = [5, 0, 7, 3][i];
+            copy_of(&s, "moved", &format!("moved-{i}"), version, age);
+        }
+
+        let set = s.load().unwrap();
+        assert_eq!(set.get_package("own").unwrap().version, "1.0.0");
+        assert_eq!(set.get_package("moved").unwrap().version, "2.0.0");
     }
 }

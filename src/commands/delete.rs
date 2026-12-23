@@ -250,6 +250,7 @@ fn delete_package(
         if dir.exists() {
             fs::remove_dir_all(dir)?;
         }
+        crate::core::store::remove_retired_copies(dir)?;
     }
 
     // Remove from the in-memory installed set

@@ -90,7 +90,8 @@ _Avoid_: Temp dir, install dir.
 The atomic installation mechanism (`StagedInstall` in `src/installer/staging.rs`) that prepares an
 install inside `{root}/apps/.staging/` before moving any existing **App directory** aside (as
 `*.old-<timestamp>`) and renaming the staged directory into place. On success, the retired directory is
-removed; any interrupted `*.old-*` residue is cleaned up by `wenget repair` (`InstalledStore::sweep_residue`).
+removed; any interrupted `*.old-*` residue is cleaned up by `wenget repair` (`InstalledStore::sweep_residue`),
+which puts the newest readable copy back when the **App directory** is missing, and by `wenget del`.
 _Avoid_: In-place install, dirty write.
 
 **Partial download**:
