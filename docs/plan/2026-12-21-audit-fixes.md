@@ -1,5 +1,5 @@
 # Fixes for the 2026-12-19 audit
-Status: In progress — approved 2026-12-23, phases 0 to 3 done; patch release next, then phase 4
+Status: In progress — approved 2026-12-23, phases 0 to 3 done; phase 4 next; one release after all fixes are done
 
 Source: [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md). Open items and acceptance
 criteria: [BACKLOG.md](BACKLOG.md). This plan sets the order, groups findings that share a cause,
@@ -167,4 +167,4 @@ do not reach bucket users until a release ships and the manifest is regenerated.
 | A | A launcher path holds a file wenget did not create | Refuse and suggest `-c NAME`; the bin directory may be shared with the user's own programs | Replace the entry but never its target, close to today's behavior |
 | B | How often to retry an unreachable bucket | Hourly, and always on `bucket refresh` | Every command, but only the failed bucket |
 | C | Exit code when a named item does not exist | 1 for a missing name, 0 when already in the requested state (duplicate `bucket add`) | Keep current codes and document them |
-| D | Release timing | Patch release after phase 3, the rest in a second one | One release at the end |
+| D | Release timing | Patch release after phase 3, the rest in a second one (changed by the owner on 2026-12-23: hold the release until all fixes are done) | **One release at the end** |

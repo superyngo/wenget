@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- docs: the audit fixes ship in one release at the end (decision D changed)
 - docs: close phase 3 of the audit fixes (PL-1 to PL-6, CM-15) in `BACKLOG.md`, open PL-11
 - fix(platform): Apple TV, watch and Vision builds are no longer offered on Linux (audit PL-2)
 - fix(update): an installed variant that is no longer published only gives a warning, with the command to remove it, instead of failing every `update`
