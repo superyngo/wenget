@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::core::manifest::PackageSource;
-use crate::core::{InstalledPackage, WenPaths};
+use crate::core::{InstalledPackage, InstalledSet, WenPaths};
 use crate::installer::{extract_archive, find_executable_candidates, normalize_command_name};
 
 /// Archive extensions stripped when deriving a package name from a filename
@@ -27,6 +27,7 @@ fn strip_archive_extension(filename: &str) -> &str {
 /// Install a local file (archive or binary)
 pub fn install_local_file(
     paths: &WenPaths,
+    installed: &InstalledSet,
     file_path: &Path,
     custom_name: Option<&str>,
     original_source: Option<String>,
@@ -79,6 +80,20 @@ pub fn install_local_file(
         selected.reason
     );
 
+    // Settle the command name before the swap, so a refusal leaves the old install alone
+    let base_name = match custom_name {
+        Some(custom) => custom.to_string(),
+        // Use the executable name but normalized
+        None => normalize_command_name(
+            Path::new(&selected.path)
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or(&name),
+        ),
+    };
+    let command_name =
+        crate::installer::launcher::claim_command_name(paths, installed, &name, &base_name)?;
+
     // Swap into place before resolving the executable path: everything below
     // (launcher target, recorded path) must refer to the app directory.
     let app_dir = staged.commit()?;
@@ -93,25 +108,13 @@ pub fn install_local_file(
         );
     }
 
-    // Determine finalized command name
-    let command_name = if let Some(custom) = custom_name {
-        custom.to_string()
-    } else {
-        // Use the executable name but normalized
-        let exe_filename = exe_path
-            .file_name()
-            .and_then(|s| s.to_str())
-            .unwrap_or(&name);
-        normalize_command_name(exe_filename)
-    };
-
     println!("  Command will be available as: {}", command_name);
 
     // Create shim
     let bin_path = paths.bin_shim_path(&command_name);
     println!("  Creating launcher at {}...", bin_path.display());
 
-    crate::installer::create_launcher(&exe_path, &bin_path, &command_name)?;
+    crate::installer::create_launcher(paths, &exe_path, &command_name)?;
 
     // Construct InstalledPackage info
     let source = if let Some(src) = original_source {

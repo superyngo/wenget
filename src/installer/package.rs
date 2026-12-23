@@ -340,7 +340,7 @@ impl PackageInstaller<'_> {
 
             ui.line(&format!("  Creating launcher at {}...", bin_path.display()));
 
-            let created = crate::installer::create_launcher(&exe_path, &bin_path, &resolved_name);
+            let created = crate::installer::create_launcher(paths, &exe_path, &resolved_name);
 
             if let Err(e) = created {
                 launcher_errors.push(format!("{}: {:#}", bin_path.display(), e));
@@ -528,6 +528,7 @@ impl PackageInstaller<'_> {
                 };
                 resolve_command_name(&base_name, variant_opt.as_deref(), &taken_names, is_custom)
             };
+            crate::installer::launcher::ensure_launcher_free(self.paths, &resolved_name)?;
 
             ui.line(&format!(
                 "  Command will be available as: {}",

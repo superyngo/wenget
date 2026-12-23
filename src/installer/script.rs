@@ -316,13 +316,6 @@ pub fn install_script(
     Ok(vec![script_filename])
 }
 
-/// Create a shim for a script
-pub fn create_script_shim(paths: &WenPaths, name: &str, script_type: &ScriptType) -> Result<()> {
-    let app_dir = paths.app_dir(name);
-    let script_filename = format!("{}.{}", name, script_type.extension());
-    create_script_launcher(paths, name, &app_dir.join(&script_filename), script_type)
-}
-
 /// Create a launcher named `cmd_name` for the script at `script_path`
 pub fn create_script_launcher(
     paths: &WenPaths,
@@ -389,8 +382,6 @@ fn create_script_shim_windows(
     script_path: &Path,
     script_type: &ScriptType,
 ) -> Result<()> {
-    let shim_path = paths.bin_dir().join(format!("{}.cmd", name));
-
     // Calculate relative path from shim to script
     let relative_path = pathdiff::diff_paths(script_path, paths.bin_dir())
         .context("Failed to calculate relative path")?;
@@ -420,9 +411,7 @@ fn create_script_shim_windows(
         }
     };
 
-    // Ensure bin directory exists
-    fs::create_dir_all(paths.bin_dir())?;
-
+    let shim_path = super::launcher::prepare_launcher_path(paths, name)?;
     fs::write(&shim_path, shim_content)
         .with_context(|| format!("Failed to create shim: {}", shim_path.display()))?;
 
@@ -439,18 +428,12 @@ fn create_script_shim_unix(
 ) -> Result<()> {
     use std::os::unix::fs::PermissionsExt;
 
-    let shim_path = paths.bin_dir().join(name);
+    let shim_path = super::launcher::prepare_launcher_path(paths, name)?;
 
     // For bash scripts, we can create a symlink directly
     // For other types, we create a wrapper script
     match script_type {
         ScriptType::Bash => {
-            // Remove existing shim if any
-            if shim_path.exists() {
-                fs::remove_file(&shim_path)?;
-            }
-
-            // Create symlink
             std::os::unix::fs::symlink(script_path, &shim_path)
                 .with_context(|| format!("Failed to create symlink: {}", shim_path.display()))?;
         }

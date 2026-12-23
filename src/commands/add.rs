@@ -8,9 +8,10 @@ use crate::installer::package::{
     filter_binaries, target_package, InstallRequest, InstallUi, PackageInstaller, TargetStatus,
 };
 use crate::installer::{
-    create_script_shim, detect_script_type, download_script, extract_script_name,
+    create_script_launcher, detect_script_type, download_script, extract_script_name,
     input_detector::{detect_input_type, InputType},
     install_script,
+    launcher::claim_command_name,
     local::install_local_file,
     read_local_script,
 };
@@ -330,7 +331,7 @@ fn execute_script_installs(
             script_type.display_name()
         );
 
-        match install_single_script(paths, &name, &content, &script_type, &origin) {
+        match install_single_script(paths, installed, &name, &content, &script_type, &origin) {
             Ok(inst_pkg) => {
                 if let Err(e) = record_installed(paths, installed, name.clone(), inst_pkg) {
                     println!("  {} {:#}", "✗".red(), e);
@@ -393,30 +394,35 @@ fn install_scripts(
 /// Install a single script
 fn install_single_script(
     paths: &WenPaths,
+    installed: &crate::core::InstalledSet,
     name: &str,
     content: &str,
     script_type: &ScriptType,
     origin: &str,
 ) -> Result<InstalledPackage> {
+    let command_name = claim_command_name(paths, installed, name, name)?;
+
     // Install script to app directory
     let files = install_script(paths, name, content, script_type)?;
+    let script_file = files
+        .first()
+        .cloned()
+        .unwrap_or_else(|| format!("{}.{}", name, script_type.extension()));
 
-    println!("  Command will be available as: {}", name);
+    println!("  Command will be available as: {}", command_name);
 
     // Create shim
     println!("  Creating launcher...");
-    create_script_shim(paths, name, script_type)?;
+    create_script_launcher(
+        paths,
+        &command_name,
+        &paths.app_dir(name).join(&script_file),
+        script_type,
+    )?;
 
     // Create executables map
     let mut executables = HashMap::new();
-    if let Some(script_file) = files.first() {
-        executables.insert(script_file.clone(), name.to_string());
-    } else {
-        executables.insert(
-            format!("{}.{}", name, script_type.extension()),
-            name.to_string(),
-        );
-    }
+    executables.insert(script_file, command_name);
 
     // Create installed package info
     let inst_pkg = InstalledPackage {
@@ -470,7 +476,7 @@ fn install_local_files(
         println!("{} {}...", "Installing".cyan(), file);
         let path = Path::new(file);
 
-        match install_local_file(paths, path, custom_name, None) {
+        match install_local_file(paths, installed, path, custom_name, None) {
             Ok(inst_pkg) => {
                 // Key the record by the app dir the installer created
                 let name = inst_pkg.repo_name.clone();
@@ -573,6 +579,7 @@ fn install_from_urls(
 
                     match install_local_file(
                         paths,
+                        installed,
                         &download_path,
                         custom_name,
                         Some(url.to_string()),
@@ -1617,7 +1624,7 @@ fn install_script_from_bucket(
     let command_name = custom_name.unwrap_or(name);
 
     // Keep a name set by `wenget rename` when the script is reinstalled/updated
-    let launcher_name = match custom_name {
+    let renamed = match custom_name {
         Some(_) => None,
         None => installed
             .get_package(name)
@@ -1625,7 +1632,12 @@ fn install_script_from_bucket(
             .and_then(|p| p.executables.values().next().cloned())
             .filter(|cmd| cmd != name),
     };
-    let launcher_name = launcher_name.as_deref().unwrap_or(command_name);
+    let launcher_name = claim_command_name(
+        paths,
+        installed,
+        name,
+        renamed.as_deref().unwrap_or(command_name),
+    )?;
 
     println!("  Installing script as '{}'...", launcher_name);
 
@@ -1640,16 +1652,16 @@ fn install_script_from_bucket(
 
     // Create shim
     println!("  Creating launcher...");
-    crate::installer::script::create_script_launcher(
+    create_script_launcher(
         paths,
-        launcher_name,
+        &launcher_name,
         &paths.app_dir(command_name).join(&script_file),
         &script_type,
     )?;
 
     // Create executables map
     let mut executables = HashMap::new();
-    executables.insert(script_file, launcher_name.to_string());
+    executables.insert(script_file, launcher_name);
 
     // Create installed package info
     let inst_pkg = InstalledPackage {

@@ -15,6 +15,7 @@ use crate::core::paths::WenPaths;
 use crate::core::repair::{check_json_file, create_backup, FileStatus};
 use crate::core::store::{InstalledStore, ScanEntry};
 use crate::core::Config;
+use crate::installer::launcher::points_into_apps;
 
 /// Findings from inspecting the wenget installation state
 struct RepairFindings {
@@ -332,77 +333,6 @@ pub fn provable_orphan_shims(paths: &WenPaths, set: &InstalledSet) -> Result<Vec
     Ok(orphans)
 }
 
-/// Whether this bin entry is provably a wenget launcher into `apps_dir`
-pub(crate) fn points_into_apps(path: &Path, apps_dir: &Path) -> bool {
-    #[cfg(unix)]
-    {
-        let Ok(meta) = std::fs::symlink_metadata(path) else {
-            return false;
-        };
-        if !meta.file_type().is_symlink() {
-            return false;
-        }
-        let Ok(target) = std::fs::read_link(path) else {
-            return false;
-        };
-        let absolute = if target.is_absolute() {
-            target
-        } else {
-            match path.parent() {
-                Some(parent) => parent.join(target),
-                None => return false,
-            }
-        };
-        // Compare lexically: the target may not exist, which is exactly the
-        // dangling case worth reporting.
-        normalize_lexically(&absolute).starts_with(normalize_lexically(apps_dir))
-    }
-
-    #[cfg(windows)]
-    {
-        // Both `installer::shim` and `installer::script` write a `.cmd` whose
-        // target is relative to the shim's own directory via `%~dp0`.
-        let Ok(content) = std::fs::read_to_string(path) else {
-            return false;
-        };
-        let Some(parent) = path.parent() else {
-            return false;
-        };
-        for (_, tail) in content
-            .match_indices("%~dp0")
-            .map(|(i, m)| (i, &content[i + m.len()..]))
-        {
-            let relative = match tail.split('"').next() {
-                Some(rel) if !rel.is_empty() => rel,
-                _ => continue,
-            };
-            let resolved = normalize_lexically(&parent.join(relative));
-            if resolved.starts_with(normalize_lexically(apps_dir)) {
-                return true;
-            }
-        }
-        false
-    }
-}
-
-/// Resolve `.` and `..` without touching the filesystem
-///
-/// Launcher targets are relative and may dangle, so `canonicalize` is not an
-/// option: a removed app directory is exactly the case worth reporting.
-fn normalize_lexically(path: &Path) -> PathBuf {
-    let mut out = PathBuf::new();
-    for component in path.components() {
-        match component {
-            std::path::Component::CurDir => {}
-            std::path::Component::ParentDir => {
-                out.pop();
-            }
-            other => out.push(other.as_os_str()),
-        }
-    }
-    out
-}
-
 /// Packages whose recorded command has no usable launcher in `bin_dir`
 ///
 /// A launcher is usable when it resolves to a file; a directory or a dangling
@@ -457,7 +387,7 @@ fn recreate_launcher(paths: &WenPaths, set: &InstalledSet, command: &str) -> Res
         return crate::installer::create_script_launcher(paths, command, &target, script_type);
     }
 
-    crate::installer::create_launcher(&target, &shim, command)?;
+    crate::installer::create_launcher(paths, &target, command)?;
 
     Ok(())
 }

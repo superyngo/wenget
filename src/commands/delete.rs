@@ -435,7 +435,7 @@ fn remove_launchers(paths: &WenPaths) -> Vec<std::path::PathBuf> {
     };
     let mut removed = Vec::new();
     for path in entries.filter_map(|e| e.ok()).map(|e| e.path()) {
-        if !crate::commands::repair::points_into_apps(&path, root) {
+        if !crate::installer::launcher::points_into_apps(&path, root) {
             continue;
         }
         match fs::remove_file(&path) {

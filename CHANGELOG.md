@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(install): launchers no longer overwrite files wenget did not create, or write through a symlink into its target; the install stops first and suggests `-c NAME`. Local, URL and script installs use `name-1` when another package already owns the command, as bucket installs do (audit IN-1, IN-2)
 - build(deps): update `serde_json` to 1.0.157 and `url` to 2.5.9 for four RustSec advisories (RUSTSEC-2026-0649, -0650, -0659, -0592), and replace the yanked `serde` 1.0.229 and `pin-project-lite` 0.2.17 (audit D-2)
 - docs: plan the 2026-12-19 audit fixes (`docs/plan/2026-12-21-audit-fixes.md`) and correct that audit: totals are 6 High, 16 Medium, 14 Low (36), and eight findings carried a wrong or incomplete statement or fix
 

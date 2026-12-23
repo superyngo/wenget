@@ -278,7 +278,7 @@ fn rename_command(
             anyhow::bail!("Old shim does not exist: {}", old_shim.display());
         };
 
-        installer::create_launcher(&target_binary, &paths.bin_shim_path(new_cmd), new_cmd)
+        installer::create_launcher(paths, &target_binary, new_cmd)
             .context("Failed to create new launcher")?;
     }
 
@@ -366,7 +366,8 @@ mod tests {
         fs::create_dir_all(&app_dir).unwrap();
         fs::write(app_dir.join("hello.py"), "print('hi')\n").unwrap();
         fs::create_dir_all(paths.bin_dir()).unwrap();
-        installer::create_script_shim(&paths, "hello", &script_type).unwrap();
+        installer::create_script_launcher(&paths, "hello", &app_dir.join("hello.py"), &script_type)
+            .unwrap();
 
         let mut exes = HashMap::new();
         exes.insert("hello.py".to_string(), "hello".to_string());

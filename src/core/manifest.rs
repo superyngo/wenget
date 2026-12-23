@@ -486,8 +486,13 @@ impl InstalledSet {
     /// it O(1) per candidate, instead of scanning every package's executables for
     /// each candidate. Used by command-name resolution loops that probe many
     /// suffixes (e.g. the 1..=99 numeric fallback in `resolve_command_name`).
+    ///
+    /// `wenget` is always in use: its launcher has no package record.
     pub fn command_name_set(&self, exclude_key: Option<&str>) -> std::collections::HashSet<String> {
         let mut set = std::collections::HashSet::new();
+        if exclude_key != Some("wenget") {
+            set.insert("wenget".to_string());
+        }
         for (key, package) in &self.packages {
             if let Some(exclude) = exclude_key {
                 if key == exclude {
