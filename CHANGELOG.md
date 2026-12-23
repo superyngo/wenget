@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(bucket): `bucket create` writes entries in a fixed order and keeps the timestamp when nothing changed, so a regenerated manifest only shows real changes (audit CM-15)
 - fix(platform,add): on glibc Linux `add codex` offers codex itself instead of a side tool, and an existing wrong install is corrected by its next update (audit PL-1)
 - fix(platform): programs with `src` or `source` in their name, such as `src-cli`, can be installed (audit PL-6)
 - fix(platform): Python wheels, flatpaks, snaps, `.bundle`, `.zsync` and other unknown formats are no longer installed as programs (audit PL-3)

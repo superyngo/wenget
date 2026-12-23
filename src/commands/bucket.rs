@@ -895,8 +895,13 @@ fn run_create(
 
     // Determine output path
     let output_file = output_path.unwrap_or_else(|| "manifest.json".to_string());
-    let final_manifest =
-        resolve_output_manifest(new_manifest, Path::new(&output_file), update_mode)?;
+    let previous = fs::read_to_string(&output_file)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+    let final_manifest = stable_manifest(
+        resolve_output_manifest(new_manifest, Path::new(&output_file), update_mode)?,
+        previous,
+    )?;
 
     // Serialize and write
     let json =
@@ -907,6 +912,24 @@ fn run_create(
     print_create_summary(&final_manifest, &output_file);
 
     Ok(())
+}
+
+/// Sort the entries by name, and keep the previous timestamp when nothing else changed, so that
+/// regenerating a bucket only shows real changes
+fn stable_manifest(
+    mut manifest: BucketManifest,
+    previous: Option<BucketManifest>,
+) -> Result<BucketManifest> {
+    manifest.packages.sort_by(|a, b| a.name.cmp(&b.name));
+    manifest.scripts.sort_by(|a, b| a.name.cmp(&b.name));
+    if let Some(previous) = previous {
+        let current = manifest.last_updated.clone();
+        manifest.last_updated = previous.last_updated.clone();
+        if serde_json::to_value(&manifest)? != serde_json::to_value(&previous)? {
+            manifest.last_updated = current;
+        }
+    }
+    Ok(manifest)
 }
 
 /// Merge two manifests - keeps existing entries not in new manifest, updates/adds new entries
@@ -1067,5 +1090,35 @@ mod tests {
         assert_eq!(names, [("fd", "new"), ("rg", "keep")]);
         assert_eq!(merged.scripts.len(), 1);
         assert!(merged.last_updated.is_some());
+    }
+
+    /// CM-15
+    #[test]
+    fn regenerating_the_same_input_gives_the_same_file() {
+        let build = |names: &[&str], at: &str, previous: Option<&str>| {
+            let mut g = generator();
+            for name in names {
+                for platform in ["windows-x86_64", "linux-x86_64", "macos-aarch64", "a", "b"] {
+                    g.merge_package(package(name, "d", platform));
+                }
+                for ty in ["python", "bash", "powershell", "batch"] {
+                    g.merge_script(script(name, "d", ty));
+                }
+            }
+            let mut m = manifest(
+                g.packages.into_values().collect(),
+                g.scripts.into_values().collect(),
+            );
+            m.last_updated = Some(at.to_string());
+            let previous = previous.map(|p| serde_json::from_str(p).unwrap());
+            serde_json::to_string_pretty(&stable_manifest(m, previous).unwrap()).unwrap()
+        };
+        let first = build(&["c", "a", "b"], "monday", None);
+        assert!(first.find("\"a\"") < first.find("\"b\""));
+        assert!(first.find("\"linux-x86_64\"") < first.find("\"windows-x86_64\""));
+        assert_eq!(build(&["b", "c", "a"], "tuesday", Some(&first)), first);
+
+        let changed = build(&["a", "b", "c", "d"], "tuesday", Some(&first));
+        assert!(changed.contains("tuesday"));
     }
 }

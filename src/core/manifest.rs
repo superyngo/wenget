@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Script type enumeration
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[serde(rename_all = "lowercase")]
 pub enum ScriptType {
     /// PowerShell script (.ps1)
@@ -151,7 +151,16 @@ pub struct Package {
     /// Key format: "{os}-{arch}" or "{os}-{arch}-{variant}"
     /// Examples: "windows-x86_64", "linux-x86_64-musl", "macos-aarch64"
     /// Each platform can have multiple package variants (e.g., baseline, desktop, etc.)
+    #[serde(serialize_with = "in_key_order")]
     pub platforms: HashMap<String, Vec<PlatformBinary>>,
+}
+
+/// Write a map in key order, so the same content always gives the same file
+fn in_key_order<K: Ord + Serialize, V: Serialize, S: serde::Serializer>(
+    map: &HashMap<K, V>,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
+    serializer.collect_map(map.iter().collect::<std::collections::BTreeMap<_, _>>())
 }
 
 /// Package metadata that does not change between releases.
@@ -205,6 +214,7 @@ pub struct ScriptItem {
     pub repo: String,
 
     /// Platform-specific scripts (key: script type like "bash", "powershell")
+    #[serde(serialize_with = "in_key_order")]
     pub platforms: HashMap<ScriptType, ScriptPlatform>,
 
     /// Homepage URL (optional)
