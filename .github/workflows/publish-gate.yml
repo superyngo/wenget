@@ -18,14 +18,18 @@ jobs:
     steps:
       - name: Resolve release tag
         id: tag
-        run: echo "tag=${{ github.event.workflow_run.head_branch }}" >> "$GITHUB_OUTPUT"
+        env:
+          TAG: ${{ github.event.workflow_run.head_branch }}
+        run: echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Dispatch winget publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           gh workflow run publish-winget.yml \
             --repo "${{ github.repository }}" \
             --ref main \
-            -f tag="${{ steps.tag.outputs.tag }}" \
-            -f run_id="${{ github.event.workflow_run.id }}"
+            -f tag="$TAG" \
+            -f run_id="$RUN_ID"

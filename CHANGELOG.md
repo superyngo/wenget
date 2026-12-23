@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- ci: only the release job can write to the repository, actions are pinned by commit, and a manual release run builds the tag it releases (audit IN-9, IN-10)
 - fix(install.ps1,init): a failed `init` or `del self` is reported, `wenget.cmd` works under a non-ASCII user name, and an error no longer closes the PowerShell window (audit IN-4, IN-5, IN-6)
 - fix(repair): `repair --force` no longer removes the `wenget` command itself after an install with `install.sh`
 - fix(config): a broken `config.toml` no longer drops `custom_bin_path`, as long as that line itself is valid; `add`, `repair` and `del` keep using that directory (LA-5)
