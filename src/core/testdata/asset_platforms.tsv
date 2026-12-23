@@ -85,11 +85,11 @@ Termix	latest-linux.yml
 Termix	latest-mac.yml	
 Termix	latest.yml	
 Termix	termix.rb	
-Termix	termix_linux_aarch64_flatpak.flatpak	linux-aarch64
+Termix	termix_linux_aarch64_flatpak.flatpak	
 Termix	termix_linux_arm64_appimage.AppImage	
 Termix	termix_linux_arm64_deb.deb	
 Termix	termix_linux_arm64_portable.tar.gz	linux-aarch64
-Termix	termix_linux_flatpak.flatpak	linux-x86_64
+Termix	termix_linux_flatpak.flatpak	
 Termix	termix_linux_x64_appimage.AppImage	
 Termix	termix_linux_x64_deb.deb	
 Termix	termix_linux_x64_full_appimage.AppImage	
@@ -97,13 +97,13 @@ Termix	termix_linux_x64_full_deb.deb
 Termix	termix_linux_x64_portable.tar.gz	linux-x86_64
 Termix	termix_macos_arm64_dmg.dmg	
 Termix	termix_macos_arm64_update.zip	macos-aarch64
-Termix	termix_macos_arm64_update.zip.blockmap	macos-aarch64
+Termix	termix_macos_arm64_update.zip.blockmap	
 Termix	termix_macos_universal_dmg.dmg	
 Termix	termix_macos_universal_full_dmg.dmg	
 Termix	termix_macos_universal_mas.pkg	
 Termix	termix_macos_x64_dmg.dmg	
 Termix	termix_macos_x64_update.zip	macos-x86_64
-Termix	termix_macos_x64_update.zip.blockmap	macos-x86_64
+Termix	termix_macos_x64_update.zip.blockmap	
 Termix	termix_sbom.cdx.json	
 Termix	termix_windows_arm64_msi.msi	
 Termix	termix_windows_arm64_nsis.exe	windows-aarch64
@@ -111,7 +111,7 @@ Termix	termix_windows_arm64_portable.zip	windows-aarch64
 Termix	termix_windows_x64_full_nsis.exe	windows-x86_64
 Termix	termix_windows_x64_msi.msi	
 Termix	termix_windows_x64_nsis.exe	windows-x86_64
-Termix	termix_windows_x64_nsis.exe.blockmap	windows-x86_64
+Termix	termix_windows_x64_nsis.exe.blockmap	
 Termix	termix_windows_x64_portable.zip	windows-x86_64
 agd	SHA256SUMS	
 agd	agd-linux-aarch64-musl.tar.gz	linux-aarch64-musl
@@ -527,26 +527,26 @@ cloudflared	cloudflared-windows-amd64.exe	windows-x86_64
 cloudflared	cloudflared-windows-amd64.msi	
 codebase-memory-mcp	checksums.txt	
 codebase-memory-mcp	checksums.txt.bundle	
-codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb	macos-x86_64
-codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb.bundle	macos-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.tar.gz	macos-x86_64
-codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.tar.gz.bundle	macos-x86_64
-codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb	macos-aarch64
-codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb.bundle	macos-aarch64
+codebase-memory-mcp	codebase-memory-mcp-darwin-amd64.tar.gz.bundle	
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.tar.gz	macos-aarch64
-codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.tar.gz.bundle	macos-aarch64
-codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb	linux-x86_64
-codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb.bundle	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-darwin-arm64.tar.gz.bundle	
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.tar.gz	linux-x86_64
-codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.tar.gz.bundle	linux-x86_64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64-portable.tar.gz.bundle	
 codebase-memory-mcp	codebase-memory-mcp-linux-amd64.tar.gz	linux-x86_64
-codebase-memory-mcp	codebase-memory-mcp-linux-amd64.tar.gz.bundle	linux-x86_64
-codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb	linux-aarch64
-codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-amd64.tar.gz.bundle	
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.tar.gz	linux-aarch64
-codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.tar.gz.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64-portable.tar.gz.bundle	
 codebase-memory-mcp	codebase-memory-mcp-linux-arm64.tar.gz	linux-aarch64
-codebase-memory-mcp	codebase-memory-mcp-linux-arm64.tar.gz.bundle	linux-aarch64
+codebase-memory-mcp	codebase-memory-mcp-linux-arm64.tar.gz.bundle	
 codebase-memory-mcp	codebase-memory-mcp-ui-darwin-amd64.tar.gz	macos-x86_64
 codebase-memory-mcp	codebase-memory-mcp-ui-darwin-arm64.tar.gz	macos-aarch64
 codebase-memory-mcp	codebase-memory-mcp-ui-linux-amd64-portable.tar.gz	linux-x86_64
@@ -555,14 +555,14 @@ codebase-memory-mcp	codebase-memory-mcp-ui-linux-arm64-portable.tar.gz	linux-aar
 codebase-memory-mcp	codebase-memory-mcp-ui-linux-arm64.tar.gz	linux-aarch64
 codebase-memory-mcp	codebase-memory-mcp-ui-windows-amd64.zip	windows-x86_64
 codebase-memory-mcp	codebase-memory-mcp-ui-windows-arm64.zip	windows-aarch64
-codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb	windows-x86_64
-codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb.bundle	windows-x86_64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-windows-amd64.zip	windows-x86_64
-codebase-memory-mcp	codebase-memory-mcp-windows-amd64.zip.bundle	windows-x86_64
-codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb	windows-aarch64
-codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb.bundle	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-amd64.zip.bundle	
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb	
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.mcpb.bundle	
 codebase-memory-mcp	codebase-memory-mcp-windows-arm64.zip	windows-aarch64
-codebase-memory-mcp	codebase-memory-mcp-windows-arm64.zip.bundle	windows-aarch64
+codebase-memory-mcp	codebase-memory-mcp-windows-arm64.zip.bundle	
 codebase-memory-mcp	release-candidates.tsv	
 codebase-memory-mcp	release-candidates.tsv.bundle	
 codebase-memory-mcp	release-selection.tsv	
@@ -769,12 +769,12 @@ codex	codex-x86_64-unknown-linux-musl.zst
 codex	config-schema.json	
 codex	install.ps1	
 codex	install.sh	
-codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_10_9_x86_64.whl	macos-x86_64
-codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_11_0_arm64.whl	macos-aarch64
-codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_aarch64.whl	linux-aarch64
-codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_x86_64.whl	linux-x86_64
-codex	openai_codex_cli_bin-0.179.0-py3-none-win_amd64.whl	windows-x86_64
-codex	openai_codex_cli_bin-0.179.0-py3-none-win_arm64.whl	windows-aarch64
+codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_10_9_x86_64.whl	
+codex	openai_codex_cli_bin-0.179.0-py3-none-macosx_11_0_arm64.whl	
+codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_aarch64.whl	
+codex	openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_x86_64.whl	
+codex	openai_codex_cli_bin-0.179.0-py3-none-win_amd64.whl	
+codex	openai_codex_cli_bin-0.179.0-py3-none-win_arm64.whl	
 confy	SHA256SUMS	
 confy	confy-aarch64-apple-darwin.tar.gz	macos-aarch64
 confy	confy-aarch64-unknown-linux-gnu.tar.gz	linux-aarch64-gnu
@@ -892,7 +892,7 @@ dbx	DBX_0.6.84-beta.20261221.2_amd64.AppImage
 dbx	DBX_0.6.84-beta.20261221.2_amd64.deb	
 dbx	DBX_0.6.84-beta.20261221.2_arm64-setup.exe	windows-aarch64
 dbx	DBX_0.6.84-beta.20261221.2_arm64.AppImage	
-dbx	DBX_0.6.84-beta.20261221.2_arm64.app.tar.gz	linux-aarch64
+dbx	DBX_0.6.84-beta.20261221.2_arm64.app.tar.gz	
 dbx	DBX_0.6.84-beta.20261221.2_arm64.deb	
 dbx	DBX_0.6.84-beta.20261221.2_arm64.dmg	
 dbx	DBX_0.6.84-beta.20261221.2_arm64.rpm	
@@ -924,7 +924,7 @@ dbx	DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe	windows-x86_64
 dbx	DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe.sha256	
 dbx	DBX_0.6.84_x64.dmg	
 dbx	DBX_0.6.84_x64_en-US.msi	
-dbx	DBX_x64.app.tar.gz	linux-x86_64
+dbx	DBX_x64.app.tar.gz	
 dbx	dbx-jdbc-plugin-0.1.59.zip	
 dbx	dbx-jdbc-plugin-latest.zip	
 dbx	dbx-kylin_0.6.84-beta.20261221.2_amd64.deb	
@@ -934,32 +934,32 @@ dbx	dbx-kylin_0.6.84_arm64.deb
 dbx	dbx-web_0.6.84_x86_64-browser-static.zip	
 dbx	dbx-web_0.6.84_x86_64-browser-static.zip.sha256	
 dbx	latest.json	
-deno	deno-aarch64-apple-darwin.from-2.9.9.bsdiff	macos-aarch64
+deno	deno-aarch64-apple-darwin.from-2.9.9.bsdiff	
 deno	deno-aarch64-apple-darwin.from-2.9.9.bsdiff.sha256sum	
 deno	deno-aarch64-apple-darwin.sha256sum	
 deno	deno-aarch64-apple-darwin.zip	macos-aarch64
 deno	deno-aarch64-apple-darwin.zip.sha256sum	
-deno	deno-aarch64-pc-windows-msvc.from-2.9.9.bsdiff	windows-aarch64-msvc
+deno	deno-aarch64-pc-windows-msvc.from-2.9.9.bsdiff	
 deno	deno-aarch64-pc-windows-msvc.from-2.9.9.bsdiff.sha256sum	
 deno	deno-aarch64-pc-windows-msvc.sha256sum	
 deno	deno-aarch64-pc-windows-msvc.zip	windows-aarch64-msvc
 deno	deno-aarch64-pc-windows-msvc.zip.sha256sum	
-deno	deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff	linux-aarch64-gnu
+deno	deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff	
 deno	deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum	
 deno	deno-aarch64-unknown-linux-gnu.sha256sum	
 deno	deno-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
 deno	deno-aarch64-unknown-linux-gnu.zip.sha256sum	
-deno	deno-x86_64-apple-darwin.from-2.9.9.bsdiff	macos-x86_64
+deno	deno-x86_64-apple-darwin.from-2.9.9.bsdiff	
 deno	deno-x86_64-apple-darwin.from-2.9.9.bsdiff.sha256sum	
 deno	deno-x86_64-apple-darwin.sha256sum	
 deno	deno-x86_64-apple-darwin.zip	macos-x86_64
 deno	deno-x86_64-apple-darwin.zip.sha256sum	
-deno	deno-x86_64-pc-windows-msvc.from-2.9.9.bsdiff	windows-x86_64-msvc
+deno	deno-x86_64-pc-windows-msvc.from-2.9.9.bsdiff	
 deno	deno-x86_64-pc-windows-msvc.from-2.9.9.bsdiff.sha256sum	
 deno	deno-x86_64-pc-windows-msvc.sha256sum	
 deno	deno-x86_64-pc-windows-msvc.zip	windows-x86_64-msvc
 deno	deno-x86_64-pc-windows-msvc.zip.sha256sum	
-deno	deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff	linux-x86_64-gnu
+deno	deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff	
 deno	deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum	
 deno	deno-x86_64-unknown-linux-gnu.sha256sum	
 deno	deno-x86_64-unknown-linux-gnu.zip	linux-x86_64-gnu
@@ -998,9 +998,9 @@ devpod	DevPod_0.6.15_x64-setup.exe	windows-x86_64
 devpod	DevPod_linux_amd64.AppImage	
 devpod	DevPod_linux_amd64.AppImage.tar.gz	linux-x86_64
 devpod	DevPod_linux_x86_64.tar.gz	linux-x86_64
-devpod	DevPod_macos_aarch64.app.tar.gz	macos-aarch64
+devpod	DevPod_macos_aarch64.app.tar.gz	
 devpod	DevPod_macos_aarch64.dmg	
-devpod	DevPod_macos_x64.app.tar.gz	macos-x86_64
+devpod	DevPod_macos_x64.app.tar.gz	
 devpod	DevPod_macos_x64.dmg	
 devpod	DevPod_windows_x64_en-US.msi	
 devpod	DevPod_windows_x64_en-US.msi.zip	
@@ -1149,7 +1149,7 @@ fresh	fresh-editor-0.5.13-source.tar.gz
 fresh	fresh-editor-0.5.13-source.tar.gz.sha256	
 fresh	fresh-editor-0.5.13-x86_64.AppImage	
 fresh	fresh-editor-0.5.13-x86_64.AppImage.sha256	
-fresh	fresh-editor-0.5.13-x86_64.flatpak	linux-x86_64
+fresh	fresh-editor-0.5.13-x86_64.flatpak	
 fresh	fresh-editor-0.5.13-x86_64.flatpak.sha256	
 fresh	fresh-editor-aarch64-apple-darwin.tar.xz	macos-aarch64
 fresh	fresh-editor-aarch64-apple-darwin.tar.xz.sha256	
@@ -1198,7 +1198,7 @@ fresh	fresh-gui-0.5.13-x86_64-setup.exe	windows-x86_64
 fresh	fresh-gui-0.5.13-x86_64-setup.exe.sha256	
 fresh	fresh-gui-0.5.13-x86_64.AppImage	
 fresh	fresh-gui-0.5.13-x86_64.AppImage.sha256	
-fresh	fresh-gui-0.5.13-x86_64.flatpak	linux-x86_64
+fresh	fresh-gui-0.5.13-x86_64.flatpak	
 fresh	fresh-gui-0.5.13-x86_64.flatpak.sha256	
 fresh	fresh-gui-aarch64-unknown-linux-gnu.tar.xz	linux-aarch64-gnu
 fresh	fresh-gui-aarch64-unknown-linux-gnu.tar.xz.sha256	
@@ -1517,10 +1517,10 @@ msstore-cli	MSStoreCLI-win-arm64.zip.sha256.txt
 msstore-cli	MSStoreCLI-win-x64.zip	windows-x86_64
 msstore-cli	MSStoreCLI-win-x64.zip.sha256.txt	
 neovim	nvim-linux-arm64.appimage	
-neovim	nvim-linux-arm64.appimage.zsync	linux-aarch64
+neovim	nvim-linux-arm64.appimage.zsync	
 neovim	nvim-linux-arm64.tar.gz	linux-aarch64
 neovim	nvim-linux-x86_64.appimage	
-neovim	nvim-linux-x86_64.appimage.zsync	linux-x86_64
+neovim	nvim-linux-x86_64.appimage.zsync	
 neovim	nvim-linux-x86_64.tar.gz	linux-x86_64
 neovim	nvim-macos-arm64.tar.gz	macos-aarch64
 neovim	nvim-macos-x86_64.tar.gz	macos-x86_64
@@ -1903,7 +1903,7 @@ rustdesk	rustdesk-1.5.5-aarch64.AppImage
 rustdesk	rustdesk-1.5.5-aarch64.deb	
 rustdesk	rustdesk-1.5.5-aarch64.dmg	
 rustdesk	rustdesk-1.5.5-aarch64.exe	windows-aarch64
-rustdesk	rustdesk-1.5.5-aarch64.flatpak	linux-aarch64
+rustdesk	rustdesk-1.5.5-aarch64.flatpak	
 rustdesk	rustdesk-1.5.5-aarch64.msi	
 rustdesk	rustdesk-1.5.5-armv7-sciter.deb	
 rustdesk	rustdesk-1.5.5-armv7-signed.apk	
@@ -1912,13 +1912,13 @@ rustdesk	rustdesk-1.5.5-universal-signed.apk
 rustdesk	rustdesk-1.5.5-unsigned.tar.gz	
 rustdesk	rustdesk-1.5.5-x86-sciter.exe	windows-i686
 rustdesk	rustdesk-1.5.5-x86_64-sciter.deb	
-rustdesk	rustdesk-1.5.5-x86_64-sciter.flatpak	linux-x86_64
+rustdesk	rustdesk-1.5.5-x86_64-sciter.flatpak	
 rustdesk	rustdesk-1.5.5-x86_64-signed.apk	
 rustdesk	rustdesk-1.5.5-x86_64.AppImage	
 rustdesk	rustdesk-1.5.5-x86_64.deb	
 rustdesk	rustdesk-1.5.5-x86_64.dmg	
 rustdesk	rustdesk-1.5.5-x86_64.exe	windows-x86_64
-rustdesk	rustdesk-1.5.5-x86_64.flatpak	linux-x86_64
+rustdesk	rustdesk-1.5.5-x86_64.flatpak	
 rustdesk	rustdesk-1.5.5-x86_64.msi	
 rustdesk	rustdesk-update.json	
 rustdesk	rustdesk-update.json.sig	
@@ -2023,7 +2023,7 @@ television	tv-0.15.9-x86_64-unknown-linux-musl.deb.sha256
 television	tv-0.15.9-x86_64-unknown-linux-musl.sha256	
 television	tv-0.15.9-x86_64-unknown-linux-musl.tar.gz	linux-x86_64-musl
 terminal	GroupPolicyTemplates_1.25.3551.0.zip	
-terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	windows-x86_64
+terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip	
@@ -2148,18 +2148,18 @@ waveterm	Wave-darwin-x64-0.14.5.zip	macos-x86_64
 waveterm	Wave-win32-x64-0.14.5.exe	windows-x86_64
 waveterm	Wave-win32-x64-0.14.5.msi	
 waveterm	Wave-win32-x64-0.14.5.zip	windows-x86_64
-waveterm	waveterm-linux-aarch64-0.14.5.pacman	linux-aarch64
+waveterm	waveterm-linux-aarch64-0.14.5.pacman	
 waveterm	waveterm-linux-aarch64-0.14.5.rpm	
 waveterm	waveterm-linux-amd64-0.14.5.deb	
 waveterm	waveterm-linux-arm64-0.14.5.AppImage	
 waveterm	waveterm-linux-arm64-0.14.5.deb	
 waveterm	waveterm-linux-arm64-0.14.5.zip	linux-aarch64
-waveterm	waveterm-linux-x64-0.14.5.pacman	linux-x86_64
+waveterm	waveterm-linux-x64-0.14.5.pacman	
 waveterm	waveterm-linux-x64-0.14.5.zip	linux-x86_64
 waveterm	waveterm-linux-x86_64-0.14.5.AppImage	
 waveterm	waveterm-linux-x86_64-0.14.5.rpm	
-waveterm	waveterm_0.14.5_amd64.snap	linux-x86_64
-waveterm	waveterm_0.14.5_arm64.snap	linux-aarch64
+waveterm	waveterm_0.14.5_amd64.snap	
+waveterm	waveterm_0.14.5_arm64.snap	
 wedi	SHA256SUMS	
 wedi	wedi-linux-aarch64-musl.tar.gz	linux-aarch64-musl
 wedi	wedi-linux-aarch64.tar.gz	linux-aarch64
@@ -2252,8 +2252,8 @@ yazi	yazi-aarch64-unknown-linux-gnu.deb
 yazi	yazi-aarch64-unknown-linux-gnu.zip	linux-aarch64-gnu
 yazi	yazi-aarch64-unknown-linux-musl.deb	
 yazi	yazi-aarch64-unknown-linux-musl.zip	linux-aarch64-musl
-yazi	yazi-amd64.snap	linux-x86_64
-yazi	yazi-arm64.snap	linux-aarch64
+yazi	yazi-amd64.snap	
+yazi	yazi-arm64.snap	
 yazi	yazi-i686-unknown-linux-gnu.zip	linux-i686-gnu
 yazi	yazi-riscv64gc-unknown-linux-gnu.zip	
 yazi	yazi-sparc64-unknown-linux-gnu.zip	

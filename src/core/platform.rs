@@ -304,6 +304,9 @@ impl FileExtension {
             FileExtension::Exe
         } else if lower.ends_with(".zip") {
             FileExtension::Zip
+        } else if lower.ends_with(".app.tar.gz") {
+            // A macOS app bundle for a self-updater
+            FileExtension::Unsupported
         } else if lower.ends_with(".tar.gz") || lower.ends_with(".tgz") {
             FileExtension::TarGz
         } else if lower.ends_with(".tar.xz") {
@@ -324,45 +327,10 @@ impl FileExtension {
     fn is_likely_binary_without_extension(filename: &str) -> bool {
         let lower = filename.to_lowercase();
 
-        // Exclude common non-binary files
-        let excluded_extensions = [
-            ".md",
-            ".txt",
-            ".rst",
-            ".html",
-            ".htm",
-            ".json",
-            ".yaml",
-            ".yml",
-            ".toml",
-            ".xml",
-            ".sha256",
-            ".sha512",
-            ".sig",
-            ".asc",
-            ".pub",
-            ".pem",
-            ".deb",
-            ".rpm",
-            ".apk",
-            ".dmg",
-            ".pkg",
-            ".msi",
-            ".appimage",
-            // Compressed or archive formats wenget cannot extract
-            ".zst",
-            ".tzst",
-            ".tar",
-            ".gz",
-            ".xz",
-            ".bz2",
-            ".lz",
-            ".lzma",
-            ".rar",
-        ];
-        if excluded_extensions.iter().any(|ext| lower.ends_with(ext)) {
-            return false;
-        }
+        // A dot must belong to a version ("tool-v1.2.15-linux-x64") or come before a platform
+        // ("tool.linux-amd64"); any other extension is a format wenget cannot install
+        // (`.whl`, `.flatpak`, `.sbom`, ...)
+        let after_dot = lower.rsplit_once('.').map(|(_, ext)| ext);
 
         // Exclude source archives
         if lower.contains("source") || lower.contains("src") {
@@ -376,10 +344,13 @@ impl FileExtension {
         ];
         let has_platform_keyword = platform_keywords.iter().any(|kw| lower.contains(kw));
 
-        // If filename contains platform keywords and has no common archive extension,
-        // it's likely an uncompressed binary
+        // If filename contains platform keywords and has no extension, it's likely an
+        // uncompressed binary
         if has_platform_keyword {
-            return true;
+            return after_dot.is_none_or(|ext| {
+                ext.starts_with(|c: char| c.is_ascii_digit())
+                    || platform_keywords.iter().any(|kw| ext.starts_with(kw))
+            });
         }
 
         // Also check for files that have no extension at all (common for Unix binaries)
@@ -2232,6 +2203,32 @@ mod tests {
         let native = Platform::new(Os::Linux, Arch::X86_64);
         let m = native.find_best_match(&available(&["wappman-linux-v1.0.6.tar.gz"]));
         assert_eq!(m[0].fallback_type, None);
+    }
+
+    /// PL-3
+    #[test]
+    fn test_unknown_extensions_are_not_binaries() {
+        for name in [
+            "openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_x86_64.whl",
+            "rustdesk-1.5.5-x86_64.flatpak",
+            "nvim-linux-x86_64.appimage.zsync",
+            "DBX_x64.app.tar.gz",
+            "deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff",
+            "tool-linux-amd64.tar.gz.bundle",
+            "tool-linux-amd64.sbom",
+            "tool-linux-amd64.sha256sum",
+        ] {
+            assert!(platforms_of(name).is_empty(), "{name}");
+        }
+        for name in [
+            "jq-linux-amd64",
+            "mise-v2026.12.15-linux-x64",
+            "tool-linux-x86_64-1.2.3",
+            "tool-1.2.x86_64",
+            "tool.linux-amd64",
+        ] {
+            assert_eq!(platforms_of(name), ["linux-x86_64"], "{name}");
+        }
     }
 
     /// Every asset in the latest release of every bucket package (2026-12-23) and the platforms

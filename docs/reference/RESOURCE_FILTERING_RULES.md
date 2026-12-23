@@ -65,13 +65,12 @@ Implementation: `BinarySelector::score_parsed`.
 ### 1.3 Filename parsing sub-rules (`ParsedAsset::from_filename`)
 
 #### Extension detection (`FileExtension::from_filename`, in order)
-`.exe` → `.zip` → `.tar.gz`/`.tgz` → `.tar.xz` → `.tar.bz2` → `.7z` → bare-binary check → `Unsupported`.
+`.exe` → `.zip` → `.app.tar.gz` (macOS app bundle, `Unsupported`) → `.tar.gz`/`.tgz` → `.tar.xz` → `.tar.bz2` → `.7z` → bare-binary check → `Unsupported`.
 
 **Bare-binary check** (`is_likely_binary_without_extension`, in order):
-1. Exclude non-binary extensions: `.md .txt .rst .html .htm .json .yaml .yml .toml .xml .sha256 .sha512 .sig .asc .pub .pem .deb .rpm .apk .dmg .pkg .msi .appimage`
-2. Exclude filenames containing `source` / `src`
-3. Filename contains a platform keyword (windows/win64/win32/linux/darwin/macos/osx/mac/freebsd/x86_64/amd64/x64/aarch64/arm64/armv7/i686/x86/i386) → **treated as a bare binary**
-4. No extension and the filename contains none of readme/license/copying/changelog/authors/news/todo/makefile/dockerfile/vagrantfile/gemfile/rakefile → treated as a bare binary
+1. Exclude filenames containing `source` / `src`
+2. Filename contains a platform keyword (windows/win64/win32/linux/darwin/macos/osx/mac/freebsd/x86_64/amd64/x64/aarch64/arm64/armv7/i686/x86/i386) → a bare binary only if it has no extension: no dot, or the text after the last dot starts with a digit (`tool-v1.2.15-linux-x64`) or a platform keyword (`tool.linux-amd64`). Any other extension (`.whl`, `.flatpak`, `.snap`, `.zsync`, `.bundle`, …) is `Unsupported`
+3. No extension and the filename contains none of readme/license/copying/changelog/authors/news/todo/makefile/dockerfile/vagrantfile/gemfile/rakefile → treated as a bare binary
 
 > Note: this list, G1 (`should_exclude`), and Stage 3's `is_excluded_file` are **three independent
 > lists serving different stages; do not merge them**.
