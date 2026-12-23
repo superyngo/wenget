@@ -1104,7 +1104,7 @@ fastfetch	fastfetch-openbsd-amd64.tar.gz
 fastfetch	fastfetch-openbsd-amd64.zip	
 fastfetch	fastfetch-solaris-amd64.tar.gz	
 fastfetch	fastfetch-solaris-amd64.zip	
-fastfetch	fastfetch-tvos-aarch64.tar.gz	linux-aarch64
+fastfetch	fastfetch-tvos-aarch64.tar.gz	
 fastfetch	fastfetch-tvos-aarch64.zip	
 fastfetch	fastfetch-windows-aarch64.7z	windows-aarch64
 fastfetch	fastfetch-windows-aarch64.zip	windows-aarch64

@@ -75,7 +75,7 @@ Implementation: `BinarySelector::score_parsed`.
 > lists serving different stages; do not merge them**.
 
 #### OS detection (`ParsedAsset::detect_os`, in order)
-0. **Unsupported OS** (`UNSUPPORTED_OSES`, whole words): `android androideabi ios openbsd netbsd dragonfly dragonflybsd solaris sunos illumos omnios haiku` → OS unknown (dropped by G4), even next to a supported one (`aarch64-linux-android`). As the **first** word it may be the program's name: rule 1 still applies, rules 2-5 do not.
+0. **Unsupported OS** (`UNSUPPORTED_OSES`, whole words): `android androideabi ios tvos watchos visionos openbsd netbsd dragonfly dragonflybsd solaris sunos illumos omnios haiku` → OS unknown (dropped by G4), even next to a supported one (`aarch64-linux-android`). As the **first** word it may be the program's name: rule 1 still applies, rules 2-5 do not.
 1. Explicit OS keywords, **checked in the fixed order [MacOS, FreeBSD, Linux, Windows]** ("darwin" contains the substring "win", so historically macOS had to come before Windows; the current word-boundary matching in `ParsedAsset::contains_keyword` also prevents such substring false positives, and the order is kept for determinism):
    - Windows: `windows win64 win32 winarm64 pc-windows win`
    - Linux: `linux unknown-linux`
@@ -145,8 +145,6 @@ score, highest first.
    - Both OS and arch parsed → go through `find_best_match`
    - Only OS → fill in the arch with `Os::default_arch` (fails for FreeBSD, which has no default)
 3. If the override names a compiler/libc (e.g. musl) and that variant exists → **moved to first place** (score 2000).
-
----
 
 ### 2.4 Named and installed variants (`platform_with_variant`, `src/commands/add.rs`)
 

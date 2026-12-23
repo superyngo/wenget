@@ -434,6 +434,9 @@ const UNSUPPORTED_OSES: &[&str] = &[
     "android",
     "androideabi",
     "ios",
+    "tvos",
+    "watchos",
+    "visionos",
     "openbsd",
     "netbsd",
     "dragonfly",
@@ -2155,6 +2158,7 @@ mod tests {
             "fastfetch-haiku-amd64.tar.gz",
             "fastfetch-omnios-amd64.tar.gz",
             "fastfetch-ios-aarch64.tar.gz",
+            "fastfetch-tvos-aarch64.tar.gz",
             "android-arm64.tar.gz",
         ] {
             assert!(platforms_of(name).is_empty(), "{name}");
