@@ -231,3 +231,48 @@ fn reinstall_keeps_single_record() {
     assert!(sb.record("hello").is_file());
     assert!(sb.launcher("hello").is_some());
 }
+
+#[test]
+fn taken_command_gets_a_suffix_and_delete_keeps_the_other_launcher() {
+    let sb = Sandbox::new();
+    let archive = sb.tool_archive();
+    let script = sb.script();
+    let run = |args: &[&str]| sb.wenget().args(args).assert().success();
+    // `mytool` owns the command `hello`, then a script package `hello` arrives
+    run(&["add", "-y", arg(&archive)]);
+    run(&["rename", "mytool", "hello"]);
+    run(&["add", "-y", arg(&script)]);
+    assert!(sb.launcher("hello-1").is_some(), "taken name is suffixed");
+
+    run(&["del", "-y", "hello"]);
+    assert!(sb.launcher("hello-1").is_none());
+    let kept = sb.launcher("hello").expect("mytool's launcher is kept");
+    let out = std::process::Command::new(kept)
+        .arg("--version")
+        .output()
+        .unwrap();
+    assert!(String::from_utf8_lossy(&out.stdout).starts_with("wenget "));
+}
+
+#[test]
+fn install_refuses_to_replace_a_user_file() {
+    let sb = Sandbox::new();
+    let script = sb.script();
+    let bin = sb.root().join("bin");
+    fs::create_dir_all(&bin).unwrap();
+    let mine = bin.join(if cfg!(windows) { "hello.cmd" } else { "hello" });
+    fs::write(&mine, "my program").unwrap();
+
+    sb.wenget()
+        .args(["add", "-y", arg(&script)])
+        .assert()
+        .failure();
+    assert_eq!(fs::read_to_string(&mine).unwrap(), "my program");
+    assert!(!sb.app_dir("hello").exists(), "nothing half-installed");
+
+    sb.wenget()
+        .args(["add", "-y", arg(&script), "-c", "greet"])
+        .assert()
+        .success();
+    assert_eq!(fs::read_to_string(&mine).unwrap(), "my program");
+}

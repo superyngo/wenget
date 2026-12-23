@@ -11,7 +11,7 @@ use crate::installer::{
     create_script_launcher, detect_script_type, download_script, extract_script_name,
     input_detector::{detect_input_type, InputType},
     install_script,
-    launcher::claim_command_name,
+    launcher::{claim_command_name, remove_launcher},
     local::install_local_file,
     read_local_script,
 };
@@ -1620,9 +1620,6 @@ fn install_script_from_bucket(
     // Download script content
     let content = download_script(url)?;
 
-    // Determine the final command name
-    let command_name = custom_name.unwrap_or(name);
-
     // Keep a name set by `wenget rename` when the script is reinstalled/updated
     let renamed = match custom_name {
         Some(_) => None,
@@ -1636,17 +1633,17 @@ fn install_script_from_bucket(
         paths,
         installed,
         name,
-        renamed.as_deref().unwrap_or(command_name),
+        custom_name.or(renamed.as_deref()).unwrap_or(name),
     )?;
 
     println!("  Installing script as '{}'...", launcher_name);
 
     // Install script to app directory
-    let files = install_script(paths, command_name, &content, &script_type)?;
+    let files = install_script(paths, name, &content, &script_type)?;
     let script_file = files
         .first()
         .cloned()
-        .unwrap_or_else(|| format!("{}.{}", command_name, script_type.extension()));
+        .unwrap_or_else(|| format!("{}.{}", name, script_type.extension()));
 
     println!("  Command will be available as: {}", launcher_name);
 
@@ -1655,9 +1652,19 @@ fn install_script_from_bucket(
     create_script_launcher(
         paths,
         &launcher_name,
-        &paths.app_dir(command_name).join(&script_file),
+        &paths.app_dir(name).join(&script_file),
         &script_type,
     )?;
+
+    // `-c` on a reinstall replaces the previous command name
+    if let Some(old) = installed.get_package(name) {
+        for old_cmd in old.executables.values().filter(|c| **c != launcher_name) {
+            // The new files are in place: a leftover launcher must not stop the record
+            if let Err(e) = remove_launcher(paths, old_cmd, &[&paths.app_dir(name)]) {
+                println!("  {} {:#}", "⚠".yellow(), e);
+            }
+        }
+    }
 
     // Create executables map
     let mut executables = HashMap::new();
@@ -1666,12 +1673,12 @@ fn install_script_from_bucket(
     // Create installed package info
     let inst_pkg = InstalledPackage {
         schema_version: crate::core::manifest::CURRENT_SCHEMA_VERSION,
-        repo_name: command_name.to_string(),
+        repo_name: name.to_string(),
         variant: None,
         version: "script".to_string(),
         platform: std::env::consts::OS.to_string(),
         installed_at: Utc::now(),
-        install_path: paths.app_dir(command_name).display().to_string(),
+        install_path: paths.app_dir(name).display().to_string(),
         executables,
         source: PackageSource::Script {
             origin: origin.to_string(),

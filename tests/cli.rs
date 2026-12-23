@@ -186,3 +186,47 @@ fn init_is_idempotent_and_leaves_shell_rc_alone_under_wenget_root() {
     let buckets = sb.stdout(&["bucket", "list"]);
     assert!(buckets.contains("Total: 1 bucket(s)"), "{buckets}");
 }
+
+/// `-c` names the launcher only: files and record stay under the script's own name
+#[cfg(unix)]
+#[test]
+fn bucket_script_with_custom_command_deletes_cleanly() {
+    let sb = Sandbox::new();
+    let script_url = serve("#!/bin/sh\necho hi\n".to_string()).replace("manifest.json", "greet.sh");
+    let body = serde_json::json!({
+        "packages": [],
+        "scripts": [{
+            "name": "greet",
+            "description": "a fixture script",
+            "repo": "https://github.com/fx/greet",
+            "platforms": { "bash": { "url": script_url } }
+        }]
+    })
+    .to_string();
+    let url = serve(body);
+    let ls = |dir: &str| {
+        let mut names: Vec<_> = fs::read_dir(sb.root().join(dir))
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .collect();
+        names.sort();
+        names
+    };
+
+    sb.stdout(&["bucket", "add", "fx", &url]);
+    sb.stdout(&["add", "-y", "greet", "-c", "hey"]);
+    assert_eq!(
+        (ls("apps"), ls("bin")),
+        (vec!["greet".into()], vec!["hey".into()])
+    );
+
+    // A second `-c` replaces the first command name
+    sb.stdout(&["add", "-y", "greet", "-c", "yo"]);
+    assert_eq!(
+        (ls("apps"), ls("bin")),
+        (vec!["greet".into()], vec!["yo".into()])
+    );
+
+    sb.stdout(&["del", "-y", "greet"]);
+    assert!(ls("apps").is_empty() && ls("bin").is_empty());
+}

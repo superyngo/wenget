@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-23
 
+- fix(add): `add <bucket script> -c NAME` keeps files and record under the script's own name, so `del <script>` removes everything; scripts installed with `-c` by older versions are cleaned up by `del NAME` (audit CM-7)
 - fix(rename): `rename X X`, or renaming to another command of the same package, is refused instead of deleting the launcher; `wenget` is reserved (audit CM-8)
 - fix(init): first-time `init` no longer deletes the wenget binary when it already sits in the bin directory (README Method 3), nor another program of that name (audit CM-2)
 - fix(delete,update): launchers whose target is already gone are now removed, and `del` no longer removes a launcher that belongs to another package or a file of yours under the same name (audit IN-3)
