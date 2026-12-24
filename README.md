@@ -119,7 +119,7 @@ wenget del ripgrep
   - `-c, --command <name>` - Custom command name (overrides default executable name)
     - If another package already uses the name, a number is added (`name-1`). If the bin directory holds a file wenget did not create, the install stops and leaves it alone
   - `-v, --ver <version>` - Specify version to install (e.g., `v1.0.0`, `1.0.0`). Put `-v` last without a value (`wenget add fzf -v`) to list the latest versions; an unknown version lists them too
-  - `-p, --platform <target>` - Specify target platform (e.g., `windows-x64`, `linux-x64`, `darwin-arm64`)
+  - `-p, --platform <target>` - Specify target platform (e.g., `windows-x64`, `linux-x64`, `darwin-arm64`). Put `-p` last without a value (`wenget add fzf -p`) to list the platforms; an unknown platform lists them too
   - `--variant <name>` - Install a specific variant (e.g., `--variant baseline`)
   - `--no-suffix` - Don't append variant suffix to command name
   - `--skip-checksum` - Install unverified when the checksum lookup fails on the network (a mismatch still aborts)

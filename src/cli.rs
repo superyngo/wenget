@@ -49,9 +49,9 @@ pub enum Commands {
         #[arg(short = 'c', long = "command")]
         script_name: Option<String>,
 
-        /// Specify target platform (e.g., windows-x64, linux-x64, darwin-arm64)
+        /// Specify target platform (e.g., windows-x64, linux-x64, darwin-arm64); without a value, list the platforms
         #[arg(short = 'p', long = "platform")]
-        platform: Option<String>,
+        platform: Option<Option<String>>,
 
         /// Specify version to install (e.g., v1.0.0, 1.0.0); without a value, list the versions
         #[arg(short = 'v', long = "ver")]

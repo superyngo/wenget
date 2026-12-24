@@ -758,6 +758,47 @@ fn versions_are_listed_for_a_missing_or_unknown_one() {
     assert!(text.contains("wenget add demo -v"), "{text}");
 }
 
+/// PL-14: `-p` without a value lists the platforms of the release that would be installed
+#[test]
+fn platforms_are_listed_for_a_missing_one() {
+    let sb = Sandbox::with_demo_installed();
+    let latest = "/api/repos/fx/demo/releases/latest";
+    let mut release: serde_json::Value =
+        serde_json::from_slice(&sb.fx.routes.lock().unwrap()[latest].1).unwrap();
+    let mut assets = Vec::new();
+    for triple in ["x86_64-pc-windows-msvc", "aarch64-apple-darwin"] {
+        let mut asset = release["assets"][0].clone();
+        asset["name"] = format!("demo-{triple}.zip").into();
+        assets.push(asset);
+    }
+    release["assets"] = serde_json::json!(assets);
+    let tag = "/api/repos/fx/demo/releases/tags/v0.5.0";
+    sb.fx.set(latest, 200, release.to_string());
+    release["assets"] = serde_json::json!([assets[0]]);
+    release["tag_name"] = "v0.5.0".into();
+    sb.fx.set(tag, 200, release.to_string());
+
+    let info = serde_json::json!({ "name": "demo", "html_url": FX });
+    sb.fx.set("/api/repos/fx/demo", 200, info.to_string());
+
+    let before = sb.version();
+    for name in ["demo", FX, "de*"] {
+        let text = sb.ok(&["add", name, "-p"]);
+        let mac = text.find("\n  macos-aarch64").expect(&text);
+        assert!(mac < text.find("\n  windows-x86_64").expect(&text));
+        assert!(!text.contains("Installing"), "{text}");
+    }
+    let text = sb.ok(&["add", "demo", "-v", "v0.5.0", "-p"]);
+    assert!(!text.contains("macos-aarch64"), "{text}");
+    assert!(text.contains("add demo -v v0.5.0 -p windows-"), "{text}");
+    assert_eq!(sb.version(), before);
+
+    let (ok, text) = sb.run(&["add", "./nope.sh", "-p"]);
+    assert!(!ok && text.contains("Only packages"), "{text}");
+    let text = sb.ok(&["add", "-p", "demo"]);
+    assert!(text.contains("wenget add demo -p"), "{text}");
+}
+
 /// PL-9: a tag prefix is hidden, but kept in the record because `add -v` needs the full tag
 #[test]
 fn tag_prefix_is_hidden_from_displayed_versions() {

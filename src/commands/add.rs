@@ -188,6 +188,82 @@ fn print_versions(github: &GitHubProvider, name: &str, repo: &str) -> Result<()>
     Ok(())
 }
 
+/// `add <name>... -p` without a value: print the platforms of the release that would be installed
+pub fn list_platforms(names: Vec<String>, version: Option<String>) -> Result<()> {
+    if names.is_empty() {
+        println!("Usage: wenget add <name|url>... -p");
+        return Ok(());
+    }
+    let version = version.as_deref();
+    let config = Config::new()?;
+    if !config.is_initialized() {
+        config.init()?;
+    }
+    let installed = config.load_installed()?;
+    let cache = config.get_or_rebuild_cache()?;
+    let resolver = PackageResolver::new(&installed, &cache)?.with_version(version);
+    let github = GitHubProvider::new()?;
+
+    let mut failures = 0;
+    for name in &names {
+        let found = if detect_input_type(name) != InputType::PackageName
+            || cache.find_script(name, None).is_some()
+        {
+            Err(anyhow::anyhow!("Only packages have platforms to list"))
+        } else {
+            resolver.resolve(&PackageInput::parse(name))
+        };
+        let found = match found {
+            Ok(found) => found,
+            Err(e) => {
+                eprintln!("{} {}: {:#}", "Error".red().bold(), name, e);
+                failures += 1;
+                continue;
+            }
+        };
+        for ResolvedPackage { package, source } in found {
+            let label = if crate::core::fuzzy::is_glob(name) {
+                &package.name
+            } else {
+                name
+            };
+            let target = target_package(&package, &source, version, false, |v| {
+                github.fetch_package(&package.repo, v, Some((&package).into()))
+            });
+            match target {
+                Ok(target) => print_platforms(label, &target.package, version),
+                Err(e) => {
+                    report_version_error(&github, label, &package.repo, &e);
+                    failures += 1;
+                }
+            }
+        }
+    }
+
+    if failures > 0 {
+        anyhow::bail!("{} package(s) could not be listed", failures);
+    }
+    Ok(())
+}
+
+/// Print the platforms of `package` in the form that `-p` takes
+fn print_platforms(name: &str, package: &crate::core::Package, version: Option<&str>) {
+    let mut platforms: Vec<&str> = package.platforms.keys().map(String::as_str).collect();
+    platforms.sort_unstable();
+    let Some(first) = platforms.first() else {
+        println!("No installable platform of {name} found");
+        return;
+    };
+    println!("{}", format!("Platforms of {name}:").bold());
+    for platform in &platforms {
+        println!("  {platform}");
+    }
+    let here = Platform::current().find_best_match(&package.name, &package.platforms);
+    let example = here.first().map_or(*first, |m| &m.platform_id);
+    let version = version.map_or(String::new(), |v| format!(" -v {v}"));
+    println!("Install one with: wenget add {name}{version} -p {example}");
+}
+
 /// Report why the requested version cannot be installed; if it does not exist, list those that do
 fn report_version_error(github: &GitHubProvider, name: &str, repo: &str, e: &anyhow::Error) {
     if !is_not_found(e) {
@@ -219,6 +295,10 @@ pub fn run_with(
         println!("{}", "No package names or URLs provided".yellow());
         if let Some(v) = &opts.version {
             println!("'{v}' was read as the version. To list the versions of a package, put -v last: wenget add {v} -v");
+            return Ok(());
+        }
+        if let Some(p) = &opts.platform {
+            println!("'{p}' was read as the platform. To list the platforms of a package, put -p last: wenget add {p} -p");
             return Ok(());
         }
         println!("Usage: wenget add <name|url>...");

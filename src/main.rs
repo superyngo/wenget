@@ -50,6 +50,13 @@ fn main() {
 
         Commands::Add {
             names,
+            platform: Some(None),
+            pkg_version,
+            ..
+        } => commands::add::list_platforms(names, pkg_version.flatten()),
+
+        Commands::Add {
+            names,
             yes,
             script_name,
             platform,
@@ -62,7 +69,7 @@ fn main() {
             commands::add::InstallOptions {
                 yes,
                 script_name,
-                platform,
+                platform: platform.flatten(),
                 version: pkg_version.flatten(),
                 variant_filter: variant,
                 no_suffix,
