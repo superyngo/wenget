@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-24
+
+- build(deps): update `indicatif` to 0.18, `console` to 0.16, `toml` to 1.2, `dirs` to 7 and `sevenz-rust2` to 0.25, which rejects more malformed 7z archives instead of panicking; the unmaintained `number_prefix` is gone
+
 ## [4.3.0] - 2026-12-24
 
 ### 2026-12-24
