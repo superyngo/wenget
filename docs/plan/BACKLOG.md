@@ -28,6 +28,7 @@ last checked against the tree — not when it was opened.
 |---|---|---|---|
 | IN-10 Workflow expression injection (`inputs.version`, `head_branch` interpolated into `run:`) and a missing `ref:` means `workflow_dispatch` can attach wrong-commit binaries to an old release. | 61ba1b6 | The next manual run of the release workflow builds the given tag in every job (the tag-triggered release v4.2.2 worked) | Fix the `ref:` expression |
 | DL-2 bucket fetch failure swallowed as "All packages are up to date" (sandbox real-binary repro: 503 bucket → before `exit=0` "All packages are up to date", after `exit=1` "Could not check 1 package(s) for updates: foo"; cache kept its package) | 35c8087 | `wenget update` on ezpad with this build checks every bucket package and upgrades `oh-my-pi` past 18.12.6 | Reopen DL-2 with the ezpad output |
+| Release workflow on `upload-artifact` v7, `download-artifact` v8 and `action-gh-release` v3; CI does not run it | the commit that replaces Dependabot PRs #17 to #20 | The next tag-triggered release publishes the notes, `SHA256SUMS` and all 13 binaries | Revert that commit and rerun the release |
 
 ## Awaiting external
 
@@ -41,12 +42,12 @@ last checked against the tree — not when it was opened.
 |---|---|---|---|
 | Real `~/.wenget` state after IM-5 test | State is consistent (fd 10.5.0 from bucket wenget, launcher `~/.local/bin/fd`), prior state unknown | User reports fd issues | 2026-09-23 |
 | `chrono` unmaintained (RUSTSEC-2026-0543), direct dependency | Warning only, no vulnerability; replacing it is outside the audit fixing plan | Advisory escalates | 2026-12-23 |
-| `number_prefix` unmaintained (RUSTSEC-2025-0119), pulled in by `indicatif` | Warning only, no vulnerability; needs an `indicatif` upgrade | Advisory escalates or `indicatif` bump lands | 2026-09-23 |
 
 ## Done
 
 | ID | Finding | Closed by |
 |---|---|---|
+| DEP-3 | `number_prefix` unmaintained (RUSTSEC-2025-0119), pulled in by `indicatif` | 3a31547 |
 | PL-14 | `add <name> -p` without a value only gives clap's usage error and does not list the platforms the package has. PL-13 did this for `-v` only; an unknown `-p` value already lists them. | 281e4e3 |
 | PL-13 | `add <name> -v` without a value only gives clap's usage error, and an unknown version gives an HTTP 404 after a plan that shows the latest release's link. Neither lists the versions that can be installed. | f9b3624 |
 | PL-12 | `add codex -y` installs every variant: 8 packages, and two more archives that hold only debug symbols fail, so the command exits 1. Seen with v4.2.2 on Linux aarch64. | dea9162 |
