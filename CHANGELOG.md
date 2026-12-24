@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-24
+
 ### 2026-12-24
 
 - feat(add): `add <name> -p` without a value lists the platforms the package can be installed for; with `-v <version>`, those of that version (PL-14)
@@ -489,7 +491,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scripts.
 - fix(search): truncating descriptions no longer panics on multi-byte (CJK/emoji) text.
 
-[Unreleased]: https://github.com/superyngo/wenget/compare/v4.2.2...HEAD
+[Unreleased]: https://github.com/superyngo/wenget/compare/v4.3.0...HEAD
+[4.3.0]: https://github.com/superyngo/wenget/compare/v4.2.2...v4.3.0
 [4.2.2]: https://github.com/superyngo/wenget/compare/v4.2.1...v4.2.2
 [4.2.1]: https://github.com/superyngo/wenget/compare/v4.2.0...v4.2.1
 [4.2.0]: https://github.com/superyngo/wenget/compare/v4.1.0...v4.2.0
