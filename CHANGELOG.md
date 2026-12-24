@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-24
 
 - feat(add): `add <name> -p` without a value lists the platforms the package can be installed for; with `-v <version>`, those of that version (PL-14)
+- docs: close PL-14
 
 ### 2026-12-23
 
