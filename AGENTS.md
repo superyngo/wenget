@@ -24,7 +24,7 @@ User-level instructions win a contradiction with this file, except for `conduct.
 ## This repo
 
 - `docs/memo/` is the human's free space: read or tidy it only when asked, never write session output there, and never treat it as instruction or as evidence of behavior ([docs/memo/README.md](docs/memo/README.md)).
-- **Sandbox manual runs**: always pass `env WENGET_ROOT=/tmp/wg-...` when testing the real binary locally, so operations do not touch the developer's real `~/.wenget` ([ARCHITECTURE.md](docs/reference/ARCHITECTURE.md)).
+- **Sandbox manual runs**: always pass `env WENGET_ROOT="$PWD/docs/tmp/<agent>-scratch/wg-..."` when testing the real binary locally, so operations do not touch the developer's real `~/.wenget` ([ARCHITECTURE.md](docs/reference/ARCHITECTURE.md)).
 - Commands, testing notes and where module structure lives: [development.md](docs/reference/development.md).
 - Code follows the conventions in [code-style.md](docs/reference/code-style.md).
 - Releases follow the runbook in [releasing.md](docs/reference/releasing.md); its step 8 sweeps `docs/tmp/`.
