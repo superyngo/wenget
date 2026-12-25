@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-25
 
+- docs: update to repo-guides 5.4.0 (instructions v8: `conduct.approve-change` exempts records `conduct.record-now` requires; no new MUST, no skipped hunks); `docs.backlog-archive`: 129 older Done rows moved verbatim to `docs/plan/BACKLOG-done.md`
 - docs: add `docs/note/` with six lessons harvested from `2026-11-25..50d0d4f` and the harvest scan point; `CONTEXT.md` lists the folder
 
 ### 2026-12-24

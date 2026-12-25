@@ -43,4 +43,5 @@ another key still resets every preference (backlog DL-1).
 
 - [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md): CM-3, CM-6, CM-10, CM-11, CM-12, PL-8
 - [2026-11-13 audit](../audit/2026-11-13-full-codebase-audit.md): checksum probe
-- [Backlog](../plan/BACKLOG.md): LA-5, DL-1, DL-2
+- [Backlog](../plan/BACKLOG.md): DL-1, DL-2
+- [Backlog, done archive](../plan/BACKLOG-done.md): LA-5
