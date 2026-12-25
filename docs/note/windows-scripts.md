@@ -14,7 +14,7 @@ unless the script exits, on the same line that deletes the script: `del /f /q "%
 Reproduced and verified on a Windows CI runner, as a user without administrator rights named `Zoë王`,
 which is also how to test this without a Windows machine. Not tested on a physical Windows desktop.
 
-- Sent (2026-12-25) → rust-crossplatform-app: platform practices gain the batch-script traps and the CI-runner check
+- Absorbed (2026-12-25): rust-crossplatform-app 1.2.0 `platform-practices.md`, Windows
 
 ### 2. An installer run by `irm | iex` must not call `exit`, and must check native exit codes
 
@@ -26,7 +26,7 @@ Checked in Windows PowerShell 5.1 and PowerShell 7, old script against new.
 The same session also keeps the script's functions and `$ErrorActionPreference` afterwards. This was
 read from the code and is not fixed (backlog IN-11).
 
-- Sent (2026-12-25) → rust-crossplatform-app: platform practices gain the rules for one-line PowerShell installers
+- Absorbed (2026-12-25): rust-crossplatform-app 1.2.0 `platform-practices.md`, Windows
 
 ## Cases
 

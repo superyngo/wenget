@@ -10,7 +10,7 @@ checksum probe answered 403, 429 or 5xx had likewise counted as "no checksum pub
 audit). Only a 404 means that something does not exist; any other failure is shown as what it is, and
 is not worked around with guessed values.
 
-- Sent (2026-12-25) → wens-dev-principles: new `cli` rule, a failed lookup is not an absent result
+- Absorbed (2026-12-25): wens-dev-principles 2.5.0 `cli.unknown-not-absent`
 
 ### 2. Data kept after a failed fetch needs the failure recorded per source
 
@@ -24,7 +24,7 @@ removed source, not only a passing error.
 
 Reproduced through the real binary against a local HTTP fixture.
 
-- Sent (2026-12-25) → wens-dev-principles: `sync` rule for a copy kept from several sources, near `sync.absence-is-not-deletion`
+- Absorbed (2026-12-25): wens-dev-principles 2.5.0 `sync.failure-per-source`
 
 ### 3. A broken config file must not stop the program or move its files
 
@@ -37,7 +37,7 @@ as it is (`c587c72`).
 A broken `custom_bin_path` line itself still falls back to the default. An out-of-range value in
 another key still resets every preference (backlog DL-1).
 
-- Sent (2026-12-25) → wens-dev-principles: new `cli` rule on reading a broken config
+- Absorbed (2026-12-25): wens-dev-principles 2.5.0 `files.broken-config`
 
 ## Cases
 

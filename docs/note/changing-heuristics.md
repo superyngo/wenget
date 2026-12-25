@@ -14,7 +14,7 @@ A tighter rule also meets what the old one already installed: variants no longer
 made every `update` fail (`1cfa962`). The snapshot does not find wrong results it already holds: the
 tvOS, watchOS and visionOS builds were found by installing in a container (`41aa559`).
 
-- Sent (2026-12-25) → wens-dev-principles: `debug` rule beside `debug.freeze-table`: snapshot the whole real input first, review the diff, handle state made by the old rule
+- Absorbed (2026-12-25): wens-dev-principles 2.5.0 `debug.snapshot-before-rule-change`
 
 ## Cases
 
