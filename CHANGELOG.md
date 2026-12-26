@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-26
+
+- docs: a session start reads the three most recent changelog days, not the whole file (`CONTEXT.md` §Reading order)
+
 ### 2026-12-25
 
 - docs: the six lessons are absorbed by the skills repo; open RW-1 (glibc of the gnu builds, tests before publishing)

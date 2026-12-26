@@ -28,6 +28,6 @@ VCS: git
    (asset-filtering rules, architecture notes, development commands, code style, release runbook,
    archived changelogs); module structure lives in each file's `//!` docs.
 3. [`docs/adr/README.md`](docs/adr/README.md) — why the shape is what it is.
-4. `CHANGELOG.md` — what changed recently; older series in
+4. `CHANGELOG.md`: the three most recent `### YYYY-MM-DD` days — what changed recently; older series in
    [`docs/reference/changelog/`](docs/reference/changelog/README.md).
 5. [`docs/plan/BACKLOG.md`](docs/plan/BACKLOG.md) — what is still open.
