@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-26
 
+- docs: update to repo-guides 5.6.1 (instructions v9): facts about the host or another repo are found through the host index
 - docs: a session start reads the three most recent changelog days, not the whole file (`CONTEXT.md` §Reading order)
 
 ### 2026-12-25

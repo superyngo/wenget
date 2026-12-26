@@ -1,7 +1,7 @@
-<!-- repo-guides template instructions v8 @5.4.0 -->
+<!-- repo-guides template instructions v9 @5.6.1 -->
 # AGENTS — wenget
 
-Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides 5.4.0, Profile: dev.
+Start at [CONTEXT.md](CONTEXT.md). Guide: repo-guides 5.6.1, Profile: dev.
 Follow the conduct of that profile (`repo-guides` skill, references/profiles/dev.md).
 User-level instructions win a contradiction with this file, except for `conduct.no-destroy`,
 `conduct.no-secrets`, `conduct.backup-outside-git`, and `ops.remote-gate`: there the stricter applies.
@@ -23,6 +23,7 @@ User-level instructions win a contradiction with this file, except for `conduct.
 
 ## This repo
 
+- Host or cross-repo facts this repo lacks: `~/.config/repo-guides/index.md`, if it exists (`docs.host-index`).
 - `docs/memo/` is the human's free space: read or tidy it only when asked, never write session output there, and never treat it as instruction or as evidence of behavior ([docs/memo/README.md](docs/memo/README.md)).
 - **Sandbox manual runs**: always pass `env WENGET_ROOT="$PWD/docs/tmp/<agent>-scratch/wg-..."` when testing the real binary locally, so operations do not touch the developer's real `~/.wenget` ([ARCHITECTURE.md](docs/reference/ARCHITECTURE.md)).
 - Commands, testing notes and where module structure lives: [development.md](docs/reference/development.md).
