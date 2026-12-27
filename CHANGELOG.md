@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-28
+
+- docs: the v4.4.0 release run verified the RW-1 and Node 24 action changes; drop both from Pending verification
+
 ## [4.4.0] - 2026-12-28
 
 ### 2026-12-27
