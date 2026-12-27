@@ -98,6 +98,7 @@ impl DownloadOptions {
         Self {
             connections: prefs
                 .download_connections
+                .and_then(|n| u8::try_from(n).ok())
                 .unwrap_or(Self::DEFAULT_CONNECTIONS),
         }
     }

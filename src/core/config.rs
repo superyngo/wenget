@@ -248,8 +248,12 @@ impl Config {
 }
 
 /// Return `preferences` if valid, otherwise warn and return the defaults, keeping a usable
-/// bin directory
-fn validated_or_default(preferences: Preferences) -> Preferences {
+/// bin directory. A bad `download_connections` resets only itself.
+fn validated_or_default(mut preferences: Preferences) -> Preferences {
+    if let Err(e) = preferences.validate_connections() {
+        log::warn!("Invalid value in config.toml: {e}; using the default for it");
+        preferences.download_connections = None;
+    }
     match preferences.validate() {
         Ok(()) => preferences,
         Err(e) => {
@@ -290,6 +294,22 @@ mod tests {
             ..Preferences::default()
         };
         assert!(validated_or_default(valid).custom_bin_path.is_some());
+    }
+
+    /// DL-1
+    #[test]
+    fn test_bad_download_connections_resets_only_itself() {
+        let tmp = TempDir::new().unwrap();
+        let file = tmp.path().join("config.toml");
+        for n in ["0", "17", "300", "-1"] {
+            let text = format!(
+                "preferred_platform = \"x86_64-unknown-linux-musl\"\ndownload_connections = {n}\n"
+            );
+            fs::write(&file, text).unwrap();
+            let got = validated_or_default(Preferences::load(&file).unwrap());
+            assert_eq!(got.download_connections, None, "{n}");
+            assert!(got.preferred_platform.is_some(), "{n}");
+        }
     }
 
     #[test]

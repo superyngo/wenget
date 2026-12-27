@@ -28,7 +28,7 @@ pub struct Preferences {
     ///
     /// 1 disables segmented downloads.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub download_connections: Option<u8>,
+    pub download_connections: Option<i64>,
 }
 
 impl Preferences {
@@ -141,6 +141,11 @@ impl Preferences {
             }
         }
 
+        self.validate_connections()
+    }
+
+    /// Check `download_connections` alone
+    pub fn validate_connections(&self) -> Result<()> {
         if let Some(n) = self.download_connections {
             if !(1..=16).contains(&n) {
                 anyhow::bail!("download_connections must be between 1 and 16, got: {}", n);
