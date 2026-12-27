@@ -617,6 +617,17 @@ impl ParsedAsset {
             return (Some(Os::Windows), true);
         }
 
+        // A zip is used on every OS, so it needs a Windows hint beside its architecture: a word
+        // that starts with "windows" (`Microsoft.WindowsTerminal_1.25_x64`) or "portable"
+        if ext == FileExtension::Zip
+            && filename
+                .split(|c: char| !c.is_ascii_alphanumeric())
+                .any(|w| w.starts_with("windows") || w == "portable")
+            && Self::detect_arch(filename, None).is_some()
+        {
+            return (Some(Os::Windows), true);
+        }
+
         // .tar.gz / .tar.xz / .tar.bz2 / .gz / bare binaries without any OS keyword implies Linux
         // (e.g. "nnn-static-5.2.x86_64.tar.gz" or "tool-x86_64" are Linux-only conventions)
         if matches!(
@@ -1392,6 +1403,18 @@ mod tests {
             selected.unwrap().name.contains("msvc"),
             "Windows should prefer msvc over gnu"
         );
+    }
+
+    /// PL-11
+    #[test]
+    fn test_zip_needs_a_windows_hint_and_an_arch() {
+        for name in ["App.WindowsTerminal_1.2_x64.zip", "app-portable-amd64.zip"] {
+            assert_eq!(platforms_of(name), ["windows-x86_64"], "{name}");
+        }
+        assert_eq!(platforms_of("app-linux-portable-x64.zip"), ["linux-x86_64"]);
+        for name in ["app-x64.zip", "app-portable.zip", "WindowsTerminal.zip"] {
+            assert!(platforms_of(name).is_empty(), "{name}");
+        }
     }
 
     #[test]

@@ -75,7 +75,7 @@ Implementation: `BinarySelector::score_parsed`.
 > lists serving different stages; do not merge them**.
 
 #### OS detection (`ParsedAsset::detect_os`, in order)
-0. **Unsupported OS** (`UNSUPPORTED_OSES`, whole words): `android androideabi ios tvos watchos visionos openbsd netbsd dragonfly dragonflybsd solaris sunos illumos omnios haiku` → OS unknown (dropped by G4), even next to a supported one (`aarch64-linux-android`). As the **first** word it may be the program's name: rule 1 still applies, rules 2-5 do not.
+0. **Unsupported OS** (`UNSUPPORTED_OSES`, whole words): `android androideabi ios tvos watchos visionos openbsd netbsd dragonfly dragonflybsd solaris sunos illumos omnios haiku` → OS unknown (dropped by G4), even next to a supported one (`aarch64-linux-android`). As the **first** word it may be the program's name: rule 1 still applies, rules 2-6 do not.
 1. Explicit OS keywords, **checked in the fixed order [MacOS, FreeBSD, Linux, Windows]** ("darwin" contains the substring "win", so historically macOS had to come before Windows; the current word-boundary matching in `ParsedAsset::contains_keyword` also prevents such substring false positives, and the order is kept for determinism):
    - Windows: `windows win64 win32 winarm64 pc-windows win`
    - Linux: `linux unknown-linux`
@@ -84,8 +84,9 @@ Implementation: `BinarySelector::score_parsed`.
 2. Linux distribution names → Linux: `ubuntu debian fedora centos alpine opensuse suse gentoo manjaro archlinux`
 3. Arch Linux naming convention → Linux: filename contains `_arch-`/`-arch-` or ends with `_arch`/`-arch`
 4. `.exe` extension → Windows
-5. `.tar.gz`/`.tar.xz`/`.tar.bz2`/`.gz`/bare binary **and** the filename contains an arch keyword (x86_64/x86-64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
-6. None of the above → OS unknown (dropped by G4)
+5. `.zip` with a word that starts with `windows` (`Microsoft.WindowsTerminal_1.25_x64.zip`) or the word `portable`, **and** a detected arch → Windows. A zip without such a hint stays unknown: it may be for Linux (`fnm-arm64.zip`)
+6. `.tar.gz`/`.tar.xz`/`.tar.bz2`/`.gz`/bare binary **and** the filename contains an arch keyword (x86_64/x86-64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
+7. None of the above → OS unknown (dropped by G4)
 
 #### Arch detection (`ParsedAsset::detect_arch`, in order)
 1. **`x86` special case first** (filename contains `x86` but not `x86_64`/`x86-64`): macOS → x86_64 (32-bit Mac is obsolete); other/unknown OS → i686. See `Arch::resolve_x86_keyword`

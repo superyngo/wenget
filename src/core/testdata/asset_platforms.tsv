@@ -906,7 +906,7 @@ dbx	DBX_0.6.84_amd64.AppImage
 dbx	DBX_0.6.84_amd64.deb	
 dbx	DBX_0.6.84_arm64-browser-static.tar.gz	linux-aarch64
 dbx	DBX_0.6.84_arm64-browser-static.tar.gz.sha256	
-dbx	DBX_0.6.84_arm64-portable.zip	
+dbx	DBX_0.6.84_arm64-portable.zip	windows-aarch64
 dbx	DBX_0.6.84_arm64-portable.zip.sig	
 dbx	DBX_0.6.84_arm64-setup.exe	windows-aarch64
 dbx	DBX_0.6.84_arm64.AppImage	
@@ -917,7 +917,7 @@ dbx	DBX_0.6.84_arm64_en-US.msi
 dbx	DBX_0.6.84_x64-browser-static.tar.gz	linux-x86_64
 dbx	DBX_0.6.84_x64-browser-static.tar.gz.sha256	
 dbx	DBX_0.6.84_x64-offline-setup.exe	windows-x86_64
-dbx	DBX_0.6.84_x64-portable.zip	
+dbx	DBX_0.6.84_x64-portable.zip	windows-x86_64
 dbx	DBX_0.6.84_x64-portable.zip.sig	
 dbx	DBX_0.6.84_x64-setup.exe	windows-x86_64
 dbx	DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe	windows-x86_64
@@ -2026,9 +2026,9 @@ terminal	GroupPolicyTemplates_1.25.3551.0.zip
 terminal	Microsoft.Windows.Console.ConPTY.1.25.261221001.nupkg	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle	
 terminal	Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle_Windows10_PreinstallKit.zip	
-terminal	Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip	
-terminal	Microsoft.WindowsTerminal_1.25.3551.0_x64.zip	
-terminal	Microsoft.WindowsTerminal_1.25.3551.0_x86.zip	
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip	windows-aarch64
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_x64.zip	windows-x86_64
+terminal	Microsoft.WindowsTerminal_1.25.3551.0_x86.zip	windows-i686
 tmux-builds	LICENSES.tar.gz	
 tmux-builds	tmux-3.8a-linux-arm64.tar.gz	linux-aarch64
 tmux-builds	tmux-3.8a-linux-x86_64.tar.gz	linux-x86_64
