@@ -132,8 +132,14 @@ fn which(cmd: &str) -> bool {
 mod tests {
     use super::*;
 
+    /// One test for both cases: `EDITOR` belongs to the whole process, so two would race
     #[test]
     fn test_detect_editor() {
+        env::remove_var("VISUAL");
+        env::set_var("EDITOR", "custom-editor");
+        assert_eq!(detect_editor(), "custom-editor");
+        env::remove_var("EDITOR");
+
         let editor = detect_editor();
         assert!(!editor.is_empty());
 
@@ -141,15 +147,6 @@ mod tests {
         {
             assert_eq!(editor, "notepad.exe");
         }
-    }
-
-    #[test]
-    fn test_detect_editor_with_env() {
-        env::remove_var("VISUAL");
-        env::set_var("EDITOR", "custom-editor");
-        let editor = detect_editor();
-        assert_eq!(editor, "custom-editor");
-        env::remove_var("EDITOR");
     }
 
     #[test]

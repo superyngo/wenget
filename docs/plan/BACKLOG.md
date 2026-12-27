@@ -9,7 +9,7 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| TS-2 | 2026-12-27 | 2026-12-27 | P3 | `test_detect_editor` fails now and then on Windows: `test_detect_editor_with_env` sets `EDITOR` for the whole process while both run in parallel. Seen in 3 of 6 runs of the unit test binary. `test_single_stream_resumes_next_run` failed once in 9 runs on Linux (WSL), cause unknown. | `commands::config::tests`; `downloader::tests` | S | 20 runs in a row pass on Windows |
+| TS-3 | 2026-12-27 | 2026-12-27 | P3 | `test_single_stream_resumes_next_run` fails now and then on Linux (1 of 9 runs, then 0 of 150). A child process started by another test inherits the `flock` on `.part` until it runs its program, so the next `fetch` reports "being downloaded by another wenget process". With a test that keeps starting processes it failed in 12 of 40 runs; with an explicit `file.unlock()` before `drop(file)` in 0 of 40. | `downloader::fetch` | S | The downloader unlocks `.part` itself; 40 runs pass next to a test that keeps starting processes |
 
 ## Pending verification
 
@@ -42,6 +42,7 @@ Older rows: [BACKLOG-done.md](BACKLOG-done.md).
 
 | ID | Finding | Closed by |
 |---|---|---|
+| TS-2 | `test_detect_editor` failed now and then on Windows: `test_detect_editor_with_env` set `EDITOR` for the whole process while both ran in parallel. The downloader test noted with it is TS-3. | the commit "test: detect_editor no longer fails at random on Windows (TS-2)" |
 | CI-1 | `cargo clippy --all-targets -- -D warnings` fails on Windows: `create_symlink` has an unused non-Unix placeholder. CI runs clippy on Linux only, so lint findings in `#[cfg(windows)]` code are never seen there. | the commit "ci: run clippy on Windows too, and pass it there (CI-1)" |
 | LK-1 | No cross-process lock on the wenget root: concurrent `add`/`update`/`repair` race on `apps/`, `bin/`, the cache, and `sweep_residue` can remove a running install's staging dir. | the commit "feat: a command that changes the wenget root waits for a running one (LK-1)" |
 | AD-1 | The direct-URL install loop nests deeply and cleans up by hand instead of `CleanupGuard` like the other download sites. Re-read 2026-12-27: the ordinary branches already remove the downloaded file, so only the restructuring is left. | the commit "refactor(add): split the URL install loop into a helper (AD-1)" |

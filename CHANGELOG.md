@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor(add): installing from a URL is one helper per URL, with `CleanupGuard` for the downloaded file; what it does and prints stays the same (AD-1)
 - feat: `add`, `update`, `del`, `rename`, `repair`, `init` and the `bucket` commands that change something lock the wenget root; a second one says so and waits. Before, `repair` could remove the files of an `add` that was still running. `list`, `info`, `search` and `config` never wait (LK-1)
 - ci: clippy also runs on Windows, so `#[cfg(windows)]` code is linted; the unused Windows placeholder of `create_symlink` that made it fail is gone (CI-1)
+- test: the two `detect_editor` tests are one, as both used the process-wide `EDITOR` and failed at random on Windows; open TS-3 (a downloader test that rarely fails on Linux) (TS-2)
 
 ### 2026-12-26
 
