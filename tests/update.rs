@@ -609,6 +609,30 @@ fn unreachable_bucket_is_reported_and_retried_alone() {
     assert!(!text.contains("bad"), "recovered: {text}");
 }
 
+/// LA-3
+#[test]
+fn changing_buckets_keeps_the_copy_of_an_unreachable_one() {
+    let sb = Sandbox::new();
+    let a = sb.fx.bucket("a", &[sb.fx.release("fx", "v1.0.0")]);
+    let b = sb.fx.bucket("b", &[]);
+    sb.ok(&["bucket", "add", "a", &a]);
+    sb.ok(&["bucket", "refresh"]);
+    sb.fx.set("/a.json", 503, "");
+
+    let found = || sb.run(&["info", "demo"]).0;
+    sb.ok(&["bucket", "add", "b", &b]);
+    assert!(found(), "after bucket add");
+    assert!(sb.fx.hits("/b.json") > 0, "the new bucket is fetched");
+    sb.ok(&["bucket", "del", "b"]);
+    assert!(found(), "after bucket del");
+
+    // Another bucket under the same name does not get that copy
+    sb.ok(&["bucket", "del", "a"]);
+    let gone = format!("{}/gone.json", sb.fx.base);
+    sb.ok(&["bucket", "add", "a", &gone]);
+    assert!(!found());
+}
+
 /// PL-1: a side tool built for the preferred libc must not win over the program itself, and an
 /// installed variant is still updated from the libc it exists for
 #[cfg(unix)]

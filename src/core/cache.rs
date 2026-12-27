@@ -266,7 +266,8 @@ impl Default for ManifestCache {
 /// Build a cache from per-bucket fetch results, given in order of precedence
 ///
 /// A bucket whose fetch failed keeps its packages and scripts from `previous` (the last good
-/// copy) instead of vanishing, and is marked with `failed_at`. A bucket that was not fetched
+/// copy) instead of vanishing, and is marked with `failed_at`; a copy fetched from another URL
+/// belongs to another bucket that had this name, and is dropped. A bucket that was not fetched
 /// (`None`) keeps everything from `previous`.
 pub fn build_cache_from_results(
     buckets_with_results: Vec<(Bucket, Option<Result<SourceManifest>>)>,
@@ -318,7 +319,11 @@ pub fn build_cache_from_results(
                 );
             }
             unfetched => {
-                if let Some(prev) = previous {
+                let same_url = |prev: &&ManifestCache| {
+                    let url = prev.bucket_info(&bucket.name).and_then(|i| i.url.as_ref());
+                    url.is_none_or(|url| *url == bucket.url)
+                };
+                if let Some(prev) = previous.filter(same_url) {
                     carry_over_bucket(&mut cache, prev, &bucket.name);
                 }
                 let info = cache

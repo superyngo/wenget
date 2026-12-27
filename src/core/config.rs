@@ -13,7 +13,6 @@ use super::store::InstalledStore;
 use crate::core::bucket::BucketConfig;
 use crate::core::cache::ManifestCache;
 use anyhow::{Context, Result};
-use std::fs;
 
 /// Configuration manager
 pub struct Config {
@@ -129,14 +128,16 @@ impl Config {
         cache.save(&path)
     }
 
-    /// Invalidate cache (delete the cache file)
+    /// Mark the cache as expired, so the next use fetches the buckets again.
+    ///
+    /// The file stays: it holds the last good copy of a bucket that is down.
     pub fn invalidate_cache(&self) -> Result<()> {
-        let path = self.paths.manifest_cache_json();
-        if path.exists() {
-            fs::remove_file(&path)
-                .with_context(|| format!("Failed to remove cache file: {}", path.display()))?;
+        if !self.paths.manifest_cache_json().exists() {
+            return Ok(());
         }
-        Ok(())
+        let mut cache = self.load_cache()?;
+        cache.last_updated = chrono::DateTime::UNIX_EPOCH;
+        self.save_cache(&cache)
     }
 
     /// Get or rebuild manifest cache
@@ -270,6 +271,7 @@ fn validated_or_default(mut preferences: Preferences) -> Preferences {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
     use tempfile::TempDir;
 
     /// Build a Config rooted in a fresh temporary directory.
