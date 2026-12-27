@@ -1,13 +1,9 @@
 //! Symlink creation for Unix systems
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use std::path::Path;
 
-#[cfg(unix)]
-use anyhow::Context;
-
-/// Create a symlink (Unix only)
-#[cfg(unix)]
+/// Create a symlink
 pub fn create_symlink(target: &Path, link: &Path) -> Result<()> {
     use std::os::unix::fs::symlink;
 
@@ -34,15 +30,7 @@ pub fn create_symlink(target: &Path, link: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Placeholder for Windows (uses shim instead)
-#[cfg(not(unix))]
-pub fn create_symlink(_target: &Path, _link: &Path) -> Result<()> {
-    // On Windows, we use .cmd shims instead of symlinks
-    Ok(())
-}
-
 #[cfg(test)]
-#[cfg(unix)]
 mod tests {
     use super::*;
     use tempfile::TempDir;

@@ -9,7 +9,6 @@ last checked against the tree — not when it was opened.
 
 | ID | Opened | Verified | Pri | Finding | Evidence | Effort | Acceptance |
 |---|---|---|---|---|---|---|---|
-| CI-1 | 2026-12-27 | 2026-12-27 | P3 | `cargo clippy --all-targets -- -D warnings` fails on Windows: `create_symlink` has an unused non-Unix placeholder. CI runs clippy on Linux only, so lint findings in `#[cfg(windows)]` code are never seen there. | `installer::symlink::create_symlink`; `.github/workflows/ci.yml` `clippy` job | S | The command passes on Windows; CI runs it there too, or the owner decides not to |
 | TS-2 | 2026-12-27 | 2026-12-27 | P3 | `test_detect_editor` fails now and then on Windows: `test_detect_editor_with_env` sets `EDITOR` for the whole process while both run in parallel. Seen in 3 of 6 runs of the unit test binary. `test_single_stream_resumes_next_run` failed once in 9 runs on Linux (WSL), cause unknown. | `commands::config::tests`; `downloader::tests` | S | 20 runs in a row pass on Windows |
 
 ## Pending verification
@@ -43,6 +42,7 @@ Older rows: [BACKLOG-done.md](BACKLOG-done.md).
 
 | ID | Finding | Closed by |
 |---|---|---|
+| CI-1 | `cargo clippy --all-targets -- -D warnings` fails on Windows: `create_symlink` has an unused non-Unix placeholder. CI runs clippy on Linux only, so lint findings in `#[cfg(windows)]` code are never seen there. | the commit "ci: run clippy on Windows too, and pass it there (CI-1)" |
 | LK-1 | No cross-process lock on the wenget root: concurrent `add`/`update`/`repair` race on `apps/`, `bin/`, the cache, and `sweep_residue` can remove a running install's staging dir. | the commit "feat: a command that changes the wenget root waits for a running one (LK-1)" |
 | AD-1 | The direct-URL install loop nests deeply and cleans up by hand instead of `CleanupGuard` like the other download sites. Re-read 2026-12-27: the ordinary branches already remove the downloaded file, so only the restructuring is left. | the commit "refactor(add): split the URL install loop into a helper (AD-1)" |
 | TS-1 | Thin tests relative to size and risk: URL install loop, self-update replacement, `info`, `migrate`. Coverage is unmeasured. | the commit "test: cover URL installs, self-update, info and migration; report coverage in CI (TS-1)" |

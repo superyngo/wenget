@@ -7,7 +7,6 @@ pub mod local;
 pub mod package;
 pub mod script;
 pub mod staging;
-pub mod symlink;
 
 // Re-export commonly used items
 pub use extractor::{
@@ -25,6 +24,8 @@ pub mod shim;
 #[cfg(windows)]
 pub use shim::create_shim;
 
+#[cfg(unix)]
+pub mod symlink;
 #[cfg(unix)]
 pub use symlink::create_symlink;
 
