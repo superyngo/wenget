@@ -723,93 +723,17 @@ fn install_from_urls(
     fs::create_dir_all(&temp_dir)?;
 
     for url in urls {
-        println!("{} {}...", "Downloading".cyan(), url);
-
-        let filename = match url.split('/').next_back() {
-            Some(name) => name,
-            None => {
-                println!("  {} Invalid URL", "✗".red());
-                report.fail(url.to_string());
-                continue;
-            }
-        };
-
-        // Handle query parameters in URL
-        let filename = filename.split('?').next().unwrap_or(filename);
-        if filename.is_empty() {
-            println!("  {} URL has no file name", "✗".red());
-            report.fail(url.to_string());
-            continue;
-        }
-        // Keep the name inside the downloads dir (`\..\` on Windows, a bare `..`)
-        let filename = crate::core::paths::sanitize_path_component(filename);
-        let filename = filename.as_str();
-        let download_path = temp_dir.join(filename);
-
-        let opts = downloader::DownloadOptions::from_preferences(config.preferences());
-        match downloader::download_file(url, &download_path, &opts) {
-            Ok(_) => {
-                println!("  {} Downloaded", "✓".green());
-
-                if let Err(e) = crate::core::checksum::verify_download(
-                    url,
-                    filename,
-                    &download_path,
-                    None,
-                    skip_checksum,
-                ) {
-                    println!("  {} {}", "✗".red(), e);
-                    report.fail(url.to_string());
-                } else {
-                    println!("{} {}...", "Installing".cyan(), filename);
-
-                    match install_local_file(
-                        paths,
-                        installed,
-                        &download_path,
-                        custom_name,
-                        Some(url.to_string()),
-                    ) {
-                        Ok(inst_pkg) => {
-                            // Key the record by the app dir the installer created
-                            let name = inst_pkg.repo_name.clone();
-                            let display_names = inst_pkg.get_command_names().join(", ");
-                            if let Err(e) =
-                                record_installed(paths, installed, name.clone(), inst_pkg)
-                            {
-                                println!("  {} {:#}", "✗".red(), e);
-                                report.fail(filename.to_string());
-                            } else {
-                                println!(
-                                    "  {} Installed successfully as {}",
-                                    "✓".green(),
-                                    display_names
-                                );
-                                report.ok(name);
-                            }
-                        }
-                        Err(e) => {
-                            println!("  {} Failed to install {}: {}", "✗".red(), filename, e);
-                            report.fail(filename.to_string());
-                        }
-                    }
-                }
-            }
-            Err(e) => {
-                println!("  {} Failed to download {}: {}", "✗".red(), url, e);
-                report.fail(url.to_string());
-            }
-        }
-
-        // Clean up downloaded file
-        if download_path.exists() {
-            if let Err(e) = fs::remove_file(&download_path) {
-                log::warn!(
-                    "Failed to cleanup downloaded file: {}: {}",
-                    download_path.display(),
-                    e
-                );
-            }
+        match install_from_url(
+            config,
+            paths,
+            installed,
+            url,
+            &temp_dir,
+            custom_name,
+            skip_checksum,
+        ) {
+            Ok(name) => report.ok(name),
+            Err(failed) => report.fail(failed),
         }
         println!();
     }
@@ -818,6 +742,77 @@ fn install_from_urls(
     report.print();
 
     Ok(report.failures())
+}
+
+/// Download one URL into `temp_dir` and install it.
+///
+/// Prints the outcome. Returns the installed name, or what the summary calls the failure.
+fn install_from_url(
+    config: &Config,
+    paths: &WenPaths,
+    installed: &mut crate::core::InstalledSet,
+    url: &str,
+    temp_dir: &Path,
+    custom_name: Option<&str>,
+    skip_checksum: bool,
+) -> std::result::Result<String, String> {
+    println!("{} {}...", "Downloading".cyan(), url);
+
+    // The file name, without query parameters
+    let filename = url.split('/').next_back().unwrap_or(url);
+    let filename = filename.split('?').next().unwrap_or(filename);
+    if filename.is_empty() {
+        println!("  {} URL has no file name", "✗".red());
+        return Err(url.to_string());
+    }
+    // Keep the name inside the downloads dir (`\..\` on Windows, a bare `..`)
+    let filename = crate::core::paths::sanitize_path_component(filename);
+    let download_path = temp_dir.join(&filename);
+
+    // Removes the downloaded file on every exit path
+    let _download_guard = downloader::CleanupGuard::new(&download_path);
+    let opts = downloader::DownloadOptions::from_preferences(config.preferences());
+    if let Err(e) = downloader::download_file(url, &download_path, &opts) {
+        println!("  {} Failed to download {}: {}", "✗".red(), url, e);
+        return Err(url.to_string());
+    }
+    println!("  {} Downloaded", "✓".green());
+
+    if let Err(e) =
+        crate::core::checksum::verify_download(url, &filename, &download_path, None, skip_checksum)
+    {
+        println!("  {} {}", "✗".red(), e);
+        return Err(url.to_string());
+    }
+
+    println!("{} {}...", "Installing".cyan(), filename);
+    let inst_pkg = match install_local_file(
+        paths,
+        installed,
+        &download_path,
+        custom_name,
+        Some(url.to_string()),
+    ) {
+        Ok(inst_pkg) => inst_pkg,
+        Err(e) => {
+            println!("  {} Failed to install {}: {}", "✗".red(), filename, e);
+            return Err(filename);
+        }
+    };
+
+    // Key the record by the app dir the installer created
+    let name = inst_pkg.repo_name.clone();
+    let display_names = inst_pkg.get_command_names().join(", ");
+    if let Err(e) = record_installed(paths, installed, name.clone(), inst_pkg) {
+        println!("  {} {:#}", "✗".red(), e);
+        return Err(filename);
+    }
+    println!(
+        "  {} Installed successfully as {}",
+        "✓".green(),
+        display_names
+    );
+    Ok(name)
 }
 
 /// Print available variant names for a package's binaries

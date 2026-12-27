@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(add): files of a macOS app bundle (`X.app/Contents/`) in an archive get no launcher; an archive that holds nothing else fails with "app bundles are not supported". Before, FreeHand v0.2.0 made 80 launchers. In the bucket this concerns only the macOS zips of `waveterm` and `opencode::desktop`, which are desktop apps (PL-15)
 - test: offline tests for installing from URLs, replacing wenget by `update`, `info` for a local install and the migration of old package records (TS-1)
 - ci: a `coverage` job reports line coverage per file with `cargo llvm-cov`; it has no threshold (TS-1)
+- refactor(add): installing from a URL is one helper per URL, with `CleanupGuard` for the downloaded file; what it does and prints stays the same (AD-1)
 
 ### 2026-12-26
 
