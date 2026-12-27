@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(add): installing a renamed script or local file again keeps the new command name and leaves no second launcher; `-c NAME` still sets another name (LA-2)
 - fix(add): a program with a version or platform after a dot in its file name (`tool-macos-arm64-v1.2.3`) installs on Linux and macOS; before, it failed with "Failed to find executable" (PL-18)
 - fix(add): the command of a single binary keeps the whole package name (`blood-browser-macos-arm64` gives `blood-browser`, not `blood`); on `update` an installed command keeps its name while the file name stays the same (PL-17)
+- feat(add,bucket): single programs published as `.gz` without tar (`tool-linux-amd64.gz`) are offered and installed; the bucket lists them once a release with this change builds the manifest, and wenget 4.3.0 or older cannot install those entries (PL-16)
 
 ### 2026-12-26
 

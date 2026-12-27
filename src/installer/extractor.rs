@@ -41,6 +41,8 @@ pub fn extract_archive(archive_path: &Path, dest_dir: &Path) -> Result<Vec<Strin
         extract_zip(archive_path, dest_dir)?
     } else if lower.ends_with(".7z") {
         extract_7z(archive_path, dest_dir)?
+    } else if lower.ends_with(".gz") {
+        extract_gz(archive_path, dest_dir, &filename[..filename.len() - 3])?
     } else {
         anyhow::bail!("Unsupported archive format: {}", filename);
     };
@@ -104,6 +106,28 @@ fn extract_standalone_executable(executable_path: &Path, dest_dir: &Path) -> Res
 
     let relative_path = filename.to_string_lossy().to_string();
     Ok(vec![relative_path])
+}
+
+/// Extract a .gz file that holds one executable (no tar) as `name`
+fn extract_gz(archive_path: &Path, dest_dir: &Path, name: &str) -> Result<Vec<String>> {
+    if name.is_empty() {
+        anyhow::bail!("Invalid file name: {}", archive_path.display());
+    }
+    let file = File::open(archive_path)
+        .with_context(|| format!("Failed to open archive: {}", archive_path.display()))?;
+    let dest_path = dest_dir.join(name);
+    let mut dest_file = File::create(&dest_path)
+        .with_context(|| format!("Failed to create file: {}", dest_path.display()))?;
+    std::io::copy(&mut GzDecoder::new(file), &mut dest_file).context("Failed to extract file")?;
+
+    // gzip stores no permissions
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&dest_path, fs::Permissions::from_mode(0o755))?;
+    }
+
+    Ok(vec![name.to_string()])
 }
 
 /// Extract a .tar.gz file
@@ -945,7 +969,7 @@ mod tests {
     #[test]
     fn test_corrupt_archives_return_errors() {
         let dir = tempfile::TempDir::new().unwrap();
-        for name in ["x.zip", "x.tar.gz", "x.tar.xz", "x.tar.bz2", "x.7z"] {
+        for name in ["x.zip", "x.tar.gz", "x.tar.xz", "x.tar.bz2", "x.7z", "x.gz"] {
             let archive = dir.path().join(name);
             fs::write(&archive, b"this is not an archive at all").unwrap();
             let dest = dir.path().join(format!("out-{name}"));
@@ -1199,6 +1223,34 @@ mod tests {
             assert!(!could_be_executable("rg.fish", "foo/rg.fish"));
             assert!(!could_be_executable("config.toml", "foo/config.toml"));
         }
+    }
+
+    /// PL-16
+    #[test]
+    #[cfg(unix)]
+    fn test_extract_gz_gives_one_executable() {
+        use std::io::Write;
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::TempDir::new().unwrap();
+        let archive = dir.path().join("Tool-darwin-amd64-v1.19.36.GZ");
+        let file = File::create(&archive).unwrap();
+        let mut gz = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
+        gz.write_all(b"\x7fELF").unwrap();
+        gz.finish().unwrap();
+
+        let out = dir.path().join("out");
+        let files = extract_archive(&archive, &out).unwrap();
+        assert_eq!(files, ["Tool-darwin-amd64-v1.19.36"]);
+        let exe = out.join(&files[0]);
+        assert_eq!(fs::read(&exe).unwrap(), b"\x7fELF");
+        assert_eq!(
+            fs::metadata(&exe).unwrap().permissions().mode() & 0o777,
+            0o755
+        );
+        assert_eq!(
+            find_executable_candidates(&files, "tool", Some(&out)).len(),
+            1
+        );
     }
 
     /// PL-18

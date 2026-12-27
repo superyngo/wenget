@@ -291,6 +291,8 @@ pub enum FileExtension {
     TarXz,
     TarBz2,
     SevenZ,
+    /// One gzipped binary, no tar (`tool-linux-amd64.gz`)
+    Gz,
     /// Uncompressed binary (no extension or unrecognized extension)
     UncompressedBinary,
     Unsupported,
@@ -331,11 +333,24 @@ impl FileExtension {
             FileExtension::TarBz2
         } else if lower.ends_with(".7z") {
             FileExtension::SevenZ
+        } else if lower
+            .strip_suffix(".gz")
+            .is_some_and(Self::is_binary_name_for_a_platform)
+        {
+            FileExtension::Gz
         } else if Self::is_likely_binary_without_extension(filename) {
             FileExtension::UncompressedBinary
         } else {
             FileExtension::Unsupported
         }
+    }
+
+    /// Check if an already-lowercased filename has a platform keyword and no extension.
+    ///
+    /// Any real extension is a format wenget cannot install (`.whl`, `.flatpak`, `.sbom`, ...)
+    fn is_binary_name_for_a_platform(lower: &str) -> bool {
+        PLATFORM_KEYWORDS.iter().any(|kw| lower.contains(kw))
+            && (!lower.contains('.') || Self::dot_is_not_an_extension(lower))
     }
 
     /// Check if a filename looks like an uncompressed binary without a file extension
@@ -344,10 +359,9 @@ impl FileExtension {
         let lower = filename.to_lowercase();
 
         // If filename contains platform keywords and has no extension, it's likely an
-        // uncompressed binary. Any real extension is a format wenget cannot install
-        // (`.whl`, `.flatpak`, `.sbom`, ...)
+        // uncompressed binary
         if PLATFORM_KEYWORDS.iter().any(|kw| lower.contains(kw)) {
-            return !lower.contains('.') || Self::dot_is_not_an_extension(&lower);
+            return Self::is_binary_name_for_a_platform(&lower);
         }
 
         // Also check for files that have no extension at all (common for Unix binaries)
@@ -383,6 +397,7 @@ impl FileExtension {
             FileExtension::SevenZ => 2,
             FileExtension::Exe => 2,
             FileExtension::UncompressedBinary => 1, // Lower preference than archives
+            FileExtension::Gz => 0, // The same file uncompressed keeps its place where both exist
             FileExtension::Unsupported => 0,
         }
     }
@@ -602,13 +617,14 @@ impl ParsedAsset {
             return (Some(Os::Windows), true);
         }
 
-        // .tar.gz / .tar.xz / .tar.bz2 / bare binaries without any OS keyword implies Linux
+        // .tar.gz / .tar.xz / .tar.bz2 / .gz / bare binaries without any OS keyword implies Linux
         // (e.g. "nnn-static-5.2.x86_64.tar.gz" or "tool-x86_64" are Linux-only conventions)
         if matches!(
             ext,
             FileExtension::TarGz
                 | FileExtension::TarXz
                 | FileExtension::TarBz2
+                | FileExtension::Gz
                 | FileExtension::UncompressedBinary
         ) {
             let arch_keywords = [
@@ -1214,7 +1230,10 @@ mod tests {
             "tool-aarch64-apple-darwin.tar.zst",
             "tool-aarch64-apple-darwin.zst",
             "tool-x86_64-unknown-linux-musl.tar",
-            "tool-x86_64-unknown-linux-musl.gz",
+            "tool-linux-x86_64.sbom.gz",
+            "tool-linux-x86_64.deb.gz",
+            "completions.gz",
+            "tool.1.gz",
         ] {
             assert_eq!(
                 FileExtension::from_filename(name),
@@ -1226,6 +1245,20 @@ mod tests {
             FileExtension::from_filename("tool-linux-x86_64.TBZ"),
             FileExtension::TarBz2
         );
+    }
+
+    /// PL-16
+    #[test]
+    fn test_gzipped_binaries() {
+        for (name, want) in [
+            ("blood-browser-linux-x64.gz", "linux-x86_64"),
+            ("blood-browser-macos-arm64.gz", "macos-aarch64"),
+            ("mihomo-darwin-amd64-v1.19.36.gz", "macos-x86_64"),
+            ("tool-x86_64-unknown-linux-musl.GZ", "linux-x86_64-musl"),
+        ] {
+            assert_eq!(FileExtension::from_filename(name), FileExtension::Gz);
+            assert_eq!(platforms_of(name), [want], "{name}");
+        }
     }
 
     use super::*;

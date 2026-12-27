@@ -60,12 +60,12 @@ Implementation: `BinarySelector::score_parsed`.
 | Explicit arch match | +50 | |
 | No arch stated, matched via the OS default arch | +25 | Windows/Linux default x86_64; macOS defaults aarch64; FreeBSD has no default |
 | Compiler/libc priority | +priority×10 | Linux: musl(3) > gnu(2) > msvc(1); Windows: msvc(3) > gnu(2) > musl(1); macOS/FreeBSD always 1. See `Compiler::priority` |
-| File format preference | +2 to +5 | `.tar.gz/.tgz`(5) > `.tar.xz`(4) > `.zip`/`.tar.bz2`(3) > `.7z`/`.exe`(2) > uncompressed bare binary (1). See `FileExtension::format_score` |
+| File format preference | +0 to +5 | `.tar.gz/.tgz`(5) > `.tar.xz`(4) > `.zip`/`.tar.bz2`(3) > `.7z`/`.exe`(2) > uncompressed bare binary (1) > gzipped bare binary `.gz` (0). See `FileExtension::format_score` |
 
 ### 1.3 Filename parsing sub-rules (`ParsedAsset::from_filename`)
 
 #### Extension detection (`FileExtension::from_filename`, in order)
-`.exe` → `.zip` → `.app.tar.gz` (macOS app bundle, `Unsupported`) → `.tar.gz`/`.tgz` → `.tar.xz` → `.tar.bz2` → `.7z` → bare-binary check → `Unsupported`.
+`.exe` → `.zip` → `.app.tar.gz` (macOS app bundle, `Unsupported`) → `.tar.gz`/`.tgz` → `.tar.xz` → `.tar.bz2` → `.7z` → `.gz` whose inner name passes rule 1 of the bare-binary check (one gzipped binary, `Gz`) → bare-binary check → `Unsupported`.
 
 **Bare-binary check** (`is_likely_binary_without_extension`, in order):
 1. Filename contains a platform keyword (windows/win64/win32/linux/darwin/macos/osx/mac/freebsd/x86_64/amd64/x64/aarch64/arm64/armv7/i686/x86/i386) → a bare binary only if it has no extension: no dot, or the text after the last dot starts with a digit (`tool-v1.2.15-linux-x64`) or a platform keyword (`tool.linux-amd64`). Any other extension (`.whl`, `.flatpak`, `.snap`, `.zsync`, `.bundle`, …) is `Unsupported`
@@ -84,7 +84,7 @@ Implementation: `BinarySelector::score_parsed`.
 2. Linux distribution names → Linux: `ubuntu debian fedora centos alpine opensuse suse gentoo manjaro archlinux`
 3. Arch Linux naming convention → Linux: filename contains `_arch-`/`-arch-` or ends with `_arch`/`-arch`
 4. `.exe` extension → Windows
-5. `.tar.gz`/`.tar.xz`/`.tar.bz2`/bare binary **and** the filename contains an arch keyword (x86_64/x86-64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
+5. `.tar.gz`/`.tar.xz`/`.tar.bz2`/`.gz`/bare binary **and** the filename contains an arch keyword (x86_64/x86-64/x64/amd64/aarch64/arm64/armv7/armhf/i686/i386/386) → Linux
 6. None of the above → OS unknown (dropped by G4)
 
 #### Arch detection (`ParsedAsset::detect_arch`, in order)
@@ -193,6 +193,10 @@ Executable selection after extraction is handled by `PackageInstaller::select_ex
 | G2 | **Executable shape check** (`could_be_executable`):<br>Windows: must end with `.exe`.<br>Unix: in a `bin/` directory **or** no extension **or** a `.sh` script — any one of the three | `could_be_executable` |
 | G3 | **Exclude test/debug files**: filename (name only, not the path) contains any of `test`, `debug`, `bench`, `example` → dropped | Inside `find_executable_candidates` |
 
+On Unix, a file whose last dot belongs to a version or comes before a platform word
+(`tool-macos-arm64-v1.2.3`) skips G1 and G2 when its first bytes are those of a native binary or a
+shebang script; shared libraries (`.so.1`) do not (`is_dotted_program`).
+
 ### 3.2 Scoring (additive; `.exe` is stripped before name comparisons)
 
 | Rule | Points | Notes |
@@ -216,7 +220,14 @@ first.
 Decides whether the download is copied directly or goes through extraction:
 - Windows: `.exe` → bare binary
 - Unix: `.AppImage` → bare binary; a filename without any archive extension (`.zip .tar .gz .xz .bz2 .7z .rar .tbz .tgz`) → treated as a bare binary
-- Supported archive formats (checked in order by `extract_archive`): `.tar.gz/.tgz` → `.tar.xz` → `.tar.bz2/.tbz` → `.zip` → `.7z`; anything else is an error
+- Supported archive formats (checked in order by `extract_archive`): `.tar.gz/.tgz` → `.tar.xz` → `.tar.bz2/.tbz` → `.zip` → `.7z` → `.gz` (one file, made executable); anything else is an error
+
+### 3.4 Command name (`package_command_name`)
+
+`.exe` is dropped. A filename with a platform word is cut at the first `-` or `_`
+(`normalize_command_name`), but keeps the whole package name when it starts with it:
+`blood-browser-macos-arm64` of `blood-browser` gives `blood-browser`. A local file has no package
+name, so only the first rule applies.
 
 ---
 
