@@ -390,3 +390,50 @@ fn repair_keeps_the_launcher_of_wenget_itself() {
     sb.wenget().args(["repair", "--force"]).assert().success();
     assert!(sb.launcher("wenget").is_some());
 }
+
+/// LK-1: a command that changes the root waits for the one that holds the lock
+#[test]
+fn changing_commands_wait_for_the_lock_and_reading_ones_do_not() {
+    use std::io::{BufRead, BufReader, Read};
+
+    let sb = Sandbox::new();
+    let script = sb.script();
+    fs::create_dir_all(sb.root()).unwrap();
+    let lock = fs::File::create(sb.root().join(".lock")).unwrap();
+
+    for args in [
+        vec!["add", "-y", arg(&script)],
+        vec!["rename", "hello", "hi"],
+        vec!["repair"],
+        vec!["del", "-y", "hello"],
+        vec!["del", "self", "-y"],
+    ] {
+        lock.lock().unwrap();
+        let mut waiting = std::process::Command::new(env!("CARGO_BIN_EXE_wenget"))
+            .args(&args)
+            .env("WENGET_ROOT", sb.root())
+            .env("HOME", sb.dir.path().join("home"))
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut stderr = BufReader::new(waiting.stderr.take().unwrap());
+        let mut line = String::new();
+        stderr.read_line(&mut line).unwrap();
+        assert!(line.contains("waiting"), "{args:?}: {line}");
+        assert!(waiting.try_wait().unwrap().is_none(), "{args:?} waits");
+
+        sb.wenget().arg("list").assert().success();
+        sb.wenget().args(["bucket", "list"]).assert().success();
+
+        lock.unlock().unwrap();
+        let mut rest = String::new();
+        stderr.read_to_string(&mut rest).unwrap();
+        assert!(waiting.wait().unwrap().success(), "{args:?}: {rest}");
+        if args[0] == "add" {
+            assert!(sb.record("hello").is_file());
+        }
+    }
+    assert!(!sb.app_dir("hello").exists());
+}

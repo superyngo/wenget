@@ -210,6 +210,7 @@ wenget bucket create -d https://github.com/user/repo,https://gist.github.com/use
 ├── manifest-cache.json    # Cached package list from buckets
 ├── config.toml           # User preferences (platform, paths, etc.)
 ├── buckets.json          # Bucket configuration
+├── .lock                 # Makes a second wenget that changes something wait
 └── path.json             # PATH entries added by `wenget init` (removed by `del self`)
 
 ~/.local/bin/              # Symlinks/shims (added to PATH; %USERPROFILE%\.local\bin on Windows)

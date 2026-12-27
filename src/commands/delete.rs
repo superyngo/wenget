@@ -10,6 +10,11 @@ use std::env;
 use std::fs;
 use std::path::Path;
 
+/// Whether the names ask to uninstall wenget itself
+pub fn is_self(names: &[String]) -> bool {
+    names.len() == 1 && names[0].to_lowercase() == "self"
+}
+
 /// Delete installed packages
 pub fn run(
     names: Vec<String>,
@@ -18,7 +23,7 @@ pub fn run(
     variant_filter: Option<String>,
 ) -> Result<()> {
     // Check for self-deletion request
-    if names.len() == 1 && names[0].to_lowercase() == "self" {
+    if is_self(&names) {
         return delete_self(yes);
     }
 
@@ -519,6 +524,9 @@ fn delete_self(yes: bool) -> Result<()> {
             return Ok(());
         }
     }
+
+    // Let a running wenget finish. Not held: Windows cannot delete the root with an open file
+    drop(crate::core::RootLock::acquire(&paths));
 
     execute_self_deletion(&options, &paths, &exe_path)?;
 

@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - test: offline tests for installing from URLs, replacing wenget by `update`, `info` for a local install and the migration of old package records (TS-1)
 - ci: a `coverage` job reports line coverage per file with `cargo llvm-cov`; it has no threshold (TS-1)
 - refactor(add): installing from a URL is one helper per URL, with `CleanupGuard` for the downloaded file; what it does and prints stays the same (AD-1)
+- feat: `add`, `update`, `del`, `rename`, `repair`, `init` and the `bucket` commands that change something lock the wenget root; a second one says so and waits. Before, `repair` could remove the files of an `add` that was still running. `list`, `info`, `search` and `config` never wait (LK-1)
 
 ### 2026-12-26
 

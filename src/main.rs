@@ -13,8 +13,35 @@ mod providers;
 mod utils;
 
 use clap::CommandFactory;
-use cli::{Cli, Commands};
+use cli::{BucketCommands, Cli, Commands};
 use colored::Colorize;
+
+/// Whether the command changes the wenget root and must have it to itself.
+///
+/// `del self` is not here: it takes the lock itself, as it deletes the lock file too. `config`
+/// only opens an editor, which may stay open for long.
+fn needs_lock(command: &Commands) -> bool {
+    match command {
+        Commands::Add {
+            pkg_version,
+            platform,
+            ..
+        } => *pkg_version != Some(None) && *platform != Some(None),
+        Commands::Del { names, .. } => !commands::delete::is_self(names),
+        Commands::Bucket { command } => !matches!(
+            command,
+            BucketCommands::List | BucketCommands::Create { .. }
+        ),
+        Commands::Init { .. }
+        | Commands::Update { .. }
+        | Commands::Repair { .. }
+        | Commands::Rename { .. } => true,
+        Commands::List { .. }
+        | Commands::Info { .. }
+        | Commands::Search { .. }
+        | Commands::Config => false,
+    }
+}
 
 fn main() {
     // Parse CLI arguments
@@ -35,6 +62,12 @@ fn main() {
         println!(); // Add newline after help
         return;
     };
+
+    // Held until the command ends; without paths the command itself reports the error
+    let _lock = needs_lock(&command)
+        .then(|| core::WenPaths::new().ok())
+        .flatten()
+        .and_then(|paths| core::RootLock::acquire(&paths));
 
     // Run the appropriate command
     let result = match command {

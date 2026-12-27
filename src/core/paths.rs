@@ -232,6 +232,11 @@ impl WenPaths {
         self.root.join("path.json")
     }
 
+    /// File behind `lock::RootLock`; empty
+    pub fn lock_file(&self) -> PathBuf {
+        self.root.join(".lock")
+    }
+
     /// Get the manifest cache path
     pub fn manifest_cache_json(&self) -> PathBuf {
         self.root.join("manifest-cache.json")

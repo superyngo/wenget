@@ -5,6 +5,7 @@ pub mod cache;
 pub mod checksum;
 pub mod config;
 pub mod fuzzy;
+pub mod lock;
 pub mod manifest;
 mod migrate;
 pub mod path_record;
@@ -19,6 +20,7 @@ pub mod version;
 
 // Re-export commonly used items
 pub use config::Config;
+pub use lock::RootLock;
 #[allow(unused_imports)]
 pub use manifest::{
     InstalledPackage, InstalledSet, Package, PlatformBinary, ScriptItem, ScriptPlatform, ScriptType,

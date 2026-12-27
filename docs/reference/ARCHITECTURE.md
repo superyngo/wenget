@@ -11,6 +11,17 @@ module's `//!` docs; vocabulary in [glossary.md](glossary.md).
 - `src/core/bucket.rs` (bucket configuration and models) and `src/commands/bucket.rs` (CLI bucket
   subcommands) are distinct modules.
 
+## Lock on the root
+
+- Commands that change the root (`add`, `update`, `del`, `rename`, `repair`, `init`, `bucket add`,
+  `bucket del`, `bucket refresh`) hold an advisory lock on `{root}/.lock` for their whole run
+  (`core::lock`, taken in `main`). A second one prints a message and waits. The system releases the
+  lock when the process ends, so the file itself may stay.
+- `list`, `info`, `search`, `config`, and `add` with a bare `-v` or `-p` do not take it. `del self`
+  waits for it, then releases it before deleting the root: Windows cannot delete an open file.
+- Without write access to the root, or where the file system has no locks, the command warns and
+  runs without the lock.
+
 ## Manifest cache
 
 - The manifest cache has a 24-hour TTL (`core::cache`). Rebuild or invalidate it
