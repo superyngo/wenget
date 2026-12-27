@@ -114,6 +114,7 @@ https://github.com/google-antigravity/antigravity-cli
 https://github.com/amontlabs/lcu
 https://github.com/colbymchenry/codegraph
 # FreeHand (desktop app, prereleases only): https://github.com/microsoft/FreeHand
+https://github.com/context-dot-dev/blood-browser
 
 # === Archived ===
 # https://github.com/ClementTsang/bottom
