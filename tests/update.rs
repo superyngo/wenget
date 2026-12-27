@@ -1062,3 +1062,123 @@ fn missing_names_fail_and_satisfied_ones_do_not() {
     assert!(!ok, "nothing installed at all");
     sb.ok(&["update", "-y"]);
 }
+
+/// TS-1: every URL is tried, and a downloaded file is removed however its install ends
+#[test]
+fn url_install_reports_each_failure_and_leaves_no_download() {
+    use sha2::Digest;
+
+    let sb = Sandbox::new();
+    let dir = "/fx/demo/releases/download/v1.0.0";
+    let archive = demo_archive("1.0.0");
+    let hash = |data: &[u8]| -> String {
+        let digest = sha2::Sha256::digest(data);
+        digest.iter().map(|b| format!("{b:02x}")).collect()
+    };
+    let sums = format!(
+        "{}  demo.tar.gz\n{}  tampered.tar.gz\n{}  broken.tar.gz\n",
+        hash(&archive),
+        hash(b"other"),
+        hash(b"no archive"),
+    );
+    sb.fx.set(&format!("{dir}/SHA256SUMS"), 200, sums);
+    sb.fx
+        .set(&format!("{dir}/tampered.tar.gz"), 200, archive.clone());
+    sb.fx
+        .set(&format!("{dir}/broken.tar.gz"), 200, "no archive");
+    sb.fx.set(&format!("{dir}/demo.tar.gz"), 200, archive);
+
+    let url = |file: &str| format!("{}{dir}/{file}", sb.fx.base);
+    let urls = ["missing.tar.gz", "tampered.tar.gz", "broken.tar.gz"].map(url);
+    let good = url("demo.tar.gz");
+    let mut args = vec!["add", "-y"];
+    args.extend(urls.iter().map(String::as_str));
+    args.push(&good);
+    let (ok, text) = sb.run(&args);
+
+    assert!(!ok, "{text}");
+    for part in [
+        "Failed to download",
+        "Checksum mismatch for tampered.tar.gz",
+        "Failed to install broken.tar.gz",
+        "Checksum verified",
+        "1 URL(s) installed",
+        "3 URL(s) failed",
+        "3 install(s) failed",
+    ] {
+        assert!(text.contains(part), "no {part:?} in {text}");
+    }
+    assert_eq!(sb.record()["source"]["url"], good);
+    let apps = fs::read_dir(sb.root().join("apps")).unwrap().flatten();
+    let apps: Vec<_> = apps
+        .map(|e| e.file_name().into_string().unwrap())
+        .filter(|name| !name.starts_with('.'))
+        .collect();
+    assert_eq!(apps, ["demo"]);
+    let left = fs::read_dir(sb.root().join("cache/downloads")).unwrap();
+    assert_eq!(left.count(), 0, "downloads are removed");
+}
+
+/// TS-1: `update` replaces the running wenget, but only with a verified file
+#[test]
+fn self_update_replaces_the_binary_after_verifying_it() {
+    use sha2::Digest;
+
+    let sb = Sandbox::new();
+    let own = PathBuf::from(env!("CARGO_BIN_EXE_wenget"));
+    // A copy, so the build output stays as it is
+    let bin = sb.dir.path().join("own");
+    fs::create_dir_all(&bin).unwrap();
+    let exe = bin.join(own.file_name().unwrap());
+    fs::copy(&own, &exe).unwrap();
+    let before = fs::read(&exe).unwrap();
+    // Trailing bytes tell the new build apart and still let it run
+    let new = [before.as_slice(), b"new build"].concat();
+
+    let asset = format!("wenget-{}{}", platform_key(), std::env::consts::EXE_SUFFIX);
+    let dir = "/superyngo/wenget/releases/download/v99.0.0";
+    let url = format!("{}{dir}/{asset}", sb.fx.base);
+    sb.fx.set(&format!("{dir}/{asset}"), 200, new.clone());
+    let release = serde_json::json!({
+        "tag_name": "v99.0.0",
+        "assets": [{ "name": asset, "browser_download_url": url, "size": new.len() }]
+    });
+    sb.fx.set(
+        "/api/repos/superyngo/wenget/releases/latest",
+        200,
+        release.to_string(),
+    );
+    let publish_hash_of = |data: &[u8]| {
+        let digest = sha2::Sha256::digest(data);
+        let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        let sums = format!("{hex}  {asset}\n");
+        sb.fx.set(&format!("{dir}/SHA256SUMS"), 200, sums);
+    };
+    let update = || {
+        let out = std::process::Command::new(&exe)
+            .args(["update", "-y"])
+            .env("WENGET_ROOT", sb.root())
+            .env("HOME", sb.dir.path().join("home"))
+            .env("WENGET_GITHUB_API", format!("{}/api", sb.fx.base))
+            .env_remove("GITHUB_TOKEN")
+            .stdin(std::process::Stdio::null())
+            .output()
+            .unwrap();
+        let text = String::from_utf8_lossy(&[out.stdout, out.stderr].concat()).into_owned();
+        (out.status.success(), text)
+    };
+
+    publish_hash_of(b"something else");
+    let (ok, text) = update();
+    assert!(!ok && text.contains("Checksum mismatch"), "{text}");
+    assert!(fs::read(&exe).unwrap() == before, "the old binary stays");
+    assert!(!sb.root().join("cache/self-upgrade").exists(), "{text}");
+
+    publish_hash_of(&new);
+    let (ok, text) = update();
+    assert!(ok && text.contains("upgraded to v99.0.0"), "{text}");
+    assert!(fs::read(&exe).unwrap() == new, "the new binary is in place");
+    assert!(!sb.root().join("cache/self-upgrade").exists(), "{text}");
+    let out = std::process::Command::new(&exe).arg("--version").output();
+    assert!(out.unwrap().status.success());
+}

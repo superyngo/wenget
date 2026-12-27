@@ -33,6 +33,9 @@ cargo fmt                # Format code
 cargo fmt --check        # Check formatting without changing
 cargo clippy --all-targets -- -D warnings  # Run linter (as CI does)
 
+# Coverage per file, as the CI job `coverage` reports it (needs cargo-llvm-cov)
+cargo llvm-cov --all-targets --summary-only
+
 # Run development build
 cargo run -- <command> [args]
 cargo run -- add ripgrep

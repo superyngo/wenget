@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(update): a command name set by `rename` or `-c`, or given by an older version, stays on `update` when the executable's file name has the version in it (`mihomo-darwin-arm64-v1.19.36`); with several executables, `update -y` no longer drops such a command (PL-19)
 - feat(add,bucket): a `.zip` with an architecture and a Windows hint in its name (`Microsoft.WindowsTerminal_*_x64.zip`, `DBX_*_x64-portable.zip`) is offered on Windows; the bucket lists them once a release with this change builds the manifest. `fnm-arm64.zip` has no hint and stays out (PL-11)
 - fix(add): files of a macOS app bundle (`X.app/Contents/`) in an archive get no launcher; an archive that holds nothing else fails with "app bundles are not supported". Before, FreeHand v0.2.0 made 80 launchers. In the bucket this concerns only the macOS zips of `waveterm` and `opencode::desktop`, which are desktop apps (PL-15)
+- test: offline tests for installing from URLs, replacing wenget by `update`, `info` for a local install and the migration of old package records (TS-1)
+- ci: a `coverage` job reports line coverage per file with `cargo llvm-cov`; it has no threshold (TS-1)
 
 ### 2026-12-26
 

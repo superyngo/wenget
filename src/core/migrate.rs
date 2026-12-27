@@ -163,3 +163,75 @@ impl InstalledSet {
         Ok(files)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn legacy(key: &str, install_path: &Path) -> InstalledSet {
+        serde_json::from_value(serde_json::json!({ "packages": { key: {
+            "version": "1.0.0",
+            "platform": "p",
+            "installed_at": "2020-01-01T00:00:00Z",
+            "install_path": install_path,
+            "source": { "type": "bucket", "name": "b" },
+            "description": "",
+            "command_name": "tool",
+            "asset_name": "a.zip",
+        }}}))
+        .unwrap()
+    }
+
+    #[test]
+    fn parent_package_gives_repo_name_and_variant() {
+        let parents = HashMap::from([
+            ("bun-baseline".to_string(), "bun".to_string()),
+            ("bun-2".to_string(), "bun".to_string()),
+        ]);
+        for (key, repo, variant) in [
+            ("bun-baseline", "bun", Some("baseline")),
+            ("bun-2", "bun", None),
+            ("bun::profile", "bun", Some("profile")),
+            ("git-lfs", "git-lfs", None),
+        ] {
+            let mut set = legacy(key, Path::new("/gone"));
+            set.migrate(&parents);
+            let pkg = set.get_package(key).unwrap();
+            assert_eq!(
+                (pkg.repo_name.as_str(), pkg.variant.as_deref()),
+                (repo, variant)
+            );
+            assert_eq!(pkg.executables["tool"], "tool");
+            assert!(pkg.command_name.is_none());
+        }
+    }
+
+    /// `::` cannot be in a Windows directory name
+    #[test]
+    #[cfg(unix)]
+    fn install_dir_loses_the_colons_unless_the_new_name_is_taken() {
+        for taken in [false, true] {
+            let tmp = tempfile::TempDir::new().unwrap();
+            let old = tmp.path().join("bun::profile");
+            let new = tmp.path().join("bun-profile");
+            std::fs::create_dir_all(old.join("bin")).unwrap();
+            std::fs::write(old.join("bin/tool"), "").unwrap();
+            if taken {
+                std::fs::create_dir_all(&new).unwrap();
+                std::fs::write(new.join("other"), "keep").unwrap();
+            }
+
+            let mut set = legacy("bun::profile", &old);
+            set.migrate(&HashMap::new());
+
+            let pkg = set.get_package("bun::profile").unwrap();
+            assert_eq!(Path::new(&pkg.install_path), new);
+            // The rename fails on a taken name: both directories keep their files
+            assert_eq!(old.join("bin/tool").exists(), taken);
+            assert_eq!(new.join("bin/tool").exists(), !taken);
+            assert_eq!(new.join("other").exists(), taken);
+            let exe = if taken { "tool" } else { "bin/tool" };
+            assert_eq!(pkg.executables[exe], "tool");
+        }
+    }
+}

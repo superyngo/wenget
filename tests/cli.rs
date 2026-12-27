@@ -305,6 +305,39 @@ fn a_broken_config_file_keeps_its_custom_bin_dir() {
     }
 }
 
+/// TS-1: what `info` shows without a bucket entry
+#[test]
+fn info_shows_a_local_install_and_fails_for_an_unknown_name() {
+    let sb = Sandbox::new();
+    let (file, kind) = if cfg!(windows) {
+        ("hello.cmd", "Batch")
+    } else {
+        ("hello.sh", "Bash")
+    };
+    let script = sb.home().join(file);
+    fs::write(&script, "echo hi\n").unwrap();
+    let script = script.to_str().unwrap();
+    sb.stdout(&["add", "-y", script]);
+
+    let info = sb.stdout(&["info", "hello"]);
+    let label = format!("[{kind} Script]");
+    for part in [label.as_str(), script, "→ hello", "Installed"] {
+        assert!(info.contains(part), "no {part:?} in {info}");
+    }
+
+    // The names that exist are still shown
+    let out = sb
+        .wenget()
+        .args(["info", "nope", "hello"])
+        .assert()
+        .failure();
+    let stdout = String::from_utf8_lossy(&out.get_output().stdout);
+    let stderr = String::from_utf8_lossy(&out.get_output().stderr);
+    assert!(stdout.contains(&label), "{stdout}");
+    assert!(stderr.contains("nope: Not found"), "{stderr}");
+    assert!(stderr.contains("No information for: nope"), "{stderr}");
+}
+
 /// `irm | iex` runs `install.ps1` in the user's session, so nothing may stay behind (IN-11)
 #[cfg(windows)]
 #[test]
