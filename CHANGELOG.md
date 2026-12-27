@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci(release): publish only after the tests pass on Linux and Windows; build the gnu files on `ubuntu-22.04` and fail if one needs a glibc newer than 2.35 (4.3.0 asked for 2.39); the release text names the musl files first (RW-1)
 - docs: close RW-1 in the backlog and add its release check to Pending verification
 - fix(installer): `install.ps1` under `irm | iex` no longer leaves its functions, its variables and `$ErrorActionPreference = "Stop"` in the user's session; before, the built-in `Write-Warning` stayed replaced (IN-11)
+- fix(add): on Windows with `custom_bin_path` on another drive, package and script launchers use an absolute path and run; before, they failed with a path syntax error. `update` and `del` recognize them. Existing ones are repaired by the next `update` or reinstall (LA-6)
 
 ### 2026-12-26
 

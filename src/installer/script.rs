@@ -381,13 +381,7 @@ fn create_script_shim_windows(
     script_path: &Path,
     script_type: &ScriptType,
 ) -> Result<()> {
-    // Calculate relative path from shim to script
-    let relative_path = pathdiff::diff_paths(script_path, paths.bin_dir())
-        .context("Failed to calculate relative path")?;
-    let relative_path_str = relative_path.display().to_string().replace('/', "\\");
-
-    // Escape for use inside the quoted "%~dp0..." argument
-    let escaped_path = escape_cmd_quoted(&relative_path_str);
+    let target = super::shim::quoted_target(script_path, &paths.bin_dir())?;
 
     let shim_content = match script_type {
         ScriptType::PowerShell => {
@@ -395,22 +389,18 @@ fn create_script_shim_windows(
             // to ensure scripts can run regardless of system policy settings
             let ps_cmd = get_powershell_command();
             format!(
-                "@echo off\r\n{} -NoProfile -ExecutionPolicy Bypass -File \"%~dp0{}\" %*\r\n",
-                ps_cmd, escaped_path
+                "@echo off\r\n{} -NoProfile -ExecutionPolicy Bypass -File \"{}\" %*\r\n",
+                ps_cmd, target
             )
         }
         ScriptType::Batch => {
-            format!("@echo off\r\ncall \"%~dp0{}\" %*\r\n", escaped_path)
+            format!("@echo off\r\ncall \"{}\" %*\r\n", target)
         }
         ScriptType::Bash => {
-            format!("@echo off\r\nbash \"%~dp0{}\" %*\r\n", escaped_path)
+            format!("@echo off\r\nbash \"{}\" %*\r\n", target)
         }
         ScriptType::Python => {
-            format!(
-                "@echo off\r\n{} \"%~dp0{}\" %*\r\n",
-                python_command(),
-                escaped_path
-            )
+            format!("@echo off\r\n{} \"{}\" %*\r\n", python_command(), target)
         }
     };
 

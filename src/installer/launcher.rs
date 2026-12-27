@@ -170,24 +170,25 @@ fn points_into_apps(path: &Path, apps_dir: &Path) -> bool {
 
     #[cfg(windows)]
     {
-        // Both `installer::shim` and `installer::script` write a `.cmd` whose
-        // target is relative to the shim's own directory via `%~dp0`.
+        // `installer::shim` and `installer::script` write a `.cmd` whose quoted target
+        // is relative to its own directory via `%~dp0`, or absolute on another drive.
         let Ok(content) = std::fs::read_to_string(path) else {
             return false;
         };
         let Some(parent) = path.parent() else {
             return false;
         };
-        for (_, tail) in content
-            .match_indices("%~dp0")
-            .map(|(i, m)| (i, &content[i + m.len()..]))
-        {
-            let relative = match tail.split('"').next() {
-                Some(rel) if !rel.is_empty() => rel,
-                _ => continue,
+        for quoted in content.split('"').skip(1).step_by(2) {
+            let quoted = quoted.replace("%%", "%");
+            let target = match quoted.strip_prefix("%~dp0") {
+                Some(relative) => parent.join(relative),
+                // wenget writes an absolute path only when no relative one exists
+                None => match pathdiff::diff_paths(&quoted, parent) {
+                    Some(path) if path.is_absolute() => path,
+                    _ => continue,
+                },
             };
-            let resolved = normalize_lexically(&parent.join(relative));
-            if resolved.starts_with(normalize_lexically(apps_dir)) {
+            if normalize_lexically(&target).starts_with(normalize_lexically(apps_dir)) {
                 return true;
             }
         }
@@ -314,5 +315,53 @@ mod tests {
         let claim = |key| claim_command_name(&paths, &installed, key, "wenget").unwrap();
         assert_eq!(claim("tool"), "wenget-1");
         assert_eq!(claim("wenget"), "wenget");
+    }
+}
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use super::*;
+    use crate::core::manifest::ScriptType;
+
+    #[test]
+    fn launchers_to_another_drive_are_absolute_and_ours() {
+        let tmp = tempfile::TempDir::new().unwrap();
+        let drive = if tmp.path().starts_with("Q:\\") {
+            "R:"
+        } else {
+            "Q:"
+        };
+        let root = PathBuf::from(format!("{drive}\\100% mine"));
+        let paths = WenPaths::with_root_and_bin(root, tmp.path().to_path_buf());
+        let app = paths.app_dir("tool");
+        let entry = paths.bin_shim_path("tool");
+        let expected = format!("\"{drive}\\100%% mine\\apps\\tool\\tool");
+
+        let check = || {
+            let content = std::fs::read_to_string(&entry).unwrap();
+            assert!(content.contains(&expected), "{content}");
+            assert!(!content.contains("%~dp0"), "{content}");
+            assert!(launches_into(&entry, &app));
+            assert!(!launches_into(&entry, &paths.app_dir("other")));
+        };
+        crate::installer::create_launcher(&paths, &app.join("tool.exe"), "tool").unwrap();
+        check();
+        for script_type in [ScriptType::PowerShell, ScriptType::Batch] {
+            let script = app.join(format!("tool.{}", script_type.extension()));
+            crate::installer::create_script_launcher(&paths, "tool", &script, &script_type)
+                .unwrap();
+            check();
+        }
+    }
+
+    #[test]
+    fn a_users_absolute_launcher_on_the_same_drive_is_not_ours() {
+        let tmp = tempfile::TempDir::new().unwrap();
+        let paths = WenPaths::with_root(tmp.path().to_path_buf());
+        std::fs::create_dir_all(paths.bin_dir()).unwrap();
+        let entry = paths.bin_shim_path("tool");
+        let target = paths.app_dir("tool").join("tool.exe");
+        std::fs::write(&entry, format!("@\"{}\" %*\r\n", target.display())).unwrap();
+        assert!(!launches_into(&entry, &paths.apps_dir()));
     }
 }

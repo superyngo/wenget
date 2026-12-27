@@ -4,20 +4,31 @@ use anyhow::{Context, Result};
 use std::fs;
 use std::path::Path;
 
+/// `target` as written between the quotes of a `.cmd` launcher in `bin_dir`
+///
+/// Relative to the launcher: cmd cannot read a non-ASCII user name from the file. Only a
+/// target on another drive needs an absolute path.
+#[cfg(windows)]
+pub(crate) fn quoted_target(target: &Path, bin_dir: &Path) -> Result<String> {
+    let path =
+        pathdiff::diff_paths(target, bin_dir).context("Failed to calculate relative path")?;
+    let base = if path.is_absolute() { "" } else { "%~dp0" };
+    let path = path.display().to_string().replace('/', "\\");
+    Ok(format!(
+        "{base}{}",
+        crate::installer::script::escape_cmd_quoted(&path)
+    ))
+}
+
 /// Create a .cmd shim (Windows only)
 #[cfg(windows)]
 pub fn create_shim(target: &Path, shim: &Path, _name: &str) -> Result<()> {
     log::debug!("Creating shim: {}", shim.display());
 
     // Create shim content
-    let relative_path = pathdiff::diff_paths(target, shim.parent().unwrap())
-        .context("Failed to calculate relative path")?;
-
     let shim_content = format!(
-        "@echo off\r\n\"%~dp0{}\" %*\r\n",
-        crate::installer::script::escape_cmd_quoted(
-            &relative_path.display().to_string().replace('/', "\\")
-        )
+        "@echo off\r\n\"{}\" %*\r\n",
+        quoted_target(target, shim.parent().unwrap())?
     );
 
     // Create parent directory

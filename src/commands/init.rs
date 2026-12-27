@@ -334,9 +334,6 @@ pub fn run(yes: bool) -> Result<()> {
 }
 
 /// Create wenget shim (Windows)
-///
-/// Relative like package shims: cmd cannot read a non-ASCII user name from the file. Only a
-/// target on another drive needs an absolute path.
 #[cfg(windows)]
 fn create_wenget_shim(target: &Path, shim: &Path) -> Result<()> {
     use std::fs;
@@ -354,18 +351,7 @@ fn create_wenget_shim(target: &Path, shim: &Path) -> Result<()> {
             .with_context(|| format!("Failed to remove existing shim: {}", shim.display()))?;
     }
 
-    let same_drive = shim
-        .parent()
-        .and_then(|dir| pathdiff::diff_paths(target, dir))
-        .is_some_and(|relative| relative.is_relative());
-    if same_drive {
-        return crate::installer::shim::create_shim(target, shim, "wenget");
-    }
-    let shim_content = format!("@echo off\r\n\"{}\" %*\r\n", target.display());
-    fs::write(shim, shim_content)
-        .with_context(|| format!("Failed to create shim: {}", shim.display()))?;
-
-    Ok(())
+    crate::installer::shim::create_shim(target, shim, "wenget")
 }
 
 /// Link `link` to the running wenget, never deleting a program that sits there
