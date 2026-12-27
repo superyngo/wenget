@@ -188,8 +188,9 @@ fn extract_7z(archive_path: &Path, dest_dir: &Path) -> Result<Vec<String>> {
                         .unwrap_or("");
 
                     // Set executable permission for files that could be executables
-                    if could_be_executable(filename, file_path)
-                        && !is_excluded_file(filename, file_path)
+                    if (could_be_executable(filename, file_path)
+                        && !is_excluded_file(filename, file_path))
+                        || is_dotted_program(filename, &full_path)
                     {
                         use std::os::unix::fs::PermissionsExt;
                         let mut perms = metadata.permissions();
@@ -479,6 +480,19 @@ fn could_be_executable(filename: &str, file_path: &str) -> bool {
     }
 }
 
+/// Check if a file is a program (by its first bytes) whose last dot is in a version or before a
+/// platform word (`tool-macos-arm64-v1.2.3`), which the name checks take for a file extension
+fn is_dotted_program(filename: &str, full_path: &Path) -> bool {
+    if cfg!(windows)
+        || !crate::core::FileExtension::dot_is_not_an_extension(filename)
+        || filename.contains(".so.")
+    {
+        return false;
+    }
+    let (_, head) = probe_file(full_path);
+    detect_executable_type(&head).is_some() || detect_script_type(&head).is_some()
+}
+
 /// Read a candidate's exec permission (Unix) and first 128 bytes through one handle
 ///
 /// Returns `(false, empty)` when the file cannot be opened.
@@ -593,14 +607,17 @@ pub fn find_executable_candidates(
             None => continue,
         };
 
+        let dotted_program =
+            extract_dir.is_some_and(|d| is_dotted_program(filename, &d.join(file)));
+
         // Skip excluded files (docs, licenses, configs, etc.)
-        if is_excluded_file(filename, file) {
+        if !dotted_program && is_excluded_file(filename, file) {
             log::trace!("Skipping {} - excluded file", file);
             continue;
         }
 
         // Check if this could be an executable
-        if !could_be_executable(filename, file) {
+        if !dotted_program && !could_be_executable(filename, file) {
             log::trace!(
                 "Skipping {} - not executable candidate (filename: {})",
                 file,
@@ -1164,6 +1181,30 @@ mod tests {
             assert!(!could_be_executable("rg.fish", "foo/rg.fish"));
             assert!(!could_be_executable("config.toml", "foo/config.toml"));
         }
+    }
+
+    /// PL-18
+    #[test]
+    #[cfg(unix)]
+    fn test_program_with_a_dotted_name_is_a_candidate() {
+        let dir = tempfile::TempDir::new().unwrap();
+        let candidates = |name: &str, body: &[u8]| {
+            fs::write(dir.path().join(name), body).unwrap();
+            find_executable_candidates(&[name.to_string()], "tool", Some(dir.path())).len()
+        };
+        for name in [
+            "tool-macos-arm64-v1.2.3",
+            "tool-1.2.x86_64",
+            "tool.linux-amd64",
+        ] {
+            assert_eq!(candidates(name, b"\x7fELF"), 1, "{name}");
+            assert_eq!(candidates(name, b"#!/bin/sh\n"), 1, "{name}");
+            assert_eq!(candidates(name, b"text"), 0, "{name}");
+        }
+        for name in ["libtool.so.1", "libtool.so", "tool.dylib", "tool.o"] {
+            assert_eq!(candidates(name, b"\x7fELF"), 0, "{name}");
+        }
+        assert_eq!(candidates("tool.1", b".TH TOOL 1"), 0);
     }
 
     #[test]

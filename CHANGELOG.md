@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(repair): `repair` no longer reports `apps/wenget`, where the installers put wenget itself, as an untracked app (RP-1)
 - fix(repair,delete): `repair` and `del self` also find leftover Python and PowerShell script launchers, which are files and not links (LA-1)
 - fix(add): installing a renamed script or local file again keeps the new command name and leaves no second launcher; `-c NAME` still sets another name (LA-2)
+- fix(add): a program with a version or platform after a dot in its file name (`tool-macos-arm64-v1.2.3`) installs on Linux and macOS; before, it failed with "Failed to find executable" (PL-18)
 
 ### 2026-12-26
 

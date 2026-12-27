@@ -296,7 +296,23 @@ pub enum FileExtension {
     Unsupported,
 }
 
+/// Words that mark a file name as built for a platform (strong indicator of binary)
+const PLATFORM_KEYWORDS: &[&str] = &[
+    "windows", "win64", "win32", "linux", "darwin", "macos", "osx", "mac", "freebsd", "x86_64",
+    "amd64", "x64", "aarch64", "arm64", "armv7", "i686", "x86", "i386",
+];
+
 impl FileExtension {
+    /// Whether the last dot of a file name belongs to a version ("tool-v1.2.15-linux-x64") or
+    /// comes before a platform ("tool.linux-amd64"), so what follows is not an extension
+    pub fn dot_is_not_an_extension(filename: &str) -> bool {
+        filename.rsplit_once('.').is_some_and(|(_, ext)| {
+            let ext = ext.to_lowercase();
+            ext.starts_with(|c: char| c.is_ascii_digit())
+                || PLATFORM_KEYWORDS.iter().any(|kw| ext.starts_with(kw))
+        })
+    }
+
     /// Detect file extension from filename
     pub fn from_filename(filename: &str) -> Self {
         let lower = filename.to_lowercase();
@@ -327,25 +343,11 @@ impl FileExtension {
     fn is_likely_binary_without_extension(filename: &str) -> bool {
         let lower = filename.to_lowercase();
 
-        // A dot must belong to a version ("tool-v1.2.15-linux-x64") or come before a platform
-        // ("tool.linux-amd64"); any other extension is a format wenget cannot install
-        // (`.whl`, `.flatpak`, `.sbom`, ...)
-        let after_dot = lower.rsplit_once('.').map(|(_, ext)| ext);
-
-        // Check for platform keywords in filename (strong indicator of binary)
-        let platform_keywords = [
-            "windows", "win64", "win32", "linux", "darwin", "macos", "osx", "mac", "freebsd",
-            "x86_64", "amd64", "x64", "aarch64", "arm64", "armv7", "i686", "x86", "i386",
-        ];
-        let has_platform_keyword = platform_keywords.iter().any(|kw| lower.contains(kw));
-
         // If filename contains platform keywords and has no extension, it's likely an
-        // uncompressed binary
-        if has_platform_keyword {
-            return after_dot.is_none_or(|ext| {
-                ext.starts_with(|c: char| c.is_ascii_digit())
-                    || platform_keywords.iter().any(|kw| ext.starts_with(kw))
-            });
+        // uncompressed binary. Any real extension is a format wenget cannot install
+        // (`.whl`, `.flatpak`, `.sbom`, ...)
+        if PLATFORM_KEYWORDS.iter().any(|kw| lower.contains(kw)) {
+            return !lower.contains('.') || Self::dot_is_not_an_extension(&lower);
         }
 
         // Also check for files that have no extension at all (common for Unix binaries)
