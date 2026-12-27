@@ -57,302 +57,302 @@
       "description": "",
       "repo": "https://github.com/FFmpeg-Builds/FFmpeg-Builds",
       "license": "MIT",
-      "version": "latest",
+      "version": "autobuild-2026-12-27-12-42",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz",
-            "size": 47372672,
-            "checksum": "sha256:ce9af904292b98c2fb64bc7977184b9f83e876301ae752db5e76db94b294e604",
-            "asset_name": "ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl-shared.tar.xz",
+            "size": 47386168,
+            "checksum": "sha256:e9a3c2557699a0b556d8420c974e8d3e07f52491f50edb04cf57be9afd231398",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl.tar.xz",
-            "size": 55268756,
-            "checksum": "sha256:aec2fa1c34f8dfd722155e6951b00c8f97906dcfe90d2975f5f5355ad5d4d9f6",
-            "asset_name": "ffmpeg-master-latest-linuxarm64-gpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl.tar.xz",
+            "size": 55300152,
+            "checksum": "sha256:9ce476506487b2879b8c84a07be0f0fa55440fe104eb3e2e6b94f17b97e903a4",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz",
-            "size": 44122968,
-            "checksum": "sha256:88f7db744f3ccd8fe55d48b8d188f8757124587f266e665f6fa6eacd3eab7c36",
-            "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl-shared.tar.xz",
+            "size": 44108532,
+            "checksum": "sha256:74a797e87400ae9a7c2365a2f35818f064e9742717fbfdb04e6a7310853512a2",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl.tar.xz",
-            "size": 51327480,
-            "checksum": "sha256:a2b44e88a01ac8cfbed1b3d22c19ee64a0dd941d2cd234f73d807443d8a0ac17",
-            "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl.tar.xz",
+            "size": 51281976,
+            "checksum": "sha256:4bc532eb02b6f8926daf908d9d40f0a0b4dfd14172ba303cc35012d9ad41828a",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz",
-            "size": 52620464,
-            "checksum": "sha256:0263a28bcd11e0e3965a1ea6733c0201a6a75ec868e8257dc56a8cded022ad69",
-            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-8.1.tar.xz",
+            "size": 52594760,
+            "checksum": "sha256:12a9a46da90bde71327725393edef6e6f609991bddfa9595d5110de15d974808",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz",
-            "size": 45602640,
-            "checksum": "sha256:0e7f9aa7c472fb44dcfe29228e4cbbfa58a9a833300922ed0070a325c78df8af",
-            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-shared-8.1.tar.xz",
+            "size": 45682840,
+            "checksum": "sha256:d368c78ee4716b31c9e7c5b7d29ff660229b5d41c4898d2e9a5aad11a57b2bcd",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz",
-            "size": 48804792,
-            "checksum": "sha256:353916519f7fdcc1bc6fffe80eec091f366ad1474c7385478417b83280468e8e",
-            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-8.1.tar.xz",
+            "size": 48805856,
+            "checksum": "sha256:10510708930ded1924dab1f92f15fc015f441f69a15e70a5c0ca5be5de55b2b6",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz",
-            "size": 42357144,
-            "checksum": "sha256:ce574aff8ecead8d7d7b10af2a562af298b86293e84255b67956c8579917ff0f",
-            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-shared-8.1.tar.xz",
+            "size": 42370320,
+            "checksum": "sha256:35f77608dcc383144aad1158657b258d8208ba8956f8655c1318ae9fe4e8902e",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz",
-            "size": 54768064,
-            "checksum": "sha256:1b9f0d7eb33c8b85438ccdb9eb4f59898a48b6431167a0ce02f17bd7395824a9",
-            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-9.1.tar.xz",
+            "size": 54755508,
+            "checksum": "sha256:35f4c1eaceb407453b95cf029f8131db87b2d4ff14a6f863636fe36cc4f35dfd",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz",
-            "size": 46953848,
-            "checksum": "sha256:d81b070e98169fe597dc4dc3838ad616e274d3a36499f19713f4cb56aa5acbda",
-            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-shared-9.1.tar.xz",
+            "size": 46947160,
+            "checksum": "sha256:b4d83bea9b50bb9ed4208a6b85c305727f2a5ad87088306cc0c8b62b7773216b",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-shared-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz",
-            "size": 50644784,
-            "checksum": "sha256:47c79e9feb26ecae7ae4d0f30c283e68e641f216107895b9b0fa6108015a3ff5",
-            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-9.1.tar.xz",
+            "size": 50625624,
+            "checksum": "sha256:0961c2938ecbe8ddc1e13c52c0e49293997dc4842dfcb174818f18c83ac2dbb7",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz",
-            "size": 43709336,
-            "checksum": "sha256:daf56c6fe2f0651fd152ec99513fc9cc7292c917fe8645040d3d6ed59766b84d",
-            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-shared-9.1.tar.xz",
+            "size": 43707912,
+            "checksum": "sha256:375a975c21c957fa1beb07da03c10c10248c0bbcba34346d07a82c23fd621aec",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl-shared.tar.xz",
-            "size": 55727108,
-            "checksum": "sha256:785744c7bec5b459dd67a07a0cfbe199ca4c644cde80538c0e8d0a961c84dbb2",
-            "asset_name": "ffmpeg-master-latest-linux64-gpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-gpl-shared.tar.xz",
+            "size": 55734752,
+            "checksum": "sha256:6d665f5470165bf587d5715335ca05c37b35d9bcebc8a8886bf740c30dbff61c",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-gpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
-            "size": 65651776,
-            "checksum": "sha256:ecf71446ec00c5c315ceb3e549d52b1e2b31edb1f31db14477b65bf56bceaf63",
-            "asset_name": "ffmpeg-master-latest-linux64-gpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-gpl.tar.xz",
+            "size": 65540284,
+            "checksum": "sha256:95a1cd3a8ea5310c43d83781424a65857a9db4b9a31f1233ce3a7e64c159c8b4",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-gpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl-shared.tar.xz",
-            "size": 51002060,
-            "checksum": "sha256:f2cd5d87791ac08aef465b20c90825b685eb4ae49f2e582f69ec0fde5a2dfc62",
-            "asset_name": "ffmpeg-master-latest-linux64-lgpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-lgpl-shared.tar.xz",
+            "size": 51028616,
+            "checksum": "sha256:aa86345ccf3032d9a5339d21db00b869fd63198c08111d23cf064ebb3ff489dd",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-lgpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl.tar.xz",
-            "size": 59553540,
-            "checksum": "sha256:1f07c2fc7919692370272e71a98f357d9eee44182d3d653b3c0c2e76961e5555",
-            "asset_name": "ffmpeg-master-latest-linux64-lgpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-lgpl.tar.xz",
+            "size": 59565064,
+            "checksum": "sha256:48087451eaed19b9ee707fcc373fc556601975cebbd394b7776196e5dd1c3e7f",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-lgpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz",
-            "size": 62749896,
-            "checksum": "sha256:6e2d594b340f4f922eec0aebb8363135c5ca3ee7db7d5c839ffb9df0ac28562e",
-            "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-8.1.tar.xz",
+            "size": 62756032,
+            "checksum": "sha256:43b82e0090b8a9332e071c5b5bc9cf394d3fd85035276536d1f6178c796903c9",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz",
-            "size": 53812712,
-            "checksum": "sha256:84b473b84bf38684cc8ca2edac1680028e7d4eacc904ece675a031d017965985",
-            "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-shared-8.1.tar.xz",
+            "size": 53829468,
+            "checksum": "sha256:facc12afb095fb6514035d64e0b0dc25d746af2ef35df765730a2d50577898d4",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz",
-            "size": 56748480,
-            "checksum": "sha256:003e5f41d5644ed495ecacf2699cd03b9229f5a05c451ab82eb274cb073c8859",
-            "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-8.1.tar.xz",
+            "size": 56748464,
+            "checksum": "sha256:e20bc4f94aee6605ae0a3e510cb4616f60fe47b4732a36655d9a500b7278ae9c",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz",
-            "size": 49047788,
-            "checksum": "sha256:c4da14e21e0eb1523839c35ea6d93cc7cb70a18238cc98ca60c1e420fe523ea5",
-            "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-shared-8.1.tar.xz",
+            "size": 49050392,
+            "checksum": "sha256:450c5bdfb120a55b114722fa99bdcb9cf8ec40efe4cca22da3a74efa5358f69a",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz",
-            "size": 64978988,
-            "checksum": "sha256:d954b9c1c5331a5b49a25a70365f28698789dedc2f33f7172d33de709f040704",
-            "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-9.1.tar.xz",
+            "size": 64990628,
+            "checksum": "sha256:a6ed69a1035b983c6944a29adb93344f31040953baac9f841c179491737187dc",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz",
-            "size": 55266248,
-            "checksum": "sha256:974aa42353caead69e8ba910e1a1d2a7ff242c5fb1c48f7fe393eb8c07abf5a8",
-            "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-shared-9.1.tar.xz",
+            "size": 55279604,
+            "checksum": "sha256:49ec8e0d70c126db89427f8ab4ff390a7060c5db5b47be64c6b76588f9ac3c64",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-shared-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz",
-            "size": 59083040,
-            "checksum": "sha256:f4ba5e73f4226c17a1af691d772b65e552316b8d9345ba164272462a4436a7db",
-            "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-9.1.tar.xz",
+            "size": 59079388,
+            "checksum": "sha256:691e796053446b68e4df5e1e2522a765d6d0d3a9cc143e1555a542033cb17360",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz",
-            "size": 50544040,
-            "checksum": "sha256:5eb6060a5b03900a4ef80ddb5166f6a4ede282b2ef31ea4b9fd963ae8f3bb3aa",
-            "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-shared-9.1.tar.xz",
+            "size": 50548876,
+            "checksum": "sha256:a98fd0701122d4fc616f34bb977c330238a26e643c56b79f1ed62327cae871e8",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl-shared.zip",
-            "size": 66786057,
-            "checksum": "sha256:92e4d55e0ed9271924cf377c4ad1ccbea3087909ddb00218d3cd76424cac86f4",
-            "asset_name": "ffmpeg-master-latest-winarm64-gpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-gpl-shared.zip",
+            "size": 66798397,
+            "checksum": "sha256:11922e04b9aa71a3ac13fef2dffc9f9d36fa8db1230465b692accb2b43edca6e",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-gpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
-            "size": 146668262,
-            "checksum": "sha256:c4524902698dd12b579fcc8dc163475d855af37c5e6dafcb1b1c746c7ec922aa",
-            "asset_name": "ffmpeg-master-latest-winarm64-gpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-gpl.zip",
+            "size": 146681391,
+            "checksum": "sha256:66c09d1db9120a17b5f11d168fc80f8c001f6a51dc87581c212bce58b564ad68",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-gpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl-shared.zip",
-            "size": 59857560,
-            "checksum": "sha256:4718b4cc21c081d9273c12bbedfc61567161c176837412863ce306bcef1ac0ad",
-            "asset_name": "ffmpeg-master-latest-winarm64-lgpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-lgpl-shared.zip",
+            "size": 59868841,
+            "checksum": "sha256:653da8159108302e2fcbd21c2f414dd7113ab4b1e1e97e344267e91105070b17",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-lgpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl.zip",
-            "size": 127229687,
-            "checksum": "sha256:02cd67da5c2804ea43dd80ce8bb8a97cc001ba2b12e15c5bdb34285bd3b40766",
-            "asset_name": "ffmpeg-master-latest-winarm64-lgpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-lgpl.zip",
+            "size": 127235137,
+            "checksum": "sha256:747153a7c3887b595524a75a8624b14d7d2f6186a29ccf0a6188ca0e62ea4917",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-lgpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip",
-            "size": 137688197,
-            "checksum": "sha256:b2a27551faa58ee174ec0e9e56b61c314033d1b1c72fe7bdaf98d71242b43ea9",
-            "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-8.1.zip",
+            "size": 137689928,
+            "checksum": "sha256:05845054cc9820775b05e8e0e3ffe4dc668dfffb0b7ebc5d1ea227a7d536308a",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip",
-            "size": 63756138,
-            "checksum": "sha256:9c7266802d1438c83c0f80d24742a1153da3941bb3f0dc1b34518fa0767069c8",
-            "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-shared-8.1.zip",
+            "size": 63764674,
+            "checksum": "sha256:cdf8822ea50f2d185bb75da5ca95a71fa22bc3b2cb7b482dd67b34444cc6bc46",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip",
-            "size": 118254785,
-            "checksum": "sha256:d8e5e7c4958fbb5ef67ca6b3fbea0359065710ee7a39c526f0a449f950d2bdde",
-            "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-8.1.zip",
+            "size": 118256510,
+            "checksum": "sha256:e1d5150e004ec6b048725bf01d97372dbbb0e1420502736d0cadb3f1720e96b6",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip",
-            "size": 56830637,
-            "checksum": "sha256:3b19c107754c73ba1e85541e937e5c8459cd49c8338e1e5385940a730d61c828",
-            "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-shared-8.1.zip",
+            "size": 56839178,
+            "checksum": "sha256:ad764ae5d8fe82678ce495fe7d858bb9243a82d0f6e0d5120ce0bab040a926c6",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip",
-            "size": 145036940,
-            "checksum": "sha256:d7e2801e191b115c3b299d3c9d457299997227f1b2fa5c39cba12fde2aea15b2",
-            "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-9.1.zip",
+            "size": 145038470,
+            "checksum": "sha256:58e8d9a938165726441dd79a2a662d60039014488a9604d24a4d631870490798",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip",
-            "size": 66176230,
-            "checksum": "sha256:7f15034cd154abc399b59583d934df41c0e84426c36bded5ffb7abc4180b1ab4",
-            "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-shared-9.1.zip",
+            "size": 66183885,
+            "checksum": "sha256:62d7bfcd5eea21ef5134bc302260295e326e190fb78154bf7030da9625485ca6",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-shared-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip",
-            "size": 125597746,
-            "checksum": "sha256:a09c5b225db3e3e5fb70190d720f569dad4033d6f6e05cebb93de0d3cb73b9fc",
-            "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-9.1.zip",
+            "size": 125599280,
+            "checksum": "sha256:b06d0dc5f634deb0926cb74f567f3634fd94f195852a28517cfac1a3835c9f9b",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip",
-            "size": 59241882,
-            "checksum": "sha256:01ee7a5ad703d641ae2d6dc166df12f43a54d12c3f74df6a7f2e90a075722517",
-            "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-shared-9.1.zip",
+            "size": 59249548,
+            "checksum": "sha256:7cd46ff0cd0ae532aa450abae72c8012484d31888be64f40d7b94d0b9a325a49",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-shared-9.1.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl-shared.zip",
-            "size": 95026876,
-            "checksum": "sha256:dbe512cf6cf4c282fe1cd6bd6178a8226bca21edcf30fcdd35e8b58db11d93af",
-            "asset_name": "ffmpeg-master-latest-win64-gpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-gpl-shared.zip",
+            "size": 95042611,
+            "checksum": "sha256:456480c93c09a14de3c9a86667347eed992e5bb795bf40325f0b5555edf0e248",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-gpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
-            "size": 208014827,
-            "checksum": "sha256:44881748dfbb658d80bbdbbe28bcf9e2335926db50183cb2de6240ba9b7148e5",
-            "asset_name": "ffmpeg-master-latest-win64-gpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-gpl.zip",
+            "size": 208029571,
+            "checksum": "sha256:ae909812df796c5df57ada303423e672dae82475b28d04a63663f03925b14a71",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-gpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-shared.zip",
-            "size": 85462046,
-            "checksum": "sha256:dfa76704a410b24d4f50141ec423e7a21e5ecbceab1dbc0d3c463a55a82246eb",
-            "asset_name": "ffmpeg-master-latest-win64-lgpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-lgpl-shared.zip",
+            "size": 85476786,
+            "checksum": "sha256:65ae473c276a35b97425e7478daf0c26ffb764fdd016a21afaee5a98a9bbbea6",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-lgpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip",
-            "size": 180964403,
-            "checksum": "sha256:fd79458e1fb371365bc80df1a7638a14f8e20fcc88d48ee8a0bd330036b6d6a5",
-            "asset_name": "ffmpeg-master-latest-win64-lgpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-lgpl.zip",
+            "size": 180985287,
+            "checksum": "sha256:fb2e86841662c19074997fa376ba8f10295b085fe3b4531aa7ed8bc46c4c3577",
+            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-lgpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
-            "size": 198468787,
-            "checksum": "sha256:7aa83d452be509418a7d41f42b9c976231d709268d32ea1b457ed73d3bade913",
-            "asset_name": "ffmpeg-n8.1-latest-win64-gpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-8.1.zip",
+            "size": 198470480,
+            "checksum": "sha256:19688f227431d611b6239dc84ad6c5081c650aaed4cecaaa9c32cb9d15decfa4",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip",
-            "size": 92832440,
-            "checksum": "sha256:f64cd562c92f0a689e6ede2499892f48ab9cc7254a534780e86c8460a0998d86",
-            "asset_name": "ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-shared-8.1.zip",
+            "size": 92841041,
+            "checksum": "sha256:5068c88f70c8993661e938b85189dc34eabba225af21ea89cc7421d78c652108",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-8.1.zip",
-            "size": 171419419,
-            "checksum": "sha256:5896695b1fa124b8d515500d66d9e230cf1fd6e77ee6fc16c6aec07156f69030",
-            "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-8.1.zip",
+            "size": 171421130,
+            "checksum": "sha256:ae34a86fcfe3f81ecbe611890fd3bcc77ce0f9cf2005dedac19d5d14fd8297b5",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip",
-            "size": 83269751,
-            "checksum": "sha256:80b01360293b119e015f3158e4534f9100e86371ac56b1e013077aa2cea2ded1",
-            "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-shared-8.1.zip",
+            "size": 83278276,
+            "checksum": "sha256:aa0866a71d5569ad691dd35e5cbd1bf593ac4426309e103c37f980ecb066818c",
+            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-9.1.zip",
-            "size": 205918474,
-            "checksum": "sha256:5e51a54aa1b750a79823c74fee3c5466614a8f1af61e5d2b8489ad47ad44723c",
-            "asset_name": "ffmpeg-n9.1-latest-win64-gpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-9.1.zip",
+            "size": 205919580,
+            "checksum": "sha256:44c78b662521feb6e7251719b351f158302cd79830b9286dadcc6355c8fcbb7f",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip",
-            "size": 94265846,
-            "checksum": "sha256:b838f363e10d16b835c25e5a416c570283768ee7c6806e77c4060b325a7a04fd",
-            "asset_name": "ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-shared-9.1.zip",
+            "size": 94273627,
+            "checksum": "sha256:8739de8a099a29437e8acee65405875d01a0d5f7293790d735b01c4b028c550b",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-shared-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-9.1.zip",
-            "size": 178882320,
-            "checksum": "sha256:07b49236d3823934603db0e3eb04b0b02467daad0b1894b3e1d9e689844bea95",
-            "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-9.1.zip",
+            "size": 178883665,
+            "checksum": "sha256:794a2748dd3506bb4e5b8836f61cb1d7a57bc497b7f70da242fa3e3a49ef4530",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip",
-            "size": 84696600,
-            "checksum": "sha256:64b91ac640c1e6130f3c5ee42f4afdf2275f18e063091594945a1a1fb31fb81f",
-            "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-shared-9.1.zip",
+            "size": 84704246,
+            "checksum": "sha256:261d78eceeebc076cac86ef2fb519b5780b1c7b2a8fbece34b502bed10e1529c",
+            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-shared-9.1.zip"
           }
         ]
       }
@@ -1345,6 +1345,24 @@
             "size": 4014447,
             "checksum": "sha256:3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
             "asset_name": "bat-v0.27.0-x86_64-pc-windows-msvc.zip"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blood-browser",
+      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "repo": "https://github.com/context-dot-dev/blood-browser",
+      "homepage": "https://bloodbrowser.context.dev",
+      "license": "MIT",
+      "version": "0.1.8",
+      "platforms": {
+        "windows-x86_64": [
+          {
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.8/blood-browser-windows-x64.exe",
+            "size": 38873600,
+            "checksum": "sha256:a557d211058331d17897813bd953c7cca36f8ec24d6a19f123c7b2a7d816cfb2",
+            "asset_name": "blood-browser-windows-x64.exe"
           }
         ]
       }
@@ -8505,5 +8523,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-27T11:06:31Z"
+  "last_updated": "2026-12-27T13:02:05Z"
 }
