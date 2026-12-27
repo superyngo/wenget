@@ -43,6 +43,7 @@ last checked against the tree — not when it was opened.
 | Item | Why not now | Trigger | Re-read |
 |---|---|---|---|
 | Real `~/.wenget` state after IM-5 test | State is consistent (fd 10.5.0 from bucket wenget, launcher `~/.local/bin/fd`), prior state unknown | User reports fd issues | 2026-09-23 |
+| CI does not test on macOS (`.github/workflows/ci.yml`, `test` matrix); the release workflow still builds and publishes macOS binaries | Turned off by the owner; run 51889550173 failed because no macOS runner was assigned. Until then run `cargo test --all-targets` on a Mac before a release | The owner wants it back, or macOS runners are available again | 2026-12-27 |
 | `chrono` unmaintained (RUSTSEC-2026-0543), direct dependency | Warning only, no vulnerability; replacing it is outside the audit fixing plan | Advisory escalates | 2026-12-23 |
 
 ## Done
