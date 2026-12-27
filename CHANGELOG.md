@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(bucket): tell why a repository has no release: `bucket create` shows "only prereleases", "no releases" or "failed to fetch release", and its log gives the HTTP status (BK-2); open PL-15 (`.app` zips)
 - chore(bucket): comment out `microsoft/FreeHand`: a desktop app that has only prereleases, so it never entered the manifest
 - fix(repair): `repair` no longer reports `apps/wenget`, where the installers put wenget itself, as an untracked app (RP-1)
+- fix(repair,delete): `repair` and `del self` also find leftover Python and PowerShell script launchers, which are files and not links (LA-1)
 
 ### 2026-12-26
 

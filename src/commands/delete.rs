@@ -464,7 +464,7 @@ fn remove_launchers(paths: &WenPaths) -> Vec<std::path::PathBuf> {
     };
     let mut removed = Vec::new();
     for path in entries.filter_map(|e| e.ok()).map(|e| e.path()) {
-        if !crate::installer::launcher::points_into_apps(&path, root) {
+        if !crate::installer::launcher::launches_into(&path, root) {
             continue;
         }
         match fs::remove_file(&path) {
@@ -836,9 +836,20 @@ mod tests {
         fs::write(bin.join("userfile"), "").unwrap();
 
         let paths = WenPaths::with_root_and_bin(root, bin.clone());
+        let script = paths.app_dir("py").join("py.py");
+        crate::installer::create_script_launcher(
+            &paths,
+            "py",
+            &script,
+            &crate::core::manifest::ScriptType::Python,
+        )
+        .unwrap();
         let removed = remove_launchers(&paths);
 
-        assert_eq!(removed, vec![bin.join("rg"), bin.join("wenget")]);
+        assert_eq!(
+            removed,
+            vec![bin.join("py"), bin.join("rg"), bin.join("wenget")]
+        );
         assert!(bin.join("userlink").symlink_metadata().is_ok());
         assert!(bin.join("userfile").exists());
     }

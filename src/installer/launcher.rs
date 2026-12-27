@@ -104,7 +104,7 @@ fn wrapper_points_into(path: &Path, dir: &Path) -> bool {
 }
 
 /// Whether this bin entry is provably a wenget launcher into `apps_dir`
-pub(crate) fn points_into_apps(path: &Path, apps_dir: &Path) -> bool {
+fn points_into_apps(path: &Path, apps_dir: &Path) -> bool {
     #[cfg(unix)]
     {
         let Ok(meta) = std::fs::symlink_metadata(path) else {

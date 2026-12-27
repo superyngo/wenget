@@ -15,7 +15,7 @@ use crate::core::paths::WenPaths;
 use crate::core::repair::{check_json_file, create_backup, FileStatus};
 use crate::core::store::{InstalledStore, ScanEntry};
 use crate::core::Config;
-use crate::installer::launcher::points_into_apps;
+use crate::installer::launcher::launches_into;
 
 /// Findings from inspecting the wenget installation state
 struct RepairFindings {
@@ -296,9 +296,9 @@ pub fn run(force: bool) -> Result<()> {
 ///
 /// `bin_dir` is `~/.local/bin` (or `/usr/local/bin`), shared with unrelated
 /// software, so absence from the loaded set is not evidence. Proof means a
-/// symlink resolving under `{root}/apps/` (Unix), or a wenget-generated `.cmd`
-/// launcher whose `%~dp0` target resolves there (Windows). Anything
-/// unresolvable is left silent.
+/// symlink or a script wrapper pointing under `{root}/apps/` (Unix), or a
+/// wenget-generated `.cmd` launcher whose `%~dp0` target resolves there
+/// (Windows). Anything unresolvable is left silent.
 pub fn provable_orphan_shims(paths: &WenPaths, set: &InstalledSet) -> Result<Vec<PathBuf>> {
     let bin_dir = paths.bin_dir();
     if !bin_dir.exists() {
@@ -327,7 +327,7 @@ pub fn provable_orphan_shims(paths: &WenPaths, set: &InstalledSet) -> Result<Vec
         if command == "wenget" || owned.contains(&command) {
             continue;
         }
-        if points_into_apps(&path, &apps_dir) {
+        if launches_into(&path, &apps_dir) {
             orphans.push(path);
         }
     }
@@ -523,6 +523,15 @@ mod tests {
         std::fs::write(&dangling_target, b"x").unwrap();
         std::os::unix::fs::symlink(&dangling_target, paths.bin_dir().join("ghost")).unwrap();
 
+        // 4. A script wrapper into apps/ with no owning package. Ours too.
+        crate::installer::create_script_launcher(
+            &paths,
+            "script",
+            &paths.app_dir("gone").join("gone.py"),
+            &crate::core::manifest::ScriptType::Python,
+        )
+        .unwrap();
+
         let set = InstalledStore::new(paths.clone()).load().unwrap();
         let orphans = provable_orphan_shims(&paths, &set).unwrap();
 
@@ -530,7 +539,7 @@ mod tests {
             .iter()
             .map(|p| p.file_name().unwrap().to_string_lossy().to_string())
             .collect();
-        assert_eq!(names, vec!["ghost".to_string()], "got {names:?}");
+        assert_eq!(names, vec!["ghost", "script"], "got {names:?}");
     }
 
     #[test]
