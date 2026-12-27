@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(config): a `download_connections` outside 1-16 resets only itself; before, `preferred_platform` was lost too (DL-1)
 - fix(bucket): `bucket add` and `bucket del` keep the last good copy of a bucket that is down; a copy from another URL under the same name is not used (LA-3)
 - fix(update): bare `update` compares the oldest installed variant of a package, so one that failed to update earlier is no longer hidden by the others (LA-4)
+- docs: close LA-1 to LA-4, RP-1, PL-16 to PL-18 and DL-1; open PL-19 (command name lost on `update` when the file name has a version)
 
 ### 2026-12-26
 
