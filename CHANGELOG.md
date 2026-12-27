@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci: turn off the macOS test job for now: its runners are often not available; release builds for macOS stay
 - fix(bucket): tell why a repository has no release: `bucket create` shows "only prereleases", "no releases" or "failed to fetch release", and its log gives the HTTP status (BK-2); open PL-15 (`.app` zips)
 - chore(bucket): comment out `microsoft/FreeHand`: a desktop app that has only prereleases, so it never entered the manifest
+- fix(repair): `repair` no longer reports `apps/wenget`, where the installers put wenget itself, as an untracked app (RP-1)
 
 ### 2026-12-26
 

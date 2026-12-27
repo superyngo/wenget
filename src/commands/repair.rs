@@ -74,6 +74,8 @@ fn print_installed_findings(
                 package_count += 1;
                 println!("  {} {}", "✓".green(), key);
             }
+            // The installers put wenget itself under apps/ without a record
+            ScanEntry::Untracked(dir) if dir.file_name().is_some_and(|n| n == "wenget") => {}
             ScanEntry::Untracked(dir) => {
                 println!(
                     "  {} {} - untracked app directory (no package record)",
@@ -529,6 +531,13 @@ mod tests {
             .map(|p| p.file_name().unwrap().to_string_lossy().to_string())
             .collect();
         assert_eq!(names, vec!["ghost".to_string()], "got {names:?}");
+    }
+
+    #[test]
+    fn test_wenget_app_dir_is_not_an_issue() {
+        let entries = |name: &str| vec![ScanEntry::Untracked(PathBuf::from("/r/apps").join(name))];
+        assert_eq!(print_installed_findings(&entries("wenget"), &[], &[]), 0);
+        assert_eq!(print_installed_findings(&entries("other"), &[], &[]), 1);
     }
 
     #[test]
