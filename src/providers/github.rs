@@ -72,6 +72,19 @@ impl GitHubProvider {
             .with_context(|| format!("Failed to fetch latest release for {}/{}", owner, repo))
     }
 
+    /// Whether the repository has a published prerelease among its newest releases
+    pub fn has_prerelease(&self, owner: &str, repo: &str) -> Result<bool> {
+        let url = format!(
+            "{}/repos/{owner}/{repo}/releases?per_page=30&page=1",
+            api_base()
+        );
+        let releases: Vec<GitHubRelease> = self
+            .http
+            .get_json(&url)
+            .with_context(|| format!("Failed to list the releases of {owner}/{repo}"))?;
+        Ok(releases.iter().any(|r| r.prerelease && !r.draft))
+    }
+
     /// Fetch a specific release by tag from GitHub API
     pub fn fetch_release_by_tag(
         &self,

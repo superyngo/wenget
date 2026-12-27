@@ -824,6 +824,68 @@ fn tag_prefix_is_hidden_from_displayed_versions() {
     assert!(text.contains(" v1.1.0"), "{text}");
 }
 
+/// BK-2: `bucket create` tells why a repository gives no package, and goes on with the others
+#[test]
+fn bucket_create_tells_why_a_release_is_missing() {
+    let sb = Sandbox::new();
+    for owner in ["pre", "none", "draft", "limited", "nolist", "good"] {
+        sb.fx.release(owner, "v1.0.0");
+    }
+    let latest = |owner: &str| format!("/api/repos/{owner}/demo/releases/latest");
+    let list = |owner: &str| format!("/api/repos/{owner}/demo/releases?per_page=30&page=1");
+    for owner in ["pre", "none", "draft", "nolist"] {
+        sb.fx.set(&latest(owner), 404, "not found");
+    }
+    let release = |draft: bool| {
+        serde_json::json!([{ "tag_name": "v1.0.0", "assets": [], "prerelease": true, "draft": draft }])
+            .to_string()
+    };
+    sb.fx.set(&list("pre"), 200, release(false));
+    sb.fx.set(&list("none"), 200, "[]");
+    sb.fx.set(&list("draft"), 200, release(true));
+    sb.fx.set(&latest("limited"), 403, "limited");
+    sb.fx.set(&list("nolist"), 403, "limited");
+
+    let source = sb.dir.path().join("repos.txt");
+    let output = sb.dir.path().join("manifest.json");
+    let urls = ["pre", "none", "draft", "limited", "nolist", "good"]
+        .map(|owner| format!("https://github.com/{owner}/demo"));
+    fs::write(&source, urls.join("\n")).unwrap();
+    let text = sb.ok(&[
+        "bucket",
+        "create",
+        "-r",
+        source.to_str().unwrap(),
+        "-o",
+        output.to_str().unwrap(),
+        "-u",
+        "overwrite",
+    ]);
+
+    for (owner, message) in [
+        ("pre", "only prereleases"),
+        ("none", "no releases"),
+        ("draft", "no releases"),
+        ("limited", "failed to fetch release"),
+        ("nolist", "failed to fetch release"),
+        ("good", "1 platform(s)"),
+    ] {
+        let line = text
+            .lines()
+            .find(|l| l.contains(&format!(" {owner}/demo...")))
+            .unwrap_or_else(|| panic!("no line for {owner}: {text}"));
+        assert!(line.contains(message), "{line}");
+    }
+    assert_eq!(sb.fx.hits(&list("limited")), 0);
+    assert_eq!(sb.fx.hits(&list("good")), 0);
+
+    let manifest: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&output).unwrap()).unwrap();
+    let packages = manifest["packages"].as_array().unwrap();
+    assert_eq!(packages.len(), 1, "{manifest}");
+    assert_eq!(packages[0]["repo"], "https://github.com/good/demo");
+}
+
 /// CM-14: a missing name exits with an error once the other names are done; a name that is
 /// already as requested does not
 #[test]

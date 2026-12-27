@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-27
 
+- fix(bucket): tell why a repository has no release: `bucket create` shows "only prereleases", "no releases" or "failed to fetch release", and its log gives the HTTP status (BK-2); open PL-15 (`.app` zips)
 - chore(bucket): comment out `microsoft/FreeHand`: a desktop app that has only prereleases, so it never entered the manifest
 
 ### 2026-12-26

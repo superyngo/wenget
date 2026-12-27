@@ -5,6 +5,7 @@ use crate::core::bucket::Bucket;
 use crate::core::manifest::{Package, ScriptItem, ScriptPlatform, ScriptType};
 use crate::core::Config;
 use crate::providers::{GitHubProvider, GitHubRepo};
+use crate::utils::http::is_not_found;
 use crate::utils::HttpClient;
 use anyhow::{Context, Result};
 use colored::Colorize;
@@ -391,7 +392,7 @@ impl ManifestGenerator {
             Ok(info) => info,
             Err(e) => {
                 println!(" {} failed to fetch repo info", "✗".red());
-                log::warn!("Failed to fetch repo info for {}/{}: {}", owner, repo, e);
+                log::warn!("Failed to fetch repo info for {}/{}: {:#}", owner, repo, e);
                 return Ok(());
             }
         };
@@ -400,8 +401,20 @@ impl ManifestGenerator {
         let release = match self.github.fetch_latest_release(&owner, &repo) {
             Ok(r) => r,
             Err(e) => {
-                println!(" {} no releases", "⚠".yellow());
-                log::warn!("No releases for {}/{}: {}", owner, repo, e);
+                // A 404 only means that there is no stable release
+                let prerelease = if is_not_found(&e) {
+                    self.github.has_prerelease(&owner, &repo)
+                } else {
+                    Err(e)
+                };
+                match prerelease {
+                    Ok(true) => println!(" {} only prereleases", "⚠".yellow()),
+                    Ok(false) => println!(" {} no releases", "⚠".yellow()),
+                    Err(e) => {
+                        println!(" {} failed to fetch release", "✗".red());
+                        log::warn!("Failed to fetch release for {}/{}: {:#}", owner, repo, e);
+                    }
+                }
                 return Ok(());
             }
         };

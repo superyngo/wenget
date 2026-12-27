@@ -22,6 +22,7 @@ last checked against the tree — not when it was opened.
 | LA-6 | 2026-12-23 | 2026-12-23 | P3 | REASONED: with `custom_bin_path` on another drive than wenget's data, package launchers on Windows are broken: they join `%~dp0` with an absolute path. `init` handles this case for `wenget.cmd`. | `installer::shim::create_shim`, `installer::script::create_script_launcher`; recognition in `installer::launcher::points_into_apps` | S | A package installed with the bin directory on another drive runs, and `update` and `del` still recognize its launcher |
 | IN-11 | 2026-12-23 | 2026-12-23 | P3 | REASONED: `install.ps1` under `irm \| iex` leaves its functions (`Write-Warning` replaces the built-in one) and `$ErrorActionPreference = "Stop"` in the user's session. | `install.ps1` | S | After the one-liner, `$ErrorActionPreference` and `Write-Warning` are unchanged |
 | RP-1 | 2026-12-23 | 2026-12-23 | P3 | `repair` reports `apps/wenget`, where the installers put wenget itself, as an untracked app directory and suggests `wenget add wenget`. | `commands::repair::print_installed_findings` | S | `repair` after `install.sh` reports no issue |
+| PL-15 | 2026-12-27 | 2026-12-27 | P3 | A zip that holds a macOS `.app` bundle is installed as loose executables: `add https://github.com/microsoft/FreeHand -v 0.2.0 -y` on macOS made 80 launchers (`CodeResources`, `METADATA`, `Current`, ...). `.app.tar.gz` is rejected by name, but a zip's name does not show the bundle. | `installer::extractor::find_executable_candidates`; `installer::package` `select_executables_multi` | M | The same command gives only the app's own command(s), or a clear "app bundle not supported" error |
 
 ## Pending verification
 
@@ -50,6 +51,7 @@ Older rows: [BACKLOG-done.md](BACKLOG-done.md).
 
 | ID | Finding | Closed by |
 |---|---|---|
+| BK-2 | A repository with only prereleases never enters the bucket: `/releases/latest` gives 404 and `bucket create` prints "no releases". Seen with `microsoft/FreeHand` (8 releases, all prereleases). `update` and `add <url>` without `-v` use the same endpoint. Any other fetch error also prints "no releases". Decided: prereleases stay out of the bucket and only the messages change. | the commit "fix(bucket): tell why a repository has no release" |
 | DEP-3 | `number_prefix` unmaintained (RUSTSEC-2025-0119), pulled in by `indicatif` | 3a31547 |
 | PL-14 | `add <name> -p` without a value only gives clap's usage error and does not list the platforms the package has. PL-13 did this for `-v` only; an unknown `-p` value already lists them. | 281e4e3 |
 | PL-13 | `add <name> -v` without a value only gives clap's usage error, and an unknown version gives an HTTP 404 after a plan that shows the latest release's link. Neither lists the versions that can be installed. | f9b3624 |
