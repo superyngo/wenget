@@ -7,6 +7,7 @@ use std::path::Path;
 
 use crate::core::manifest::PackageSource;
 use crate::core::{InstalledPackage, InstalledSet, WenPaths};
+use crate::installer::launcher::{claim_reinstall_name, remove_replaced_launchers};
 use crate::installer::{extract_archive, find_executable_candidates, normalize_command_name};
 
 /// Archive extensions stripped when deriving a package name from a filename
@@ -81,18 +82,13 @@ pub fn install_local_file(
     );
 
     // Settle the command name before the swap, so a refusal leaves the old install alone
-    let base_name = match custom_name {
-        Some(custom) => custom.to_string(),
-        // Use the executable name but normalized
-        None => normalize_command_name(
-            Path::new(&selected.path)
-                .file_name()
-                .and_then(|s| s.to_str())
-                .unwrap_or(&name),
-        ),
-    };
-    let command_name =
-        crate::installer::launcher::claim_command_name(paths, installed, &name, &base_name)?;
+    let default_name = normalize_command_name(
+        Path::new(&selected.path)
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or(&name),
+    );
+    let command_name = claim_reinstall_name(paths, installed, &name, custom_name, &default_name)?;
 
     // Swap into place before resolving the executable path: everything below
     // (launcher target, recorded path) must refer to the app directory.
@@ -115,6 +111,7 @@ pub fn install_local_file(
     println!("  Creating launcher at {}...", bin_path.display());
 
     crate::installer::create_launcher(paths, &exe_path, &command_name)?;
+    remove_replaced_launchers(paths, installed, &name, &command_name);
 
     // Construct InstalledPackage info
     let source = if let Some(src) = original_source {

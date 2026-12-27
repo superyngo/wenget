@@ -4,6 +4,7 @@
 //! install, so an entry is replaced only when wenget can prove it created it.
 
 use anyhow::{Context, Result};
+use colored::Colorize;
 use std::path::{Path, PathBuf};
 
 use crate::core::{InstalledSet, WenPaths};
@@ -21,6 +22,44 @@ pub fn claim_command_name(
     let name = super::package::resolve_command_name(base_name, None, &taken, true);
     ensure_launcher_free(paths, &name)?;
     Ok(name)
+}
+
+/// Command name for a script or file installed again under the package `key`.
+///
+/// `-c` wins; otherwise the name the package has now stays, e.g. one set by `rename`.
+pub fn claim_reinstall_name(
+    paths: &WenPaths,
+    installed: &InstalledSet,
+    key: &str,
+    custom_name: Option<&str>,
+    default_name: &str,
+) -> Result<String> {
+    let current = installed
+        .get_package(key)
+        .filter(|p| p.executables.len() == 1)
+        .and_then(|p| p.executables.values().next());
+    let base_name = custom_name
+        .or(current.map(String::as_str))
+        .unwrap_or(default_name);
+    claim_command_name(paths, installed, key, base_name)
+}
+
+/// Remove the launchers the recorded install of `key` had under other names than `keep`
+pub fn remove_replaced_launchers(
+    paths: &WenPaths,
+    installed: &InstalledSet,
+    key: &str,
+    keep: &str,
+) {
+    let Some(old) = installed.get_package(key) else {
+        return;
+    };
+    for old_cmd in old.executables.values().filter(|c| *c != keep) {
+        // The new files are in place: a leftover launcher must not stop the record
+        if let Err(e) = remove_launcher(paths, old_cmd, &[&paths.app_dir(key)]) {
+            println!("  {} {:#}", "⚠".yellow(), e);
+        }
+    }
 }
 
 /// Fail when the launcher path for `command` holds something wenget did not create

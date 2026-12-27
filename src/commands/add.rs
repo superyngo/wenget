@@ -12,7 +12,7 @@ use crate::installer::{
     create_script_launcher, detect_script_type, download_script, extract_script_name,
     input_detector::{detect_input_type, InputType},
     install_script,
-    launcher::{claim_command_name, remove_launcher},
+    launcher::{claim_reinstall_name, remove_replaced_launchers},
     local::install_local_file,
     read_local_script,
 };
@@ -495,6 +495,7 @@ fn execute_script_installs(
     paths: &WenPaths,
     installed: &mut crate::core::InstalledSet,
     scripts: Vec<(String, String, ScriptType, String)>,
+    custom_name: Option<&str>,
 ) -> BatchReport {
     let mut report = BatchReport::new("script");
 
@@ -506,7 +507,15 @@ fn execute_script_installs(
             script_type.display_name()
         );
 
-        match install_single_script(paths, installed, &name, &content, &script_type, &origin) {
+        match install_single_script(
+            paths,
+            installed,
+            &name,
+            &content,
+            &script_type,
+            &origin,
+            custom_name,
+        ) {
             Ok(inst_pkg) => {
                 if let Err(e) = record_installed(paths, installed, name.clone(), inst_pkg) {
                     println!("  {} {:#}", "✗".red(), e);
@@ -557,7 +566,7 @@ fn install_scripts(
     }
 
     println!();
-    let report = execute_script_installs(paths, installed, scripts_to_install);
+    let report = execute_script_installs(paths, installed, scripts_to_install, custom_name);
 
     println!();
     println!("{}", "Summary:".bold());
@@ -574,8 +583,9 @@ fn install_single_script(
     content: &str,
     script_type: &ScriptType,
     origin: &str,
+    custom_name: Option<&str>,
 ) -> Result<InstalledPackage> {
-    let command_name = claim_command_name(paths, installed, name, name)?;
+    let command_name = claim_reinstall_name(paths, installed, name, custom_name, name)?;
 
     // Install script to app directory
     let files = install_script(paths, name, content, script_type)?;
@@ -594,6 +604,7 @@ fn install_single_script(
         &paths.app_dir(name).join(&script_file),
         script_type,
     )?;
+    remove_replaced_launchers(paths, installed, name, &command_name);
 
     // Create executables map
     let mut executables = HashMap::new();
@@ -1894,21 +1905,7 @@ fn install_script_from_bucket(
     // Download script content
     let content = download_script(url)?;
 
-    // Keep a name set by `wenget rename` when the script is reinstalled/updated
-    let renamed = match custom_name {
-        Some(_) => None,
-        None => installed
-            .get_package(name)
-            .filter(|p| matches!(p.source, PackageSource::Script { .. }))
-            .and_then(|p| p.executables.values().next().cloned())
-            .filter(|cmd| cmd != name),
-    };
-    let launcher_name = claim_command_name(
-        paths,
-        installed,
-        name,
-        custom_name.or(renamed.as_deref()).unwrap_or(name),
-    )?;
+    let launcher_name = claim_reinstall_name(paths, installed, name, custom_name, name)?;
 
     println!("  Installing script as '{}'...", launcher_name);
 
@@ -1931,14 +1928,7 @@ fn install_script_from_bucket(
     )?;
 
     // `-c` on a reinstall replaces the previous command name
-    if let Some(old) = installed.get_package(name) {
-        for old_cmd in old.executables.values().filter(|c| **c != launcher_name) {
-            // The new files are in place: a leftover launcher must not stop the record
-            if let Err(e) = remove_launcher(paths, old_cmd, &[&paths.app_dir(name)]) {
-                println!("  {} {:#}", "⚠".yellow(), e);
-            }
-        }
-    }
+    remove_replaced_launchers(paths, installed, name, &launcher_name);
 
     // Create executables map
     let mut executables = HashMap::new();

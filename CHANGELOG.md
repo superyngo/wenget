@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(bucket): comment out `microsoft/FreeHand`: a desktop app that has only prereleases, so it never entered the manifest
 - fix(repair): `repair` no longer reports `apps/wenget`, where the installers put wenget itself, as an untracked app (RP-1)
 - fix(repair,delete): `repair` and `del self` also find leftover Python and PowerShell script launchers, which are files and not links (LA-1)
+- fix(add): installing a renamed script or local file again keeps the new command name and leaves no second launcher; `-c NAME` still sets another name (LA-2)
 
 ### 2026-12-26
 

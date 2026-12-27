@@ -179,6 +179,36 @@ fn rename_then_delete_cleans_new_name() {
 }
 
 #[test]
+fn reinstall_keeps_a_renamed_command_as_the_only_launcher() {
+    let sb = Sandbox::new();
+    for (file, name) in [(sb.script(), "hello"), (sb.tool_archive(), "mytool")] {
+        let add = |extra: &[&str]| {
+            sb.wenget()
+                .args(["add", "-y", arg(&file)])
+                .args(extra)
+                .assert()
+                .success();
+        };
+        add(&[]);
+        sb.wenget()
+            .args(["rename", name, "renamed"])
+            .assert()
+            .success();
+        add(&[]);
+        assert!(sb.launcher(name).is_none(), "{name}: old name came back");
+        assert!(sb.launcher("renamed").is_some(), "{name}: rename lost");
+
+        // `-c` with the package's own name asks for that name again
+        add(&["-c", name]);
+        assert!(sb.launcher(name).is_some());
+        assert!(sb.launcher("renamed").is_none(), "{name}: leftover");
+
+        sb.wenget().args(["del", "-y", name]).assert().success();
+        assert!(sb.launcher(name).is_none());
+    }
+}
+
+#[test]
 fn repair_recreates_missing_launcher() {
     let sb = Sandbox::new();
     let archive = sb.tool_archive();
