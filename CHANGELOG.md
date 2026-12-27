@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: `add`, `update`, `del`, `rename`, `repair`, `init` and the `bucket` commands that change something lock the wenget root; a second one says so and waits. Before, `repair` could remove the files of an `add` that was still running. `list`, `info`, `search` and `config` never wait (LK-1)
 - ci: clippy also runs on Windows, so `#[cfg(windows)]` code is linted; the unused Windows placeholder of `create_symlink` that made it fail is gone (CI-1)
 - test: the two `detect_editor` tests are one, as both used the process-wide `EDITOR` and failed at random on Windows; open TS-3 (a downloader test that rarely fails on Linux) (TS-2)
+- fix(downloader): the lock on a `.part` file is released explicitly; on Linux and macOS a child process being started could keep it for a moment, so the next download of the file was refused and a test failed at random (TS-3)
 
 ### 2026-12-26
 

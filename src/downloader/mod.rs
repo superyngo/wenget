@@ -442,7 +442,9 @@ fn fetch(url: &str, dest: &Path, opts: &DownloadOptions, tuning: Tuning) -> Resu
     let result = transfer(url, &file, opts, tuning, &pb, &state, prev, part_len);
 
     let len_now = file.metadata().map_or(0, |m| m.len());
-    drop(file); // releases the lock; Windows cannot rename an open file
+    // Closing alone is not enough on Unix: a child process being started shares the lock
+    let _ = file.unlock();
+    drop(file); // Windows cannot rename an open file
     let bytes = match result {
         Ok(bytes) => bytes,
         Err(e) => {
