@@ -8,6 +8,10 @@ param(
     [switch]$Uninstall
 )
 
+# Child scope: `iex` runs in the caller's scope, so functions and preferences would stay
+# in the user's session. The body is not indented.
+& {
+
 $ErrorActionPreference = "Stop"
 
 # Colors
@@ -20,28 +24,29 @@ $APP_NAME = "wenget"
 $REPO = "superyngo/wenget"
 
 # Detect if running as Administrator for system-level installation
+# Dot-call it (`. Get-InstallMode`): it sets the paths in the caller's scope
 function Get-InstallMode {
     $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
     if ($isAdmin) {
-        $script:SYSTEM_INSTALL = $true
+        $SYSTEM_INSTALL = $true
         $programFiles = $env:ProgramW6432
         if (-not $programFiles) {
             $programFiles = $env:ProgramFiles
         }
-        $script:WENGET_HOME = "$programFiles\wenget"
-        $script:INSTALL_DIR = "$programFiles\wenget\apps\wenget"
-        $script:BIN_DIR = "$programFiles\wenget\bin"
-        $script:BIN_PATH = "$script:INSTALL_DIR\$APP_NAME.exe"
+        $WENGET_HOME = "$programFiles\wenget"
+        $INSTALL_DIR = "$programFiles\wenget\apps\wenget"
+        $BIN_DIR = "$programFiles\wenget\bin"
+        $BIN_PATH = "$INSTALL_DIR\$APP_NAME.exe"
         Write-Info "Running as Administrator - using system-level installation"
         Write-Info "  App directory: $programFiles\wenget\apps"
         Write-Info "  Bin directory: $programFiles\wenget\bin"
     } else {
-        $script:SYSTEM_INSTALL = $false
-        $script:WENGET_HOME = "$env:USERPROFILE\.wenget"
-        $script:INSTALL_DIR = "$env:USERPROFILE\.wenget\apps\wenget"
-        $script:BIN_DIR = "$env:USERPROFILE\.local\bin"
-        $script:BIN_PATH = "$script:INSTALL_DIR\$APP_NAME.exe"
+        $SYSTEM_INSTALL = $false
+        $WENGET_HOME = "$env:USERPROFILE\.wenget"
+        $INSTALL_DIR = "$env:USERPROFILE\.wenget\apps\wenget"
+        $BIN_DIR = "$env:USERPROFILE\.local\bin"
+        $BIN_PATH = "$INSTALL_DIR\$APP_NAME.exe"
         Write-Info "Running as user - using user-level installation"
         Write-Info "  App directory: $env:USERPROFILE\.wenget\apps"
         Write-Info "  Bin directory: $env:USERPROFILE\.local\bin"
@@ -100,7 +105,7 @@ function Install-wenget {
     Write-Info ""
 
     # Detect install mode first
-    Get-InstallMode
+    . Get-InstallMode
 
     # Get latest release
     $release = Get-LatestRelease
@@ -201,7 +206,7 @@ function Uninstall-wenget {
     Write-Info ""
 
     # Detect install mode first
-    Get-InstallMode
+    . Get-InstallMode
 
     # Check if wenget is available and run self-deletion
     if (Test-Path $BIN_PATH) {
@@ -256,4 +261,6 @@ if ($Uninstall) {
     Uninstall-wenget
 } else {
     Install-wenget
+}
+
 }

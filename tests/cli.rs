@@ -304,3 +304,21 @@ fn a_broken_config_file_keeps_its_custom_bin_dir() {
         assert_eq!(launchers(&sb.root().join("bin")), 0, "{rest}: elsewhere");
     }
 }
+
+/// `irm | iex` runs `install.ps1` in the user's session, so nothing may stay behind (IN-11)
+#[cfg(windows)]
+#[test]
+fn installer_leaves_the_powershell_session_unchanged() {
+    // The release lookup fails first, so the installer never touches the real profile
+    let check = "function Invoke-RestMethod { throw 'offline' }; \
+                 try { Get-Content install.ps1 -Raw | iex } catch { \"$_\" }; \
+                 \"$ErrorActionPreference $((Get-Command Write-Warning).CommandType)\"";
+    let out = std::process::Command::new("powershell")
+        .args(["-NoProfile", "-Command", check])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("offline"), "the installer ran: {stdout}");
+    assert!(stdout.contains("Continue Cmdlet"), "{stdout}");
+}
