@@ -354,6 +354,51 @@ fn hyphenated_name_is_kept_and_an_older_short_one_survives_update() {
     assert!(launcher("my") && !launcher("my-demo"), "{text}");
 }
 
+/// PL-19: a bare binary with the version in its file name
+#[test]
+fn renamed_command_survives_update_of_a_versioned_file_name() {
+    let sb = Sandbox::new();
+    let exe = fs::read(env!("CARGO_BIN_EXE_wenget")).unwrap();
+    let publish = |version: &str| {
+        let asset = format!(
+            "mihomo-{}-v{version}{}",
+            target_triple(),
+            std::env::consts::EXE_SUFFIX
+        );
+        let path = format!("/fx/mihomo/releases/download/v{version}/{asset}");
+        sb.fx.set(&path, 200, exe.clone());
+        let (url, size) = (format!("{}{path}", sb.fx.base), exe.len());
+        sb.fx.set(
+            "/api/repos/fx/mihomo/releases/latest",
+            200,
+            serde_json::json!({
+                "tag_name": format!("v{version}"),
+                "assets": [{ "name": asset, "browser_download_url": url, "size": size }]
+            })
+            .to_string(),
+        );
+        serde_json::json!({
+            "name": "mihomo", "description": "d", "repo": "https://github.com/fx/mihomo",
+            "version": version,
+            "platforms": { platform_key(): [{ "url": url, "size": size, "asset_name": asset }] }
+        })
+    };
+    let launcher = |name: &str| {
+        let ext = if cfg!(windows) { ".cmd" } else { "" };
+        let path = sb.root().join("bin").join(format!("{name}{ext}"));
+        path.symlink_metadata().is_ok()
+    };
+
+    let bucket = sb.fx.bucket("fx", &[publish("1.0.0")]);
+    sb.ok(&["bucket", "add", "fx", &bucket]);
+    sb.ok(&["add", "-y", "mihomo"]);
+    sb.ok(&["rename", "mihomo", "m"]);
+    publish("1.1.0");
+    let text = sb.ok(&["update", "-y", "mihomo"]);
+    assert!(text.contains("1.1.0"), "{text}");
+    assert!(launcher("m") && !launcher("mihomo"), "{text}");
+}
+
 #[test]
 fn update_is_noop_when_current() {
     let sb = Sandbox::with_demo_installed();

@@ -488,7 +488,8 @@ impl PackageInstaller<'_> {
 
     /// Pick a command name for each selected executable: `(exe_relative, command name)`.
     ///
-    /// Update mode reuses the old name (by path, then by file name); otherwise the
+    /// Update mode reuses the old name (by path, file name, then file name without its
+    /// version); otherwise the
     /// `-c` name (first executable only) or the normalized file name, suffixed with the
     /// variant and made unique against every other package's commands.
     fn plan_launchers(
@@ -524,7 +525,8 @@ impl PackageInstaller<'_> {
             }
             let filename = staged_exe.file_name().and_then(|s| s.to_str());
 
-            // When updating, try to reuse old command names: path match, then filename
+            // When updating, try to reuse old command names: path match, then filename,
+            // then filename without its version (`tool-v1.2.3`)
             let reused_name = match (&old_executables, self.update_mode) {
                 (Some(old_exes), true) => old_exes.get(&exe_relative).cloned().or_else(|| {
                     old_exes
@@ -536,6 +538,13 @@ impl PackageInstaller<'_> {
                                 == Some(filename.unwrap_or(""))
                         })
                         .map(|(_, name)| name.clone())
+                        .or_else(|| {
+                            only(old_exes.iter().filter(|(old_path, name)| {
+                                is_same_program(old_path, &exe_relative)
+                                    && !taken_names.contains(*name)
+                            }))
+                            .map(|(_, name)| name.clone())
+                        })
                 }),
                 _ => None,
             };
@@ -715,16 +724,23 @@ impl PackageInstaller<'_> {
         let (ui, yes) = (self.ui, self.yes);
         let old_filename = Path::new(old_path).file_name().and_then(|s| s.to_str());
 
-        // Try auto-match by filename in new candidates
-        let auto_match = old_filename.and_then(|old_fname| {
-            new_candidates.iter().find(|c| {
-                Path::new(&c.path)
-                    .file_name()
-                    .and_then(|s| s.to_str())
-                    .map(|f| f == old_fname)
-                    .unwrap_or(false)
-            })
-        });
+        // Try auto-match by filename in new candidates, then by filename without its version
+        let auto_match =
+            old_filename
+                .and_then(|old_fname| {
+                    new_candidates.iter().find(|c| {
+                        Path::new(&c.path)
+                            .file_name()
+                            .and_then(|s| s.to_str())
+                            .map(|f| f == old_fname)
+                            .unwrap_or(false)
+                    })
+                })
+                .or_else(|| {
+                    only(new_candidates.iter().filter(|c| {
+                        is_same_program(&c.path, old_path) && !selected.contains(&c.path)
+                    }))
+                });
 
         if let Some(matched) = auto_match {
             // Auto-matched by filename — select silently
@@ -828,6 +844,22 @@ impl PackageInstaller<'_> {
                 .collect())
         }
     }
+}
+
+/// Whether two executable paths name the same program, perhaps in different versions
+/// (`mihomo-linux-arm64-v1.19.36` and `mihomo-linux-arm64-v1.19.37`)
+fn is_same_program(a: &str, b: &str) -> bool {
+    let template = |path: &str| {
+        let name = Path::new(path).file_name()?.to_str()?;
+        Some(normalize_asset_for_matching(name)).filter(|t| !t.is_empty())
+    };
+    template(a).is_some_and(|t| Some(t) == template(b))
+}
+
+/// The item, when there is exactly one
+fn only<T>(mut items: impl Iterator<Item = T>) -> Option<T> {
+    let first = items.next()?;
+    items.next().is_none().then_some(first)
 }
 
 /// Resolve command name to avoid conflicts
@@ -1267,6 +1299,38 @@ mod tests {
             .unwrap();
         assert_eq!(got, vec!["v1/tool", "v2/helper"]);
         assert!(ui.prompts.borrow().is_empty());
+    }
+
+    /// PL-19: file names with a version in them
+    #[test]
+    fn update_matches_file_names_without_their_version() {
+        let tmp = tempfile::TempDir::new().unwrap();
+        let paths = WenPaths::with_root(tmp.path().to_path_buf());
+        let ui = ScriptedUi::default();
+        let old = installed_with(&[("srv-v1.0.0", "s"), ("cli-v1.0.0", "c")]);
+        let update = installer(&paths, &ui, true);
+        let new = ["srv-v1.1.0", "cli-v1.1.0", "extra-v1.1.0"];
+        let got = update
+            .select_executables(&old, "tool", &new.map(|p| cand(p, 35)))
+            .unwrap();
+        assert_eq!(got.len(), 2, "{got:?}");
+        for exe in new {
+            std::fs::write(tmp.path().join(exe), "").unwrap();
+        }
+        let mut names = update
+            .plan_launchers(&old, "tool", "tool", tmp.path(), got)
+            .unwrap();
+        names.sort();
+        let expected = [("cli-v1.1.0", "c"), ("srv-v1.1.0", "s")];
+        assert_eq!(names, expected.map(|(p, c)| (p.to_string(), c.to_string())));
+        assert!(ui.prompts.borrow().is_empty());
+
+        // Two old programs fit: no name is guessed
+        let old = installed_with(&[("a/srv-v1.0.0", "x"), ("b/srv-v1.0.0", "y")]);
+        let got = update
+            .plan_launchers(&old, "tool", "tool", tmp.path(), vec!["srv-v1.1.0".into()])
+            .unwrap();
+        assert!(!["x", "y"].contains(&got[0].1.as_str()), "{got:?}");
     }
 
     #[test]

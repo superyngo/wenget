@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: close RW-1 in the backlog and add its release check to Pending verification
 - fix(installer): `install.ps1` under `irm | iex` no longer leaves its functions, its variables and `$ErrorActionPreference = "Stop"` in the user's session; before, the built-in `Write-Warning` stayed replaced (IN-11)
 - fix(add): on Windows with `custom_bin_path` on another drive, package and script launchers use an absolute path and run; before, they failed with a path syntax error. `update` and `del` recognize them. Existing ones are repaired by the next `update` or reinstall (LA-6)
+- fix(update): a command name set by `rename` or `-c`, or given by an older version, stays on `update` when the executable's file name has the version in it (`mihomo-darwin-arm64-v1.19.36`); with several executables, `update -y` no longer drops such a command (PL-19)
 
 ### 2026-12-26
 
