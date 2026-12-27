@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(repair,delete): `repair` and `del self` also find leftover Python and PowerShell script launchers, which are files and not links (LA-1)
 - fix(add): installing a renamed script or local file again keeps the new command name and leaves no second launcher; `-c NAME` still sets another name (LA-2)
 - fix(add): a program with a version or platform after a dot in its file name (`tool-macos-arm64-v1.2.3`) installs on Linux and macOS; before, it failed with "Failed to find executable" (PL-18)
+- fix(add): the command of a single binary keeps the whole package name (`blood-browser-macos-arm64` gives `blood-browser`, not `blood`); on `update` an installed command keeps its name while the file name stays the same (PL-17)
 
 ### 2026-12-26
 

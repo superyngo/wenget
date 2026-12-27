@@ -16,7 +16,7 @@ use crate::core::platform::PlatformMatch;
 use crate::core::{InstalledPackage, InstalledSet, Package, WenPaths};
 use crate::downloader;
 use crate::installer::extractor::ExecutableCandidate;
-use crate::installer::{extract_archive, find_executable_candidates, normalize_command_name};
+use crate::installer::{extract_archive, find_executable_candidates, package_command_name};
 
 /// The interaction an install needs from its front end.
 ///
@@ -344,6 +344,7 @@ impl PackageInstaller<'_> {
         let launchers = self.plan_launchers(
             installed,
             req.installed_key,
+            &req.package.name,
             staged.path(),
             selected_executables,
         )?;
@@ -494,6 +495,7 @@ impl PackageInstaller<'_> {
         &self,
         installed: &InstalledSet,
         installed_key: &str,
+        package_name: &str,
         staged_dir: &Path,
         selected_executables: Vec<String>,
     ) -> Result<Vec<(String, String)>> {
@@ -548,7 +550,7 @@ impl PackageInstaller<'_> {
                     _ => {
                         let raw_name = filename.context("Failed to extract command name")?;
                         // Smart normalization removes platform suffixes
-                        (normalize_command_name(raw_name), false)
+                        (package_command_name(raw_name, package_name), false)
                     }
                 };
                 resolve_command_name(&base_name, variant_opt.as_deref(), &taken_names, is_custom)

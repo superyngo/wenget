@@ -827,6 +827,24 @@ pub fn normalize_command_name(name: &str) -> String {
     result.trim_end_matches(".exe").to_string()
 }
 
+/// Command name for a file from the package `package_name`.
+///
+/// `normalize_command_name` cuts at the first `-` or `_`, which loses part of a name such as
+/// `blood-browser`; when the file name starts with the package name, that is the command.
+pub fn package_command_name(filename: &str, package_name: &str) -> String {
+    let short = normalize_command_name(filename);
+    match filename.get(..package_name.len()) {
+        Some(prefix)
+            if prefix.eq_ignore_ascii_case(package_name)
+                && short.len() < prefix.len()
+                && filename[prefix.len()..].starts_with(['-', '_', '.']) =>
+        {
+            prefix.to_string()
+        }
+        _ => short,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
@@ -1233,6 +1251,29 @@ mod tests {
         // Edge cases
         assert_eq!(normalize_command_name("tool.exe"), "tool");
         assert_eq!(normalize_command_name("tool"), "tool");
+    }
+
+    /// PL-17
+    #[test]
+    fn test_package_command_name_keeps_the_package_name() {
+        for (file, package, want) in [
+            (
+                "blood-browser-macos-arm64",
+                "blood-browser",
+                "blood-browser",
+            ),
+            ("Kube-Linter_arm64.exe", "kube-linter", "Kube-Linter"),
+            ("my-tool.linux-amd64", "my-tool", "my-tool"),
+            // Not the package name, or only the start of a longer word
+            ("rg-linux-x64", "ripgrep", "rg"),
+            ("my-toolbox-linux", "my-tool", "my"),
+            ("tool-linux-aarch64", "tool", "tool"),
+            // No platform word: the whole file name, as before
+            ("my-tool-helper", "my-tool", "my-tool-helper"),
+            ("my-tool.exe", "my-tool", "my-tool"),
+        ] {
+            assert_eq!(package_command_name(file, package), want, "{file}");
+        }
     }
 
     #[test]

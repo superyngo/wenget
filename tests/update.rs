@@ -306,6 +306,54 @@ fn update_upgrades_to_new_release() {
     assert_eq!(sb.run_demo(), "demo-1.1.0");
 }
 
+/// PL-17: a bare binary named after a hyphenated repository
+#[test]
+fn hyphenated_name_is_kept_and_an_older_short_one_survives_update() {
+    let sb = Sandbox::new();
+    let exe = fs::read(env!("CARGO_BIN_EXE_wenget")).unwrap();
+    let asset = format!(
+        "my-demo-{}{}",
+        target_triple(),
+        std::env::consts::EXE_SUFFIX
+    );
+    let publish = |version: &str| {
+        let path = format!("/fx/my-demo/releases/download/v{version}/{asset}");
+        sb.fx.set(&path, 200, exe.clone());
+        let (url, size) = (format!("{}{path}", sb.fx.base), exe.len());
+        sb.fx.set(
+            "/api/repos/fx/my-demo/releases/latest",
+            200,
+            serde_json::json!({
+                "tag_name": format!("v{version}"),
+                "assets": [{ "name": asset, "browser_download_url": url, "size": size }]
+            })
+            .to_string(),
+        );
+        serde_json::json!({
+            "name": "my-demo", "description": "d", "repo": "https://github.com/fx/my-demo",
+            "version": version,
+            "platforms": { platform_key(): [{ "url": url, "size": size, "asset_name": asset }] }
+        })
+    };
+    let launcher = |name: &str| {
+        let ext = if cfg!(windows) { ".cmd" } else { "" };
+        let path = sb.root().join("bin").join(format!("{name}{ext}"));
+        path.symlink_metadata().is_ok()
+    };
+
+    let bucket = sb.fx.bucket("fx", &[publish("1.0.0")]);
+    sb.ok(&["bucket", "add", "fx", &bucket]);
+    sb.ok(&["add", "-y", "my-demo"]);
+    assert!(launcher("my-demo") && !launcher("my"));
+
+    // The name older versions gave it
+    sb.ok(&["rename", "my-demo", "my"]);
+    publish("1.1.0");
+    let text = sb.ok(&["update", "-y", "my-demo"]);
+    assert!(text.contains("1.1.0"), "{text}");
+    assert!(launcher("my") && !launcher("my-demo"), "{text}");
+}
+
 #[test]
 fn update_is_noop_when_current() {
     let sb = Sandbox::with_demo_installed();

@@ -12,6 +12,7 @@ pub mod symlink;
 // Re-export commonly used items
 pub use extractor::{
     extract_archive, find_executable, find_executable_candidates, normalize_command_name,
+    package_command_name,
 };
 pub use script::{
     create_script_launcher, detect_script_type, download_script, extract_script_name,
