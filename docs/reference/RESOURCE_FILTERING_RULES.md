@@ -190,6 +190,7 @@ Executable selection after extraction is handled by `PackageInstaller::select_ex
 
 | Order | Rule | Implementation |
 |------|------|---------|
+| G0 | **macOS app bundle**: the path contains `.app/Contents/` → dropped. When nothing else is left, the install fails with "app bundles are not supported" (`no_executable_error`), as `.app.tar.gz` is refused by name | `in_app_bundle` |
 | G1 | **Exclude docs/config files** (`is_excluded_file`):<br>(a) document extensions: `.md .txt .rst .html .htm .pdf .doc .docx` and man pages `.1`–`.8`<br>(b) filename contains: `license licence copying unlicense notice readme changelog changes history authors contributors credits thanks todo news`<br>(c) config extensions: `.yml .yaml .toml .json .xml .ini .cfg .conf`<br>(d) `.fish .bash .zsh .ps1` completion files under a `complete`/`completion` directory<br>(e) files starting with `_` under a completion directory (e.g. zsh's `_rg`) | `is_excluded_file` |
 | G2 | **Executable shape check** (`could_be_executable`):<br>Windows: must end with `.exe`.<br>Unix: in a `bin/` directory **or** no extension **or** a `.sh` script — any one of the three | `could_be_executable` |
 | G3 | **Exclude test/debug files**: filename (name only, not the path) contains any of `test`, `debug`, `bench`, `example` → dropped | Inside `find_executable_candidates` |

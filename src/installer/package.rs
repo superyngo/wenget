@@ -330,10 +330,10 @@ impl PackageInstaller<'_> {
             find_executable_candidates(&extracted_files, &req.package.name, Some(staged.path()));
 
         if candidates.is_empty() {
-            anyhow::bail!(
-                "Failed to find executable in archive. Extracted files:\n{}",
-                extracted_files.join("\n")
-            );
+            return Err(crate::installer::no_executable_error(
+                &req.binary.asset_name,
+                &extracted_files,
+            ));
         }
 
         let selected_executables =

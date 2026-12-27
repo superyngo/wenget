@@ -606,6 +606,25 @@ fn detect_script_type(buf: &[u8]) -> Option<&'static str> {
     None
 }
 
+/// Whether an extracted file is part of a macOS app bundle (`X.app/Contents/...`)
+fn in_app_bundle(file: &str) -> bool {
+    file.replace('\\', "/").contains(".app/Contents/")
+}
+
+/// The error for an archive in which `find_executable_candidates` found nothing
+pub fn no_executable_error(archive: &str, extracted_files: &[String]) -> anyhow::Error {
+    if extracted_files.iter().any(|f| in_app_bundle(f)) {
+        return anyhow::anyhow!(
+            "{archive} holds a macOS app bundle and no command-line program: app bundles are not \
+             supported"
+        );
+    }
+    anyhow::anyhow!(
+        "Failed to find executable in {archive}. Extracted files:\n{}",
+        extracted_files.join("\n")
+    )
+}
+
 /// Find all possible executables and rank them by priority
 /// `extract_dir` is the directory where files were extracted to (used for permission checks)
 pub fn find_executable_candidates(
@@ -633,6 +652,12 @@ pub fn find_executable_candidates(
 
         let dotted_program =
             extract_dir.is_some_and(|d| is_dotted_program(filename, &d.join(file)));
+
+        // The programs of a macOS app bundle do not run through a launcher
+        if in_app_bundle(file) {
+            log::trace!("Skipping {} - in an app bundle", file);
+            continue;
+        }
 
         // Skip excluded files (docs, licenses, configs, etc.)
         if !dotted_program && is_excluded_file(filename, file) {
@@ -1251,6 +1276,28 @@ mod tests {
             find_executable_candidates(&files, "tool", Some(&out)).len(),
             1
         );
+    }
+
+    /// PL-15
+    #[test]
+    fn test_app_bundle_files_are_not_candidates() {
+        let exe = |path: &str| format!("{path}{}", std::env::consts::EXE_SUFFIX);
+        let bundle = [
+            exe("Tool.app/Contents/MacOS/Tool"),
+            exe("dist/Tool.app/Contents/Frameworks/X.framework/bin/helper"),
+        ];
+        assert!(find_executable_candidates(&bundle, "tool", None).is_empty());
+        let error = no_executable_error("a.zip", &bundle).to_string();
+        assert!(error.contains("app bundles are not supported"), "{error}");
+
+        // A command-line program beside the bundle still installs
+        let files = [bundle[0].clone(), exe("tool")];
+        let found = find_executable_candidates(&files, "tool", None);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].path, files[1]);
+        assert!(no_executable_error("a.zip", &["README".into()])
+            .to_string()
+            .contains("README"));
     }
 
     /// PL-18

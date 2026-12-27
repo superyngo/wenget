@@ -65,11 +65,10 @@ pub fn install_local_file(
     let candidates = find_executable_candidates(&extracted_files, &name, Some(staged.path()));
 
     if candidates.is_empty() {
-        anyhow::bail!(
-            "Failed to find executable in {}. Extracted files:\n{}",
-            file_path.display(),
-            extracted_files.join("\n")
-        );
+        return Err(crate::installer::no_executable_error(
+            &file_path.display().to_string(),
+            &extracted_files,
+        ));
     }
 
     // Select the best executable
