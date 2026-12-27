@@ -6,30 +6,48 @@
       "repo": "https://github.com/pardnchiu/Agenvoy",
       "homepage": "https://agenvoy.com/",
       "license": "AGPL-3.0",
-      "version": "1.6.17",
+      "version": "1.7.1",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.17/agen-v1.6.17-linux-arm64.tar.gz",
-            "size": 15917341,
-            "checksum": "sha256:87bfc5e5c9eaedb471a0f41e76707afa9809c0c890d4fc5e10febbdddf1ef58b",
-            "asset_name": "agen-v1.6.17-linux-arm64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-arm64-lan.tar.gz",
+            "size": 16025392,
+            "checksum": "sha256:1198b09b93d4b3074e44bb67b74f8b89d3e557bf586f816c90bc356a5a310af9",
+            "asset_name": "agen-v1.7.1-linux-arm64-lan.tar.gz"
+          },
+          {
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-arm64.tar.gz",
+            "size": 16025317,
+            "checksum": "sha256:bb619cd8a66e88dc35735f3cbe277abe58a076d2ee3bd3d31aefdd6d97483da2",
+            "asset_name": "agen-v1.7.1-linux-arm64.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.17/agen-v1.6.17-linux-amd64.tar.gz",
-            "size": 17360963,
-            "checksum": "sha256:911d4e2370db34ff7ba30632551b1d180a1928fd11a2154fde60c9bbbb8f6e8f",
-            "asset_name": "agen-v1.6.17-linux-amd64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-amd64-lan.tar.gz",
+            "size": 17466582,
+            "checksum": "sha256:51b6099bbda22a6d8055b34d6319ccec6ab70a4d0f2b414a6d756d627c7a0e96",
+            "asset_name": "agen-v1.7.1-linux-amd64-lan.tar.gz"
+          },
+          {
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-amd64.tar.gz",
+            "size": 17467429,
+            "checksum": "sha256:3f8e8fde50d2e6357b9a7996abcfb1402412eb979c5ca794c77e15b0f811b58a",
+            "asset_name": "agen-v1.7.1-linux-amd64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.17/agen-v1.6.17-darwin-arm64.tar.gz",
-            "size": 16375670,
-            "checksum": "sha256:fd1e84c678fc988db1b935995ff3ad1bfa9469e6b24e20507e739e54a925d410",
-            "asset_name": "agen-v1.6.17-darwin-arm64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-darwin-arm64-lan.tar.gz",
+            "size": 16488689,
+            "checksum": "sha256:0b1295b15800a1e5e05052b6d25f6a193dbf99155186b12b869baa408a950a02",
+            "asset_name": "agen-v1.7.1-darwin-arm64-lan.tar.gz"
+          },
+          {
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-darwin-arm64.tar.gz",
+            "size": 16489036,
+            "checksum": "sha256:1e97a67881302b8cd6c439857d8bb566bb41fc96b0ed64930f9e1121eedd5bdb",
+            "asset_name": "agen-v1.7.1-darwin-arm64.tar.gz"
           }
         ]
       }
@@ -44,296 +62,296 @@
         "linux-aarch64": [
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz",
-            "size": 47041492,
-            "checksum": "sha256:2e3f5bc2015e90669e83ef1a579ecf295868256267bd265a2e912c3a7ca214b8",
+            "size": 47372672,
+            "checksum": "sha256:ce9af904292b98c2fb64bc7977184b9f83e876301ae752db5e76db94b294e604",
             "asset_name": "ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl.tar.xz",
-            "size": 54857028,
-            "checksum": "sha256:a7d04d3702ffb4ab9466ebaec030774be344edbf62302ba111fdf98c44670992",
+            "size": 55268756,
+            "checksum": "sha256:aec2fa1c34f8dfd722155e6951b00c8f97906dcfe90d2975f5f5355ad5d4d9f6",
             "asset_name": "ffmpeg-master-latest-linuxarm64-gpl.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz",
-            "size": 43897720,
-            "checksum": "sha256:b27c91e9c676a09f0ae0752d7fc3a3c5cdc9d9e5a4bb7c19dc7898045b6da779",
+            "size": 44122968,
+            "checksum": "sha256:88f7db744f3ccd8fe55d48b8d188f8757124587f266e665f6fa6eacd3eab7c36",
             "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl.tar.xz",
-            "size": 50777328,
-            "checksum": "sha256:477d4a125d82cf1f8bd05879c2fceddfe189097b5e3dff4fd27ff63eb858e313",
+            "size": 51327480,
+            "checksum": "sha256:a2b44e88a01ac8cfbed1b3d22c19ee64a0dd941d2cd234f73d807443d8a0ac17",
             "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz",
-            "size": 52199920,
-            "checksum": "sha256:72bdcd422ace6717b69647852f004bbabc2b1dac391d2f1da3d208306f86e5f3",
+            "size": 52620464,
+            "checksum": "sha256:0263a28bcd11e0e3965a1ea6733c0201a6a75ec868e8257dc56a8cded022ad69",
             "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz",
-            "size": 45466732,
-            "checksum": "sha256:38a4dbb8af5d136cad785a955478b4de78e7836b79171730c75706ad8bd8cf16",
+            "size": 45602640,
+            "checksum": "sha256:0e7f9aa7c472fb44dcfe29228e4cbbfa58a9a833300922ed0070a325c78df8af",
             "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz",
-            "size": 48474280,
-            "checksum": "sha256:1fba4239dbba663169f453d6abb5de3af648b8bc962e56391c60cae885e0e9da",
+            "size": 48804792,
+            "checksum": "sha256:353916519f7fdcc1bc6fffe80eec091f366ad1474c7385478417b83280468e8e",
             "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz",
-            "size": 42236020,
-            "checksum": "sha256:8dd390906ee31c26ec4e254abaaa6944aac583b76f764765248f8fb4f418e32e",
+            "size": 42357144,
+            "checksum": "sha256:ce574aff8ecead8d7d7b10af2a562af298b86293e84255b67956c8579917ff0f",
             "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz",
-            "size": 54338168,
-            "checksum": "sha256:43f48b70d6f74572fe69842d1b52cd0c96c4add80c09f0dff0b83b5c069202c8",
+            "size": 54768064,
+            "checksum": "sha256:1b9f0d7eb33c8b85438ccdb9eb4f59898a48b6431167a0ce02f17bd7395824a9",
             "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz",
-            "size": 46649296,
-            "checksum": "sha256:f648526847752f8c303abf9a8eafca53ddf56db77d6823acf782f6406646110b",
+            "size": 46953848,
+            "checksum": "sha256:d81b070e98169fe597dc4dc3838ad616e274d3a36499f19713f4cb56aa5acbda",
             "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz",
-            "size": 50523176,
-            "checksum": "sha256:8650abce4fb90f33f4ad8cae25cb931e0933082ddf16dc27f46820cc446b6fd3",
+            "size": 50644784,
+            "checksum": "sha256:47c79e9feb26ecae7ae4d0f30c283e68e641f216107895b9b0fa6108015a3ff5",
             "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz",
-            "size": 43527228,
-            "checksum": "sha256:22fb4569df89911613ce778dda3e2b5dd50a09e2b6e4ba789ba63387a6f74ba4",
+            "size": 43709336,
+            "checksum": "sha256:daf56c6fe2f0651fd152ec99513fc9cc7292c917fe8645040d3d6ed59766b84d",
             "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "linux-x86_64": [
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl-shared.tar.xz",
-            "size": 55281232,
-            "checksum": "sha256:0078766d3d92925f2f828d6ff7959a4742d9c8b1f377d026d73d8700e8817b5a",
+            "size": 55727108,
+            "checksum": "sha256:785744c7bec5b459dd67a07a0cfbe199ca4c644cde80538c0e8d0a961c84dbb2",
             "asset_name": "ffmpeg-master-latest-linux64-gpl-shared.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
-            "size": 64992176,
-            "checksum": "sha256:fea109d4da829605deaf31dbf07df090e241964d6bdf2a4583cf281d305fa09d",
+            "size": 65651776,
+            "checksum": "sha256:ecf71446ec00c5c315ceb3e549d52b1e2b31edb1f31db14477b65bf56bceaf63",
             "asset_name": "ffmpeg-master-latest-linux64-gpl.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl-shared.tar.xz",
-            "size": 50622520,
-            "checksum": "sha256:c5b6390ad6734ba195fc61605992f98f08b20fff95d0594d0ec19a7cf20481c2",
+            "size": 51002060,
+            "checksum": "sha256:f2cd5d87791ac08aef465b20c90825b685eb4ae49f2e582f69ec0fde5a2dfc62",
             "asset_name": "ffmpeg-master-latest-linux64-lgpl-shared.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl.tar.xz",
-            "size": 59249804,
-            "checksum": "sha256:d149164b4115d05139298a3704b58746c4b6116985ca2a28ddec2e84b1177d5d",
+            "size": 59553540,
+            "checksum": "sha256:1f07c2fc7919692370272e71a98f357d9eee44182d3d653b3c0c2e76961e5555",
             "asset_name": "ffmpeg-master-latest-linux64-lgpl.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz",
-            "size": 62441124,
-            "checksum": "sha256:5a7737da0045ac703e82b26555e19c8120fa35d0d7674abb1c529fe660e25ed9",
+            "size": 62749896,
+            "checksum": "sha256:6e2d594b340f4f922eec0aebb8363135c5ca3ee7db7d5c839ffb9df0ac28562e",
             "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz",
-            "size": 53441952,
-            "checksum": "sha256:f1fa4fabdfcb55f79655d21cb5e55fafdfbd64ab38ab3a71b030067dd20b1fa2",
+            "size": 53812712,
+            "checksum": "sha256:84b473b84bf38684cc8ca2edac1680028e7d4eacc904ece675a031d017965985",
             "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz",
-            "size": 56562384,
-            "checksum": "sha256:8f6c71086c0ee82925a8234e81cd22afa3cde14702d3fddcc6c6b337689ae0ef",
+            "size": 56748480,
+            "checksum": "sha256:003e5f41d5644ed495ecacf2699cd03b9229f5a05c451ab82eb274cb073c8859",
             "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz",
-            "size": 48820480,
-            "checksum": "sha256:3eb7cbdff763bc7fe50dcb17c0800dd4d28edaf3975c7ecc68bac21cafeadb08",
+            "size": 49047788,
+            "checksum": "sha256:c4da14e21e0eb1523839c35ea6d93cc7cb70a18238cc98ca60c1e420fe523ea5",
             "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz",
-            "size": 64503560,
-            "checksum": "sha256:ce31b9216f91ad1bced6238d1bff075c883e759b2ec6ae49a3b5ef96da26ff70",
+            "size": 64978988,
+            "checksum": "sha256:d954b9c1c5331a5b49a25a70365f28698789dedc2f33f7172d33de709f040704",
             "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz",
-            "size": 54868432,
-            "checksum": "sha256:489415566514d3f6da5c03c855df04898b7b1f345658fee9fb1203cb83f6dd05",
+            "size": 55266248,
+            "checksum": "sha256:974aa42353caead69e8ba910e1a1d2a7ff242c5fb1c48f7fe393eb8c07abf5a8",
             "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz",
-            "size": 58682716,
-            "checksum": "sha256:ab1377e17ed5b72e0d75649ae6f0464984c924d6e08200de1e000961346c6158",
+            "size": 59083040,
+            "checksum": "sha256:f4ba5e73f4226c17a1af691d772b65e552316b8d9345ba164272462a4436a7db",
             "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz",
-            "size": 50254252,
-            "checksum": "sha256:e97817b4fc78d33d476cbbc0990bd5e75a9f1bc7d5a245bd075ab2b5f509e343",
+            "size": 50544040,
+            "checksum": "sha256:5eb6060a5b03900a4ef80ddb5166f6a4ede282b2ef31ea4b9fd963ae8f3bb3aa",
             "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "windows-aarch64": [
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl-shared.zip",
-            "size": 66708077,
-            "checksum": "sha256:eacdbb2faefc4c68a2e3b6d4262d238220fb967a79e2f60f7acd3f6869b5198c",
+            "size": 66786057,
+            "checksum": "sha256:92e4d55e0ed9271924cf377c4ad1ccbea3087909ddb00218d3cd76424cac86f4",
             "asset_name": "ffmpeg-master-latest-winarm64-gpl-shared.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
-            "size": 146741719,
-            "checksum": "sha256:062b30d3534bafc8b42d5900e1cec16a4c0d0fc6aae2f0d63aa5d838a42fb8c3",
+            "size": 146668262,
+            "checksum": "sha256:c4524902698dd12b579fcc8dc163475d855af37c5e6dafcb1b1c746c7ec922aa",
             "asset_name": "ffmpeg-master-latest-winarm64-gpl.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl-shared.zip",
-            "size": 59888856,
-            "checksum": "sha256:0e4eb1c205d579d1baa71c1d8b0e77c5af6c613fc2c2cb193c10c72e1a2a2769",
+            "size": 59857560,
+            "checksum": "sha256:4718b4cc21c081d9273c12bbedfc61567161c176837412863ce306bcef1ac0ad",
             "asset_name": "ffmpeg-master-latest-winarm64-lgpl-shared.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl.zip",
-            "size": 127637916,
-            "checksum": "sha256:d77dbbc2fe14c7187b7de3db6d4809538bed908ef07f00f4926d01dc2e01e1d8",
+            "size": 127229687,
+            "checksum": "sha256:02cd67da5c2804ea43dd80ce8bb8a97cc001ba2b12e15c5bdb34285bd3b40766",
             "asset_name": "ffmpeg-master-latest-winarm64-lgpl.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip",
-            "size": 137939104,
-            "checksum": "sha256:1f0954ed273e452375aec6d92b9519b962b104376081e6545100713e91c0b04d",
+            "size": 137688197,
+            "checksum": "sha256:b2a27551faa58ee174ec0e9e56b61c314033d1b1c72fe7bdaf98d71242b43ea9",
             "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip",
-            "size": 63783978,
-            "checksum": "sha256:b347b64db389f2cabd06f8eabba480991437b9921d0963996660ee7553845ab0",
+            "size": 63756138,
+            "checksum": "sha256:9c7266802d1438c83c0f80d24742a1153da3941bb3f0dc1b34518fa0767069c8",
             "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip",
-            "size": 118828756,
-            "checksum": "sha256:7530507069c782401cd88c7b84e5283b91f3a9f22f8487b8fe908755bb87b7a2",
+            "size": 118254785,
+            "checksum": "sha256:d8e5e7c4958fbb5ef67ca6b3fbea0359065710ee7a39c526f0a449f950d2bdde",
             "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip",
-            "size": 56965155,
-            "checksum": "sha256:9be1143f4ebab4c22bf9ac431db340ba26bdc808a93b8ec9de9bc42d8c412f1f",
+            "size": 56830637,
+            "checksum": "sha256:3b19c107754c73ba1e85541e937e5c8459cd49c8338e1e5385940a730d61c828",
             "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip",
-            "size": 145256480,
-            "checksum": "sha256:0a8efc0427eaf903ed8e83f3957772d91aef50bc7f72b271e0fceb851530d62f",
+            "size": 145036940,
+            "checksum": "sha256:d7e2801e191b115c3b299d3c9d457299997227f1b2fa5c39cba12fde2aea15b2",
             "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip",
-            "size": 66152065,
-            "checksum": "sha256:2ca23392ec44ced25618bbcc39b6fad58eb9e8b9421225559885eb5572b04205",
+            "size": 66176230,
+            "checksum": "sha256:7f15034cd154abc399b59583d934df41c0e84426c36bded5ffb7abc4180b1ab4",
             "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip",
-            "size": 126142627,
-            "checksum": "sha256:e3db1aa44b7f7f34c3156fa1538744931d910164f0e6e72170068fcbd2c998aa",
+            "size": 125597746,
+            "checksum": "sha256:a09c5b225db3e3e5fb70190d720f569dad4033d6f6e05cebb93de0d3cb73b9fc",
             "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip",
-            "size": 59330886,
-            "checksum": "sha256:a33c3bb1f93978b0145e73b48fbf155bb09cf860e77cc5919a5a8229cba41c3e",
+            "size": 59241882,
+            "checksum": "sha256:01ee7a5ad703d641ae2d6dc166df12f43a54d12c3f74df6a7f2e90a075722517",
             "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip"
           }
         ],
         "windows-x86_64": [
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl-shared.zip",
-            "size": 92965913,
-            "checksum": "sha256:b60f314ddb0882e0ea7bd607eea3e60129229ca2be85d429579d1c92721072c7",
+            "size": 95026876,
+            "checksum": "sha256:dbe512cf6cf4c282fe1cd6bd6178a8226bca21edcf30fcdd35e8b58db11d93af",
             "asset_name": "ffmpeg-master-latest-win64-gpl-shared.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
-            "size": 206335101,
-            "checksum": "sha256:42a3b784a3d640bb98a562ef8081e7ac85cf229d2e95ca961c58da07715a2439",
+            "size": 208014827,
+            "checksum": "sha256:44881748dfbb658d80bbdbbe28bcf9e2335926db50183cb2de6240ba9b7148e5",
             "asset_name": "ffmpeg-master-latest-win64-gpl.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-shared.zip",
-            "size": 83593718,
-            "checksum": "sha256:2bf69bd8249f6a3bc07493c01fa27487e1d2b0ca39d89148b8d14f293940f137",
+            "size": 85462046,
+            "checksum": "sha256:dfa76704a410b24d4f50141ec423e7a21e5ecbceab1dbc0d3c463a55a82246eb",
             "asset_name": "ffmpeg-master-latest-win64-lgpl-shared.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip",
-            "size": 179862363,
-            "checksum": "sha256:bc992fb72d4acf91b644a0ea071eee257e023b35fc9a3287cf14aa9518e76ffc",
+            "size": 180964403,
+            "checksum": "sha256:fd79458e1fb371365bc80df1a7638a14f8e20fcc88d48ee8a0bd330036b6d6a5",
             "asset_name": "ffmpeg-master-latest-win64-lgpl.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
-            "size": 197048183,
-            "checksum": "sha256:ddff61103c361ff7c24b615cbe5367f8908d87aaca47df99354879349b3a9cac",
+            "size": 198468787,
+            "checksum": "sha256:7aa83d452be509418a7d41f42b9c976231d709268d32ea1b457ed73d3bade913",
             "asset_name": "ffmpeg-n8.1-latest-win64-gpl-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip",
-            "size": 91074046,
-            "checksum": "sha256:55643d7d4b4aa054a14a02d0632cba7f3e80783dc6f2c09929059e6800aff755",
+            "size": 92832440,
+            "checksum": "sha256:f64cd562c92f0a689e6ede2499892f48ab9cc7254a534780e86c8460a0998d86",
             "asset_name": "ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-8.1.zip",
-            "size": 170574968,
-            "checksum": "sha256:9be27c74d6418de09cd89cd728aabe0232867310d30d6211897a5ce5d48e889e",
+            "size": 171419419,
+            "checksum": "sha256:5896695b1fa124b8d515500d66d9e230cf1fd6e77ee6fc16c6aec07156f69030",
             "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip",
-            "size": 81708402,
-            "checksum": "sha256:25d87e1437178c1c55165a4615498e9611f90f1fc91199b64d46a1d5e450fc56",
+            "size": 83269751,
+            "checksum": "sha256:80b01360293b119e015f3158e4534f9100e86371ac56b1e013077aa2cea2ded1",
             "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-9.1.zip",
-            "size": 204462323,
-            "checksum": "sha256:fbe9b5c32a3b66f97c790197e10f4d9cf13aa6445bdfb082dd37e93e8141210b",
+            "size": 205918474,
+            "checksum": "sha256:5e51a54aa1b750a79823c74fee3c5466614a8f1af61e5d2b8489ad47ad44723c",
             "asset_name": "ffmpeg-n9.1-latest-win64-gpl-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip",
-            "size": 92279177,
-            "checksum": "sha256:c7a6be7d96e5bd4e864eb96e9864b4bdf5ccca48db753b84d438cc147a70f0af",
+            "size": 94265846,
+            "checksum": "sha256:b838f363e10d16b835c25e5a416c570283768ee7c6806e77c4060b325a7a04fd",
             "asset_name": "ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-9.1.zip",
-            "size": 177983414,
-            "checksum": "sha256:deddaed10b3f66826c37fb1cebbee54269f0657255f9317a55a67318449b0737",
+            "size": 178882320,
+            "checksum": "sha256:07b49236d3823934603db0e3eb04b0b02467daad0b1894b3e1d9e689844bea95",
             "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-9.1.zip"
           },
           {
             "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip",
-            "size": 82918031,
-            "checksum": "sha256:fd35586f9bf595f0d8f8d5edb24617127112fafad0413c00a4934f3016d95040",
+            "size": 84696600,
+            "checksum": "sha256:64b91ac640c1e6130f3c5ee42f4afdf2275f18e063091594945a1a1fb31fb81f",
             "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip"
           }
         ]
@@ -689,101 +707,102 @@
       "name": "agm",
       "description": "Centralized management of AI coding agent CLI tools (Claude Code, Gemini CLI, Copilot CLI, OpenCode, etc.).",
       "repo": "https://github.com/superyngo/agm",
-      "version": "0.18.0",
+      "license": "MIT",
+      "version": "0.19.1",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-aarch64.tar.gz",
-            "size": 1132749,
-            "checksum": "sha256:82d35af6575f13492f7333f83ac37acc5cf27addcdcf8ba33f37837483782c5d",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-aarch64.tar.gz",
+            "size": 1169296,
+            "checksum": "sha256:56225f9a9e05a5660967bd4c61cfec423825aa5b806cc7e22007c98d9fe75d3f",
             "asset_name": "agm-linux-aarch64.tar.gz"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-aarch64-musl.tar.gz",
-            "size": 1400646,
-            "checksum": "sha256:9a74375cb2c11697e0e17f7e20ad2342c472df35fa11cf5de4bf22949f895e72",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-aarch64-musl.tar.gz",
+            "size": 1444439,
+            "checksum": "sha256:d06d8dcfed1afa16da354335bff70e9b431758af7d5001ad4e7d01e5d098d25b",
             "asset_name": "agm-linux-aarch64-musl.tar.gz"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-armv7.tar.gz",
-            "size": 1132923,
-            "checksum": "sha256:e4d6b3623f638a9702d6adaaa16ca4c228924da02eb260069e81b897140ccf30",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-armv7.tar.gz",
+            "size": 1166227,
+            "checksum": "sha256:35d5143e2db3325fa485eb4ae850953699ccfe2be79e4a4760d663b42c813102",
             "asset_name": "agm-linux-armv7.tar.gz"
           }
         ],
         "linux-armv7-musl": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-armv7-musl.tar.gz",
-            "size": 1388915,
-            "checksum": "sha256:2a2adeff3d2c4328eeab90a167d53c04d2fb808bf8d33d8809ca310ebf44c0f6",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-armv7-musl.tar.gz",
+            "size": 1428500,
+            "checksum": "sha256:267adf3e7323e7bd0c0d9cfc713c86e933f7b8418bb3ead642d590f40d2c079c",
             "asset_name": "agm-linux-armv7-musl.tar.gz"
           }
         ],
         "linux-i686": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-i686.tar.gz",
-            "size": 1362115,
-            "checksum": "sha256:57a687ccd04753fad5beb0ec2d9bf4ebd1c3ecfe0c806106f06f58c2d2475d91",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-i686.tar.gz",
+            "size": 1401028,
+            "checksum": "sha256:969f7fc3b6fe23981eed00497346c8ee15b69dcba8c56ec4ca2af8aa119e29cf",
             "asset_name": "agm-linux-i686.tar.gz"
           }
         ],
         "linux-i686-musl": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-i686-musl.tar.gz",
-            "size": 1309553,
-            "checksum": "sha256:11c6eaf731a6b505b50288e63024375b524edd9aeb92947a4f724e104eda376a",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-i686-musl.tar.gz",
+            "size": 1348244,
+            "checksum": "sha256:6373af7ab2ce3c67d46e2dcf04405750a5d3fa5db3da34173488a36d95be0b39",
             "asset_name": "agm-linux-i686-musl.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-x86_64.tar.gz",
-            "size": 1217332,
-            "checksum": "sha256:625d478088ff9d4779b74b38a822f51524725a7019a56867b507d23639457799",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-x86_64.tar.gz",
+            "size": 1257861,
+            "checksum": "sha256:b4e043ac8f35ddf8500a12e265e3487f1343f0c1d1356d6d51dab0a2347179bb",
             "asset_name": "agm-linux-x86_64.tar.gz"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-linux-x86_64-musl.tar.gz",
-            "size": 1269746,
-            "checksum": "sha256:6b8c4414bd95413c7ee4d8f2b77c5ca223a802661e9a84149e7417c9a72f7a22",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-linux-x86_64-musl.tar.gz",
+            "size": 1310201,
+            "checksum": "sha256:6877fdac974eba7a00874f018fbbb347510de1ed495227a5fe6a11e91045ab25",
             "asset_name": "agm-linux-x86_64-musl.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-macos-aarch64.tar.gz",
-            "size": 1251824,
-            "checksum": "sha256:5f52e1f53437683099118addc9d2b5e13246f52c6c2e6ee756fa66cb463e9754",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-macos-aarch64.tar.gz",
+            "size": 1297839,
+            "checksum": "sha256:d0845e656575941c918fc31d41d91bfa7ae7bb9fc41755bfef67cff7fba31d74",
             "asset_name": "agm-macos-aarch64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-macos-x86_64.tar.gz",
-            "size": 1296345,
-            "checksum": "sha256:a1ae2c71d1d11a087c37edb0b83411a1830c603c8007a35e82133a732dbc97de",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-macos-x86_64.tar.gz",
+            "size": 1343400,
+            "checksum": "sha256:b4e695f74df124d077a545ad19f284aab2a826390ee6b54ca292456cd3a02599",
             "asset_name": "agm-macos-x86_64.tar.gz"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-windows-i686.zip",
-            "size": 1061557,
-            "checksum": "sha256:d42b662176f93818ff803f050220ec5a474c38604ad7c908a7167c3e42bfcb98",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-windows-i686.zip",
+            "size": 1106797,
+            "checksum": "sha256:0e18f6f3c2f9faffbc629075c03f1b258577d288a59a9cad4bcb433f52a560a5",
             "asset_name": "agm-windows-i686.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/superyngo/agm/releases/download/v0.18.0/agm-windows-x86_64.zip",
-            "size": 1161911,
-            "checksum": "sha256:39219bd7219b8e0b3c8e489b8324051bf5dd748757d28d197c51fa60f3a8b22f",
+            "url": "https://github.com/superyngo/agm/releases/download/v0.19.1/agm-windows-x86_64.zip",
+            "size": 1203343,
+            "checksum": "sha256:883f0aecd780efa70bc482436553dd7a694fb9586434c61ec4a736e6dde97f6a",
             "asset_name": "agm-windows-x86_64.zip"
           }
         ]
@@ -1051,53 +1070,53 @@
       "description": "Antigravity CLI brings the reasoning, execution, and orchestration capabilities of Antigravity agent harness directly into your terminal.",
       "repo": "https://github.com/google-antigravity/antigravity-cli",
       "homepage": "https://antigravity.google/product/antigravity-cli/",
-      "version": "1.6.2",
+      "version": "1.6.4",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_linux_arm64.tar.gz",
-            "size": 121331161,
-            "checksum": "sha256:857296f25ea145a2f435690a67bb9b5ffabcf1d6d9841be3d03a3a0cd0b25a69",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_arm64.tar.gz",
+            "size": 122308845,
+            "checksum": "sha256:eeade1b2b4f13bb950c1eceea202ba3ed3476ddc09a356ee442c711293361564",
             "asset_name": "agy_cli_linux_arm64.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_linux_x64.tar.gz",
-            "size": 132330982,
-            "checksum": "sha256:5d27b2b25f8a142815bf412d9a0bbde5e0cba4839f04616e6032f142b190736a",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_x64.tar.gz",
+            "size": 133361554,
+            "checksum": "sha256:67034c90fbd89a50bf474a1031c2aef8a4af9233ee9bab085a103636cd417ff0",
             "asset_name": "agy_cli_linux_x64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_mac_arm64.tar.gz",
-            "size": 112908520,
-            "checksum": "sha256:4efcdc73c64d8b4021f0eab2b448da902fad8d7398c632fc32de66964e82e59a",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_mac_arm64.tar.gz",
+            "size": 113847356,
+            "checksum": "sha256:3efb2d78bd8f0d22fa8114b04c915b242511fe7c857ebba16ab70a7126fa5ad8",
             "asset_name": "agy_cli_mac_arm64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_mac_x64.tar.gz",
-            "size": 121280334,
-            "checksum": "sha256:a721cb3281d1e503a5e176f2ad6747f163e4a9c89b2293fcc5b2105f1967c2e3",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_mac_x64.tar.gz",
+            "size": 122288085,
+            "checksum": "sha256:9429e0cc40d6c7cca1318101afb1896cfd5ac841b27ae7100b5293fa034ef5d7",
             "asset_name": "agy_cli_mac_x64.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_windows_arm64.zip",
-            "size": 101726834,
-            "checksum": "sha256:4a05a46e86a8edbb3a340d2f5f217d6b528b0d46bee37599c5054327e9c79dc1",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_windows_arm64.zip",
+            "size": 102669332,
+            "checksum": "sha256:6be256cb9d37cab785113119020a53035896c51cea8f431652ca4518f5c77df1",
             "asset_name": "agy_cli_windows_arm64.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.2/agy_cli_windows_x64.zip",
-            "size": 112147840,
-            "checksum": "sha256:901fb1050c3806a5acd1143b4c7d3a1a74f7b355976e2d7de6a5782e563d54f1",
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_windows_x64.zip",
+            "size": 113176339,
+            "checksum": "sha256:a8b1416142140342d262122c5047fc48a34d7dd8f9f0eb13f7454a5f528b1883",
             "asset_name": "agy_cli_windows_x64.zip"
           }
         ]
@@ -3034,83 +3053,83 @@
       "description": "Cross-platform UI/TUI editor for structured config files (TOML/YAML/JSON)",
       "repo": "https://github.com/superyngo/confy",
       "license": "MIT",
-      "version": "1.3.4",
+      "version": "1.4.1",
       "platforms": {
         "linux-aarch64-gnu": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-aarch64-unknown-linux-gnu.tar.gz",
-            "size": 3477460,
-            "checksum": "sha256:b39696950785164a6bbf1b8a2ca372a792b61f68df515a2bc54a80dbfdced2a5",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-aarch64-unknown-linux-gnu.tar.gz",
+            "size": 3591166,
+            "checksum": "sha256:50e2ef0ed7acdb1149aa59f47368f564582ae98c2f04c347bde624779a52b980",
             "asset_name": "confy-aarch64-unknown-linux-gnu.tar.gz"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-aarch64-unknown-linux-musl.tar.gz",
-            "size": 3506811,
-            "checksum": "sha256:07645ef2c6596fd61480d70d9462969e2293304b1924e778872f011315acdbbd",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-aarch64-unknown-linux-musl.tar.gz",
+            "size": 3610895,
+            "checksum": "sha256:1f0e4dae91c01ea65799f4df34074780a2a19c577c18f47e19b9548d72ebf12a",
             "asset_name": "confy-aarch64-unknown-linux-musl.tar.gz"
           }
         ],
         "linux-x86_64-gnu": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-x86_64-unknown-linux-gnu.tar.gz",
-            "size": 3802490,
-            "checksum": "sha256:d9d4e1ecb8df570f56b2e766541d667e7d2ea088e324cf8a6a2a607c96284e5f",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-x86_64-unknown-linux-gnu.tar.gz",
+            "size": 3907613,
+            "checksum": "sha256:5771d11105fa95f18a891b086e58ac43cdff67d64cd250a0f0d832b74e74a5f4",
             "asset_name": "confy-x86_64-unknown-linux-gnu.tar.gz"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-x86_64-unknown-linux-musl.tar.gz",
-            "size": 3884841,
-            "checksum": "sha256:8b06913261119727d71c61783a1f57b59ee714c3a9e71d82beb230d20e18331f",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-x86_64-unknown-linux-musl.tar.gz",
+            "size": 3991163,
+            "checksum": "sha256:5d6c756c7f9ddf155d8c33d3262b9a22a40ab2ed7571076667b03e85c30d6bfc",
             "asset_name": "confy-x86_64-unknown-linux-musl.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-aarch64-apple-darwin.tar.gz",
-            "size": 3342480,
-            "checksum": "sha256:906e1fc426195cffa748b4210683cbd85bd63bfcc18777afeb0a65cf7dde691a",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-aarch64-apple-darwin.tar.gz",
+            "size": 3455767,
+            "checksum": "sha256:6b4fa48744d23bba4223d5ebe3cb091649732cccc9476e66dc29a85fd3fd9f36",
             "asset_name": "confy-aarch64-apple-darwin.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-x86_64-apple-darwin.tar.gz",
-            "size": 3645215,
-            "checksum": "sha256:2bab2ed72346382ca02740b8e74f7fa95a2d38651f4928fdd9745e95ffa72296",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-x86_64-apple-darwin.tar.gz",
+            "size": 3751945,
+            "checksum": "sha256:12cf87a39eff5a67149e7ba18abc9aaa4cf171183b85d55da44bc77b88c7605d",
             "asset_name": "confy-x86_64-apple-darwin.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-windows-arm64.exe",
-            "size": 9631744,
-            "checksum": "sha256:26cf39431b090f067572e195dbf1fc9ff2b4264a4ca8a27f41ebe5515c7849fe",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-windows-arm64.exe",
+            "size": 9772032,
+            "checksum": "sha256:3900bcd29bf687f017299f8a1f1fc687d49592d48694b95f1c15f1525cf96d90",
             "asset_name": "confy-windows-arm64.exe"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-windows-i686.exe",
-            "size": 8589824,
-            "checksum": "sha256:9e9347502b056c7bed1c17db10a1bf58df276f7f3acfd334832b19556e48ea95",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-windows-i686.exe",
+            "size": 8720384,
+            "checksum": "sha256:6edfced4c82807c1c94aa68b72aa9abb30148d11f2d174936a30df3e896d57f0",
             "asset_name": "confy-windows-i686.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-desktop-windows-x86_64.exe",
-            "size": 12195840,
-            "checksum": "sha256:0a8abd3d259ebb8d9bebe0f77e5afbd12a72fe0a46c747db75ed3533c8025b03",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-desktop-windows-x86_64.exe",
+            "size": 12211712,
+            "checksum": "sha256:820f8eb87f638a07772f8a50aada2313ca47a2876403eb973ebb7fe8ddee75f0",
             "asset_name": "confy-desktop-windows-x86_64.exe"
           },
           {
-            "url": "https://github.com/superyngo/confy/releases/download/v1.3.4/confy-windows-x86_64.exe",
-            "size": 10895360,
-            "checksum": "sha256:8faa7a3de36410d17b856a33b68e93736c3403311aa0431db35100524d81930a",
+            "url": "https://github.com/superyngo/confy/releases/download/v1.4.1/confy-windows-x86_64.exe",
+            "size": 11095552,
+            "checksum": "sha256:2b9906bd42edbfc576be97a47958360c408236edcfe109c100210f22d2d766c7",
             "asset_name": "confy-windows-x86_64.exe"
           }
         ]
@@ -3333,94 +3352,94 @@
       "repo": "https://github.com/charmbracelet/crush",
       "homepage": "https://crush.charm.land",
       "license": "NOASSERTION",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "platforms": {
         "freebsd-aarch64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Freebsd_arm64.tar.gz",
-            "size": 29560923,
-            "checksum": "sha256:669e7633eb659a55c6aa9051bac2d80f2f5907b5ca4c730827c470d3baa6b786",
-            "asset_name": "crush_1.1.0_Freebsd_arm64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Freebsd_arm64.tar.gz",
+            "size": 30522714,
+            "checksum": "sha256:7576991fa4c71adbce5fbe1f2df8a0d365558e1a8e3dc8e0c534688ab9c0c507",
+            "asset_name": "crush_1.2.1_Freebsd_arm64.tar.gz"
           }
         ],
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Freebsd_x86_64.tar.gz",
-            "size": 32048477,
-            "checksum": "sha256:33f30d9a8cae7b9dbc4f37576d3075866ab5a22c9198877fb50cbf1f902357cc",
-            "asset_name": "crush_1.1.0_Freebsd_x86_64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Freebsd_x86_64.tar.gz",
+            "size": 33114283,
+            "checksum": "sha256:eadb24de278b085c5a2c1e11f653e048ac39e9eac061418dbf21e9b8d4c96aa6",
+            "asset_name": "crush_1.2.1_Freebsd_x86_64.tar.gz"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_arm64.tar.gz",
-            "size": 29756191,
-            "checksum": "sha256:91c386a23ee64420ec772f23f0db3b22c6964a3186595b1afdac2703500639d2",
-            "asset_name": "crush_1.1.0_Linux_arm64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_arm64.tar.gz",
+            "size": 30723445,
+            "checksum": "sha256:988af6b6c4919405dd599a90b8c7abe51bfc1466cb4cc2fa5589dc43d1055207",
+            "asset_name": "crush_1.2.1_Linux_arm64.tar.gz"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_armv7.tar.gz",
-            "size": 30220164,
-            "checksum": "sha256:73eb0620db3cd95d60a469c7b9cdcdcbce62bebd54ae1ffa3ab2a6b2e620d097",
-            "asset_name": "crush_1.1.0_Linux_armv7.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_armv7.tar.gz",
+            "size": 31197215,
+            "checksum": "sha256:23c209a2e13e546655e50e2a71f0cf87f467ac7e98a5e72d43e41fd0e25974ff",
+            "asset_name": "crush_1.2.1_Linux_armv7.tar.gz"
           }
         ],
         "linux-i686": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_i386.tar.gz",
-            "size": 30180601,
-            "checksum": "sha256:be1dec3d0d578f60fa8bed60dca706bbe3dbc2d9551b3faeb465949fadecaeae",
-            "asset_name": "crush_1.1.0_Linux_i386.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_i386.tar.gz",
+            "size": 31162242,
+            "checksum": "sha256:c77e93082d17aaa5e087f92ec1e3afbf5554696777f0ab81e5526b1e6b0a688b",
+            "asset_name": "crush_1.2.1_Linux_i386.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Linux_x86_64.tar.gz",
-            "size": 32265524,
-            "checksum": "sha256:240c0f0635f2817432b57e9decdbb3b55e14fd0716ae51c25b7165993a4233b9",
-            "asset_name": "crush_1.1.0_Linux_x86_64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_x86_64.tar.gz",
+            "size": 33335010,
+            "checksum": "sha256:08ce8cb885c354d0a6585b48e6cfc188229b192efe31547581cd55a3827908f3",
+            "asset_name": "crush_1.2.1_Linux_x86_64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Darwin_arm64.tar.gz",
-            "size": 31285941,
-            "checksum": "sha256:c6947caee78c21f19a0d2ab650544a8cdc4423363c5c1b32404af8fd260ef485",
-            "asset_name": "crush_1.1.0_Darwin_arm64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_arm64.tar.gz",
+            "size": 32312209,
+            "checksum": "sha256:c2f516079e1086c529208ae54922ac4b67f4d67264a110a11ff721045c08e6cb",
+            "asset_name": "crush_1.2.1_Darwin_arm64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Darwin_x86_64.tar.gz",
-            "size": 33801490,
-            "checksum": "sha256:3ffb223f6e2d58550cefb85d835b2eb7f949a43b4087a2c17c4ecf3a9119c7e9",
-            "asset_name": "crush_1.1.0_Darwin_x86_64.tar.gz"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_x86_64.tar.gz",
+            "size": 34935637,
+            "checksum": "sha256:771f34c627f2503de2243a542e342e4a777073a1da9129543027b5bc138d2023",
+            "asset_name": "crush_1.2.1_Darwin_x86_64.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Windows_arm64.zip",
-            "size": 29793883,
-            "checksum": "sha256:21d61db92081cc983831244268a7fadd72edddc82c9bd25cb86d118aae5a8c17",
-            "asset_name": "crush_1.1.0_Windows_arm64.zip"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Windows_arm64.zip",
+            "size": 30752740,
+            "checksum": "sha256:acdddac37e4cc3a4d98ed398e246751c8261d6fda3c6ca1dc669d16bb471f1a7",
+            "asset_name": "crush_1.2.1_Windows_arm64.zip"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Windows_i386.zip",
-            "size": 31223854,
-            "checksum": "sha256:7ca379ef9887b7a5a6539b06b49bb5dc8909d8cd461bef967e2181ab7ecc1098",
-            "asset_name": "crush_1.1.0_Windows_i386.zip"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Windows_i386.zip",
+            "size": 32231660,
+            "checksum": "sha256:2aea15244534002ee972fef7c8c0a724d4a990779d17d71ad29e3f6ff9f38e78",
+            "asset_name": "crush_1.2.1_Windows_i386.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/charmbracelet/crush/releases/download/v1.1.0/crush_1.1.0_Windows_x86_64.zip",
-            "size": 32860121,
-            "checksum": "sha256:b8375c4bd3ef83fb637b255c5ca745b1a1cc6f90c58939cba140360230f78780",
-            "asset_name": "crush_1.1.0_Windows_x86_64.zip"
+            "url": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Windows_x86_64.zip",
+            "size": 33934948,
+            "checksum": "sha256:9df6cf3880bb82dc3bdb63588090217e77c6780a4b49882436b42a9fbc1b2ae3",
+            "asset_name": "crush_1.2.1_Windows_x86_64.zip"
           }
         ]
       }
@@ -3431,62 +3450,62 @@
       "repo": "https://github.com/t8y2/dbx",
       "homepage": "https://dbxio.com",
       "license": "Apache-2.0",
-      "version": "0.6.84",
+      "version": "0.6.85",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_arm64-browser-static.tar.gz",
-            "size": 46000150,
-            "checksum": "sha256:f6f54738d37d95a6e7a66fe780e59e03f24f2e394509bf5ddbfdfe17b646015b",
-            "asset_name": "DBX_0.6.84_arm64-browser-static.tar.gz"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64-browser-static.tar.gz",
+            "size": 46233609,
+            "checksum": "sha256:7214bd2708fd6783edf021b24acbbd743c3c7654e5f230201d75c51d36ed5b1a",
+            "asset_name": "DBX_0.6.85_arm64-browser-static.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-browser-static.tar.gz",
-            "size": 48071845,
-            "checksum": "sha256:bad14fc63891cc3998962e69266efeea14f09bb83a5b004f054f0e7e0d99da6d",
-            "asset_name": "DBX_0.6.84_x64-browser-static.tar.gz"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-browser-static.tar.gz",
+            "size": 48281007,
+            "checksum": "sha256:cbce0d08eda0d8f72c05067758f6cbe2a8639263b4be3f90bc8af9f3bccec488",
+            "asset_name": "DBX_0.6.85_x64-browser-static.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_arm64-setup.exe",
-            "size": 34080144,
-            "checksum": "sha256:23bde791bc86f724fc1aee5c39b8874c88a85c77a1882cc2e76846792aaf31a1",
-            "asset_name": "DBX_0.6.84-beta.20261221.2_arm64-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85-beta.20261224.1_arm64-setup.exe",
+            "size": 34324824,
+            "checksum": "sha256:62f7b0a6a2fe60356d7390f591e9367e392389e6bab3a0e59eb2a1690a5b8b2a",
+            "asset_name": "DBX_0.6.85-beta.20261224.1_arm64-setup.exe"
           },
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_arm64-setup.exe",
-            "size": 34080144,
-            "checksum": "sha256:23bde791bc86f724fc1aee5c39b8874c88a85c77a1882cc2e76846792aaf31a1",
-            "asset_name": "DBX_0.6.84_arm64-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64-setup.exe",
+            "size": 34324824,
+            "checksum": "sha256:62f7b0a6a2fe60356d7390f591e9367e392389e6bab3a0e59eb2a1690a5b8b2a",
+            "asset_name": "DBX_0.6.85_arm64-setup.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_x64-setup.exe",
-            "size": 37082968,
-            "checksum": "sha256:dd08780f415188fb5e074a129627c266dec7892fb9d370a322476420d3b1a715",
-            "asset_name": "DBX_0.6.84-beta.20261221.2_x64-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85-beta.20261224.1_x64-setup.exe",
+            "size": 37302016,
+            "checksum": "sha256:fa094b21cdbbf98b3ecb037455e10047f952c325516b6cf09c85b7d7a6cf12b0",
+            "asset_name": "DBX_0.6.85-beta.20261224.1_x64-setup.exe"
           },
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-offline-setup.exe",
-            "size": 336107776,
-            "checksum": "sha256:b1d6942174cde95eac75482a1e341c270a2723708f37de2b32388d624fac64bb",
-            "asset_name": "DBX_0.6.84_x64-offline-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-offline-setup.exe",
+            "size": 336395496,
+            "checksum": "sha256:266455f17f16bb83fdff90dfc9ebf4fed41c6062bf690258bc296b378d77f06a",
+            "asset_name": "DBX_0.6.85_x64-offline-setup.exe"
           },
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-setup.exe",
-            "size": 37082968,
-            "checksum": "sha256:dd08780f415188fb5e074a129627c266dec7892fb9d370a322476420d3b1a715",
-            "asset_name": "DBX_0.6.84_x64-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-setup.exe",
+            "size": 37302016,
+            "checksum": "sha256:fa094b21cdbbf98b3ecb037455e10047f952c325516b6cf09c85b7d7a6cf12b0",
+            "asset_name": "DBX_0.6.85_x64-setup.exe"
           },
           {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe",
-            "size": 190709720,
-            "checksum": "sha256:a93f5604c974dafd8ef35f1c72e64d68bcb564a9716025b0de567a4866260d07",
-            "asset_name": "DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe"
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-win7-server2008r2-offline-setup.exe",
+            "size": 190948504,
+            "checksum": "sha256:6bff9c8e4863370664387035dac87b0fff74f643b2dd625bac22e48cc73389e6",
+            "asset_name": "DBX_0.6.85_x64-win7-server2008r2-offline-setup.exe"
           }
         ]
       }
@@ -4367,82 +4386,82 @@
       "repo": "https://github.com/junegunn/fzf",
       "homepage": "https://junegunn.github.io/fzf/",
       "license": "MIT",
-      "version": "0.76.0",
+      "version": "0.77.0",
       "platforms": {
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-freebsd_amd64.tar.gz",
-            "size": 2342193,
-            "checksum": "sha256:ba9cbe508a16103b9e5c6f6b5f4be9d615099ca7acc2b5b40f44cefa97a310a0",
-            "asset_name": "fzf-0.76.0-freebsd_amd64.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-freebsd_amd64.tar.gz",
+            "size": 2384947,
+            "checksum": "sha256:03265a40f7f771f9e0fff8c0e127df82e3c53079e8ac1e78401672221c15bd05",
+            "asset_name": "fzf-0.77.0-freebsd_amd64.tar.gz"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz",
-            "size": 2162638,
-            "checksum": "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4",
-            "asset_name": "fzf-0.76.0-linux_arm64.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz",
+            "size": 2201393,
+            "checksum": "sha256:9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e",
+            "asset_name": "fzf-0.77.0-linux_arm64.tar.gz"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_armv5.tar.gz",
-            "size": 2244322,
-            "checksum": "sha256:af1cf1751b8135ed6d8f3483300135da55f5401d99b12d8cf290ffdba91540c5",
-            "asset_name": "fzf-0.76.0-linux_armv5.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_armv5.tar.gz",
+            "size": 2280199,
+            "checksum": "sha256:81928cfc0dd8cf967abf588306a77cccf6ab14396cc08f543ec6c78218d51c67",
+            "asset_name": "fzf-0.77.0-linux_armv5.tar.gz"
           },
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_armv6.tar.gz",
-            "size": 2235893,
-            "checksum": "sha256:d2fa39bccf44ba66613c6775b66b360e5ec77198981cbec1271fb37693b3c52e",
-            "asset_name": "fzf-0.76.0-linux_armv6.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_armv6.tar.gz",
+            "size": 2271446,
+            "checksum": "sha256:f128c4472c736a3f7e786a325c904f01196a81568abab8a19cf0cc192c6e15ab",
+            "asset_name": "fzf-0.77.0-linux_armv6.tar.gz"
           },
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_armv7.tar.gz",
-            "size": 2229489,
-            "checksum": "sha256:1f9272203fe52486c8b4a5463af219ac16c933a2f39003198c10657f5c610e7b",
-            "asset_name": "fzf-0.76.0-linux_armv7.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_armv7.tar.gz",
+            "size": 2267075,
+            "checksum": "sha256:d876f540d61475f476910b06c47094001f572700affe16cd97cbcdc3dfc42f37",
+            "asset_name": "fzf-0.77.0-linux_armv7.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz",
-            "size": 2375954,
-            "checksum": "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5",
-            "asset_name": "fzf-0.76.0-linux_amd64.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz",
+            "size": 2416843,
+            "checksum": "sha256:20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831",
+            "asset_name": "fzf-0.77.0-linux_amd64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz",
-            "size": 2234564,
-            "checksum": "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a",
-            "asset_name": "fzf-0.76.0-darwin_arm64.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_arm64.tar.gz",
+            "size": 2273951,
+            "checksum": "sha256:f43e590fdba241a84b4414fce7d81dba0dce74fd03a4e58ce27f9598940d9483",
+            "asset_name": "fzf-0.77.0-darwin_arm64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz",
-            "size": 2441885,
-            "checksum": "sha256:bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba",
-            "asset_name": "fzf-0.76.0-darwin_amd64.tar.gz"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_amd64.tar.gz",
+            "size": 2487688,
+            "checksum": "sha256:92b032c369b1170cb11bb6794b22587c5b5f9526b199d61c03f64738cf393a46",
+            "asset_name": "fzf-0.77.0-darwin_amd64.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_arm64.zip",
-            "size": 2369820,
-            "checksum": "sha256:5d72b6b1678d49466dc694ac4f6937bdbf92abbcb6dbc7671c2c93d9ec912ca6",
-            "asset_name": "fzf-0.76.0-windows_arm64.zip"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_arm64.zip",
+            "size": 2407205,
+            "checksum": "sha256:6afae18cd58f6fb152864a0aa9aa0b65d4f09541f0adc3479d16db97c8b5ec3b",
+            "asset_name": "fzf-0.77.0-windows_arm64.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip",
-            "size": 2620738,
-            "checksum": "sha256:5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42",
-            "asset_name": "fzf-0.76.0-windows_amd64.zip"
+            "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_amd64.zip",
+            "size": 2664830,
+            "checksum": "sha256:1b2336e0bc52dad38772a1139f6fdd902cf8bd660f2fd0a955e4c504029b4dfc",
+            "asset_name": "fzf-0.77.0-windows_amd64.zip"
           }
         ]
       }
@@ -5399,214 +5418,214 @@
       "repo": "https://github.com/jdx/mise",
       "homepage": "https://mise.jdx.dev",
       "license": "MIT",
-      "version": "2026.12.15",
+      "version": "2026.12.19",
       "platforms": {
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-freebsd-x64.tar.gz",
-            "size": 80083761,
-            "checksum": "sha256:50ceffcbeaeed600e00207dd45055b47d00773530f7f6a7840e550dfd140a063",
-            "asset_name": "mise-v2026.12.15-freebsd-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64.tar.gz",
+            "size": 82710906,
+            "checksum": "sha256:23e37175693fe9c72ed46c19fb4feaa92a8a0a11950dea4e5b44d97b53afc823",
+            "asset_name": "mise-v2026.12.19-freebsd-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-freebsd-x64.tar.xz",
-            "size": 48563680,
-            "checksum": "sha256:5093bb42d09dbb1062f6628ebf2e43de2246e22deb483d82fc228341ef8ba406",
-            "asset_name": "mise-v2026.12.15-freebsd-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64.tar.xz",
+            "size": 50535912,
+            "checksum": "sha256:acbaaae58b0e0efdcf76d7d290140541c653175ec23a670001dd7183eb9f3ee2",
+            "asset_name": "mise-v2026.12.19-freebsd-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-freebsd-x64",
-            "size": 221914240,
-            "checksum": "sha256:6bfcbc3be95833ceaf3022248a5dda2c0db53261c206e828cf35e9ace4296a6e",
-            "asset_name": "mise-v2026.12.15-freebsd-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64",
+            "size": 227704600,
+            "checksum": "sha256:0dc00c4719c7ba34842eac8ce5e1da0413d994baa0f85d9140b8f6e0d6ca3cbb",
+            "asset_name": "mise-v2026.12.19-freebsd-x64"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64.tar.gz",
-            "size": 77894279,
-            "checksum": "sha256:325f3dc74db7a37945af0468d0a37b08af5fa30f29c81b765c53e1d4e812488b",
-            "asset_name": "mise-v2026.12.15-linux-arm64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64.tar.gz",
+            "size": 82541505,
+            "checksum": "sha256:7f2ecbb43caa10644b2ecc0f8e8b31a51005632582f93a74d1cbcce374e4c954",
+            "asset_name": "mise-v2026.12.19-linux-arm64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64.tar.xz",
-            "size": 44166564,
-            "checksum": "sha256:68f90063da148510d6c396ad01b20686d7b5794cb88e117185684760be54a530",
-            "asset_name": "mise-v2026.12.15-linux-arm64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64.tar.xz",
+            "size": 47235640,
+            "checksum": "sha256:07a75ef3fdcdbe5318afd637f35bd27eede26d68d7bcedeb3626e58bc76a15ef",
+            "asset_name": "mise-v2026.12.19-linux-arm64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64",
-            "size": 200418440,
-            "checksum": "sha256:d6a34fd96a6949067bd2aa767bf9c99f9aa4797f6d8b217bdf520c4fe67b5085",
-            "asset_name": "mise-v2026.12.15-linux-arm64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64",
+            "size": 210628248,
+            "checksum": "sha256:82007d83212d1ff054828269b6a5fcffc6036361c2af0d39b11b3a7891fdc868",
+            "asset_name": "mise-v2026.12.19-linux-arm64"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64-musl.tar.gz",
-            "size": 78163652,
-            "checksum": "sha256:4fd69a7c51495ec97d24f301087c101de8e59b6289f73d848dced8fd6c3c77b2",
-            "asset_name": "mise-v2026.12.15-linux-arm64-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl.tar.gz",
+            "size": 83334388,
+            "checksum": "sha256:55005f4d0a161979591b87fa192073dbff1abcffe86976d51ee71fba4480e87f",
+            "asset_name": "mise-v2026.12.19-linux-arm64-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64-musl.tar.xz",
-            "size": 44372520,
-            "checksum": "sha256:39c7b5dbc09ac55c40db8d15dd96250464af4e8bcaa9e712dcf7fd84e62c672f",
-            "asset_name": "mise-v2026.12.15-linux-arm64-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl.tar.xz",
+            "size": 47649276,
+            "checksum": "sha256:85f6e71d10970de8c21ff83124c18ce4a89807346fd9dd28a1fb327b3ccbf49e",
+            "asset_name": "mise-v2026.12.19-linux-arm64-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-arm64-musl",
-            "size": 200414232,
-            "checksum": "sha256:fe04b14637dc1347f1dea57281bbf926470e51dce4d01c78005b0171527d9d01",
-            "asset_name": "mise-v2026.12.15-linux-arm64-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl",
+            "size": 211721600,
+            "checksum": "sha256:d792df71d8966fa77f8b22b8194ed619ada55903ff0ccd9aea417515db21f5d2",
+            "asset_name": "mise-v2026.12.19-linux-arm64-musl"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7.tar.gz",
-            "size": 83553877,
-            "checksum": "sha256:6ebdb476cf404257d3be66d734c503a6ca238482c7e24a8a132cd990898db60c",
-            "asset_name": "mise-v2026.12.15-linux-armv7.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7.tar.gz",
+            "size": 88183476,
+            "checksum": "sha256:97a29867c57a2c5bb80663019b371f4161701f7ea6bada47745c50820f797ac8",
+            "asset_name": "mise-v2026.12.19-linux-armv7.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7.tar.xz",
-            "size": 47989292,
-            "checksum": "sha256:807ac98edfcb48b69a46a01c3168b72c82641450f9fe3948f43603162b2d7441",
-            "asset_name": "mise-v2026.12.15-linux-armv7.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7.tar.xz",
+            "size": 50961080,
+            "checksum": "sha256:cfe5d6b99bd4549677f64007d074520a419f3abb8bc46cb4ac827d25ea173f9a",
+            "asset_name": "mise-v2026.12.19-linux-armv7.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7",
-            "size": 216367492,
-            "checksum": "sha256:c617615e1e2c3709a8da4ada030ee5b8153d1204171bf467ce3e24cadb580630",
-            "asset_name": "mise-v2026.12.15-linux-armv7"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7",
+            "size": 227192824,
+            "checksum": "sha256:1e80b04f373f86081f1fe28d7a0794055473e774ef516e29d880efdeb3149677",
+            "asset_name": "mise-v2026.12.19-linux-armv7"
           }
         ],
         "linux-armv7-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7-musl.tar.gz",
-            "size": 82513221,
-            "checksum": "sha256:ae594386c61e876abd5a27b17dea7bd7378af00594fb385efaa9fbf15842c925",
-            "asset_name": "mise-v2026.12.15-linux-armv7-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl.tar.gz",
+            "size": 87214129,
+            "checksum": "sha256:cac093ea1d9f8e723ef0e65a9b5dec06a6ef551569d07bb476827fd2c869194a",
+            "asset_name": "mise-v2026.12.19-linux-armv7-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7-musl.tar.xz",
-            "size": 47254204,
-            "checksum": "sha256:ce396eef7c49c4bf9ae0ffb7b18ebfb8356c620b3054b21ceaf57e77f48393b6",
-            "asset_name": "mise-v2026.12.15-linux-armv7-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl.tar.xz",
+            "size": 50307980,
+            "checksum": "sha256:132e371692d80f93055f20e08fcacf4efb0d99498121aaaa7bf35d4764b13741",
+            "asset_name": "mise-v2026.12.19-linux-armv7-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-armv7-musl",
-            "size": 216614168,
-            "checksum": "sha256:81dd65ec415f96b71cfc2401299af8aeb434b0bef5068cb41168c1c1d4daf7e6",
-            "asset_name": "mise-v2026.12.15-linux-armv7-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl",
+            "size": 227769276,
+            "checksum": "sha256:745f9c933da7e6ba7cf07ff656f0d09cfff5cdc78615caa78eae769bbc1e4575",
+            "asset_name": "mise-v2026.12.19-linux-armv7-musl"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64.tar.gz",
-            "size": 95784169,
-            "checksum": "sha256:9dc994017cf6af3c8f73cd9ab06539bc76282561259d6b34af4577e36a08eaec",
-            "asset_name": "mise-v2026.12.15-linux-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64.tar.gz",
+            "size": 79950075,
+            "checksum": "sha256:7fee46c8757c9f54917b913f79658f9861b0f9fe02034c415277c94a6958fcf9",
+            "asset_name": "mise-v2026.12.19-linux-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64.tar.xz",
-            "size": 57755404,
-            "checksum": "sha256:96391ec0da41ec9409ca52f0c17bd795e4264f2af30dc344b6f8e42a73ce2aaf",
-            "asset_name": "mise-v2026.12.15-linux-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64.tar.xz",
+            "size": 48078960,
+            "checksum": "sha256:6352bdb43f14ec760e8cf52be2ac4f41c0434d66d0b053db31ed01a036b5e63c",
+            "asset_name": "mise-v2026.12.19-linux-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64",
-            "size": 266034048,
-            "checksum": "sha256:4c77424757584f22625ded67881298f1a7131da2284ad60aab6b765f24c96b2d",
-            "asset_name": "mise-v2026.12.15-linux-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64",
+            "size": 243560736,
+            "checksum": "sha256:0ac81ba56d0b4fbe8830b1baf795ff40f98cde7ee930433d6b377f94dabad238",
+            "asset_name": "mise-v2026.12.19-linux-x64"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64-musl.tar.gz",
-            "size": 90309689,
-            "checksum": "sha256:879d75bb6ce93f4845ca8ff1e0923f8930f38c80b622c5738d4724c7ae946854",
-            "asset_name": "mise-v2026.12.15-linux-x64-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl.tar.gz",
+            "size": 73523762,
+            "checksum": "sha256:3b0aef88c3bee29454bb2dc050403955e575633ef217a77d2bd2e00b0accae0b",
+            "asset_name": "mise-v2026.12.19-linux-x64-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64-musl.tar.xz",
-            "size": 54803804,
-            "checksum": "sha256:b9217bfe6672a2a41981a704bb27f619cdb42c9ff162cf44379653ac810fa582",
-            "asset_name": "mise-v2026.12.15-linux-x64-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl.tar.xz",
+            "size": 45889752,
+            "checksum": "sha256:befa8a8a530b7eadbc798d0ab1a32b3af9819c14947b637978718af196137304",
+            "asset_name": "mise-v2026.12.19-linux-x64-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64-musl",
-            "size": 247168208,
-            "checksum": "sha256:69e7aef59cce995cfa96bed8f0b5ae3525d152fcf81a6ade41e01d9ed6dae5d1",
-            "asset_name": "mise-v2026.12.15-linux-x64-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl",
+            "size": 221110792,
+            "checksum": "sha256:4ff1aba15019dae345e9122bb24242bcee633282e6387575b16249392e6883d8",
+            "asset_name": "mise-v2026.12.19-linux-x64-musl"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-arm64.tar.gz",
-            "size": 78130575,
-            "checksum": "sha256:faabf95980a7394b976e059c09f95d33cc25ea2f7f896950e3d80103bc8520e4",
-            "asset_name": "mise-v2026.12.15-macos-arm64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64.tar.gz",
+            "size": 65660196,
+            "checksum": "sha256:ada2d1804276f4c4b7cd0cd289b54929f385ae2a2a55ac413ca79037da155bcd",
+            "asset_name": "mise-v2026.12.19-macos-arm64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-arm64.tar.xz",
-            "size": 47231996,
-            "checksum": "sha256:5c8c0e6b89531d9fb071856aedc34980832691f290ca200fd3414e7d6a45f45f",
-            "asset_name": "mise-v2026.12.15-macos-arm64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64.tar.xz",
+            "size": 40750164,
+            "checksum": "sha256:76990fe7c91b152b127230de11586220c3eca9b7f3c5fb3e73ac2eb5933dc77c",
+            "asset_name": "mise-v2026.12.19-macos-arm64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-arm64",
-            "size": 193584176,
-            "checksum": "sha256:b49fa1881188ddc1b3e79f4667b8f1584be0749a981c4947d1b677fe20fc1ac9",
-            "asset_name": "mise-v2026.12.15-macos-arm64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64",
+            "size": 182593312,
+            "checksum": "sha256:e544066519ccc25a8dfd69e6a1904311c646620231e75815f23fca32009604b4",
+            "asset_name": "mise-v2026.12.19-macos-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-x64.tar.gz",
-            "size": 83007682,
-            "checksum": "sha256:c7a732edb8b0bf6756fb5f033e69dc14ae7d7274d1482c8666bdaaa8ad7e2813",
-            "asset_name": "mise-v2026.12.15-macos-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64.tar.gz",
+            "size": 87538190,
+            "checksum": "sha256:177958f2fdb405c0172e7d89eea77be0645f3bf88ee7652815fe4d7e98127f39",
+            "asset_name": "mise-v2026.12.19-macos-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-x64.tar.xz",
-            "size": 54582616,
-            "checksum": "sha256:3a98d53601dab9159bf239267ee3d1272b93c33d3df3a093cb06d28a08b48e9c",
-            "asset_name": "mise-v2026.12.15-macos-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64.tar.xz",
+            "size": 58308092,
+            "checksum": "sha256:2b0ed6caf7b7d368b458654691e9b1c5a7163496bfcfa884af221277c830d125",
+            "asset_name": "mise-v2026.12.19-macos-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-x64",
-            "size": 215545040,
-            "checksum": "sha256:56c93f9bbac046db69228f49a5e6de6b818021fcbcdaf861ca529b4ac1c1a0f5",
-            "asset_name": "mise-v2026.12.15-macos-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64",
+            "size": 225537664,
+            "checksum": "sha256:782d4a3bef7d1719a9d941c82ceda6478035cb306f033fe610fe2446d74b4439",
+            "asset_name": "mise-v2026.12.19-macos-x64"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-windows-arm64.zip",
-            "size": 89989175,
-            "checksum": "sha256:71c404ebeace489bc2090acfe7402f7a61e5cb39d5b609cbeca005626916fa60",
-            "asset_name": "mise-v2026.12.15-windows-arm64.zip"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-arm64.zip",
+            "size": 94177301,
+            "checksum": "sha256:0d1ed9c424d445db8fd963148013c3ba1278afc54150e5c8a8a83e7faacafb0e",
+            "asset_name": "mise-v2026.12.19-windows-arm64.zip"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-windows-arm64.exe",
-            "size": 258212352,
-            "checksum": "sha256:7d0e660074b97ae607601396532782aeacf12609515bfc0e2860d12d6a11a329",
-            "asset_name": "mise-v2026.12.15-windows-arm64.exe"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-arm64.exe",
+            "size": 268959232,
+            "checksum": "sha256:65c5dd55ab42d6fe63e744f4f2e00083a56a1b078f8a510918964c02f2aa7c76",
+            "asset_name": "mise-v2026.12.19-windows-arm64.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-windows-x64.zip",
-            "size": 98801846,
-            "checksum": "sha256:4345c17c966052197a368ec7c25effeb249760c6ecf9158955a63318600303db",
-            "asset_name": "mise-v2026.12.15-windows-x64.zip"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-x64.zip",
+            "size": 103067575,
+            "checksum": "sha256:c381eb0de2044dac9c2eb7e42702ff00987e7d14dc8e65d282098d7e51f61309",
+            "asset_name": "mise-v2026.12.19-windows-x64.zip"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-windows-x64.exe",
-            "size": 311063552,
-            "checksum": "sha256:1031dfb5ea7d261cde6c3a7c485ac9c7013997b8bb963ec407b7146707a92e66",
-            "asset_name": "mise-v2026.12.15-windows-x64.exe"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-x64.exe",
+            "size": 322350592,
+            "checksum": "sha256:2ef07ca1456d9d3bd2a20a4bb329d6ad90dfd2882be366aeed245826513f06e9",
+            "asset_name": "mise-v2026.12.19-windows-x64.exe"
           }
         ]
       }
@@ -5835,69 +5854,69 @@
       "repo": "https://github.com/can1357/oh-my-pi",
       "homepage": "https://omp.sh",
       "license": "MIT",
-      "version": "19.8.11",
+      "version": "19.8.14",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-linux-arm64",
-            "size": 368168368,
-            "checksum": "sha256:43be50d7614ed50e2cd9f8f8056d26980ec02d0e6836a4aadcf23fa6d7d7b03f",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-arm64",
+            "size": 368758192,
+            "checksum": "sha256:443d295404a20375635343310c8d74aa1edb95f807e10b70ff26416da48a2432",
             "asset_name": "omp-linux-arm64"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-linux-musl-arm64",
-            "size": 356904464,
-            "checksum": "sha256:cd39f7000e154c82231bdec71f99f5be8eced30a2001cbf85ebc4c85048b7c9c",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-musl-arm64",
+            "size": 357559824,
+            "checksum": "sha256:2dddc70986f1a634011e77038e20aaafa9eaea995ab0bef88c57f743efef5960",
             "asset_name": "omp-linux-musl-arm64"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-linux-x64",
-            "size": 388119056,
-            "checksum": "sha256:9cd33b371410ebbffb362b85fe7243161371a7c3810ce663a2216bc57e8e1936",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-x64",
+            "size": 388647440,
+            "checksum": "sha256:91383cac9bee60ff5c4c8434a4121766828c4b1e2639c5ef4e0a85637c6a725a",
             "asset_name": "omp-linux-x64"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-linux-musl-x64",
-            "size": 374091344,
-            "checksum": "sha256:632cf7db8cf9d3f62fb8ece65f3e678e54ca7bbd00a9d4921fb53f6ffa267572",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-musl-x64",
+            "size": 374664784,
+            "checksum": "sha256:6f4db3744f008082cd5ca764257ce8521ae4222e7965c06137037d94a8630132",
             "asset_name": "omp-linux-musl-x64"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-darwin-arm64",
-            "size": 362128448,
-            "checksum": "sha256:f45be173800c2532ede4e2a087c231743b40756c1541b226c3621aac34f8a649",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-darwin-arm64",
+            "size": 362722368,
+            "checksum": "sha256:47c2af460568b8cab892eae098e7580044b381178ff5e7bf6176e1ae2679dc8d",
             "asset_name": "omp-darwin-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-darwin-x64",
-            "size": 378217152,
-            "checksum": "sha256:da6f2afbcc654a9e5a1452d375295122110245aa344beddf1f6288ed403cc988",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-darwin-x64",
+            "size": 378827456,
+            "checksum": "sha256:0c148e2de214f04cf3396e202ef3ba41c83b348796ce976ac96d07899d71c385",
             "asset_name": "omp-darwin-x64"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-windows-arm64.exe",
-            "size": 371573504,
-            "checksum": "sha256:8a2aed589f672299354209eba99ea02f0789a4481fdad7c733fb7cc6f2f806fa",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-windows-arm64.exe",
+            "size": 372146944,
+            "checksum": "sha256:c1adebd6ae8da65c2867d798b8ef73a7b05749f672c6ea4c58fcbe8b22606ac1",
             "asset_name": "omp-windows-arm64.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.11/omp-windows-x64.exe",
-            "size": 388273920,
-            "checksum": "sha256:a481c6a1e3268cee13edb900357d2ee79ae7d984306589b7b0cb09030bba5e2a",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-windows-x64.exe",
+            "size": 388811008,
+            "checksum": "sha256:39960c219654fc6f524d97d54120c58e21710af6ce16b7c6066ef4edb5fa8872",
             "asset_name": "omp-windows-x64.exe"
           }
         ]
@@ -6048,53 +6067,53 @@
       "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
       "repo": "https://github.com/earendil-works/pi",
       "license": "MIT",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-arm64.tar.gz",
-            "size": 58949800,
-            "checksum": "sha256:d13dfb0ea87bbac2b740b7a290e44aeded314aef8376a709cb01254528186ca9",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-arm64.tar.gz",
+            "size": 58951627,
+            "checksum": "sha256:5c3c02ebf6df79153b7dba9642b57f42868e00bc6439f43c258b80bb6ac270b7",
             "asset_name": "pi-linux-arm64.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-x64.tar.gz",
-            "size": 59083830,
-            "checksum": "sha256:347e2f9f2a33eca08b60587e227ea9262772bf1f344708a9b7fc31f7d2bcb6ba",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-x64.tar.gz",
+            "size": 59087655,
+            "checksum": "sha256:993e539ef8b49a0b90e6ea2bf343521af1f340917e4bbeef66c30b71711a0966",
             "asset_name": "pi-linux-x64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-arm64.tar.gz",
-            "size": 48239450,
-            "checksum": "sha256:44628583b354ea6ed3652befc8fbedffdea637086cd845d2e10e8347f2436621",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz",
+            "size": 48242670,
+            "checksum": "sha256:fbf4a8baf545d3f020c75f69bc4a4222ccad5c30a526c17d54716d7c7069f208",
             "asset_name": "pi-darwin-arm64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-x64.tar.gz",
-            "size": 50744902,
-            "checksum": "sha256:7a3dd4a2cc6ff92cca33553004b7137ed085c014eb6df0e902f9d0fe046f72ef",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-x64.tar.gz",
+            "size": 50749610,
+            "checksum": "sha256:9f80ba641a765dbc97279397f41b635e0a2888094fca70031c132852756e6bcb",
             "asset_name": "pi-darwin-x64.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-arm64.zip",
-            "size": 56778990,
-            "checksum": "sha256:83f550a7f79a390394ece85068c71aae527a70c9282040db0af3253eac846464",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-arm64.zip",
+            "size": 56780852,
+            "checksum": "sha256:db7358c9f332f7e722cc9fc5a28c399e9943cecac97562cb0a96e956890a29c1",
             "asset_name": "pi-windows-arm64.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip",
-            "size": 62102743,
-            "checksum": "sha256:551ef784e8cb1e9ad72fe0ba266302072517794e695db2463c1b6f5a39115811",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-x64.zip",
+            "size": 62104500,
+            "checksum": "sha256:e5a6085dabaeb534bf3893efab2976c56513dc14b61434e8e70c62af624950ee",
             "asset_name": "pi-windows-x64.zip"
           }
         ]
@@ -6390,125 +6409,125 @@
       "repo": "https://github.com/regclient/regclient",
       "homepage": "https://regclient.org",
       "license": "Apache-2.0",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "platforms": {
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-freebsd-amd64",
-            "size": 13832326,
-            "checksum": "sha256:783127918935d3a5c1e12847e3ed042a34a2479a4230a6fd09aaaf5331749449",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-freebsd-amd64",
+            "size": 14012550,
+            "checksum": "sha256:65770d963c39d74a5b5c779996a38124f717cf62985b9def678de2591d95f8ab",
             "asset_name": "regbot-freebsd-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-freebsd-amd64",
-            "size": 12914822,
-            "checksum": "sha256:2b6cba44d48eb58d1a801be25909628733ac65bd4df4684290d01c404e2047d0",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-freebsd-amd64",
+            "size": 13095046,
+            "checksum": "sha256:b1f4741ad3cf670bbc6a9707cb3f113f131ba58f46d8d97db9e10da967aea9ac",
             "asset_name": "regctl-freebsd-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-freebsd-amd64",
-            "size": 12710022,
-            "checksum": "sha256:ff1444902f5d86eefa6f7e70b073a463ccc21a5687c349563cdfb428e2d582d0",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-freebsd-amd64",
+            "size": 12787846,
+            "checksum": "sha256:7d3bc8df3f6c911ceab3611accae74f05b120cf0146c54c3ac159a592fd59a13",
             "asset_name": "regsync-freebsd-amd64"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-linux-arm64",
-            "size": 12845180,
-            "checksum": "sha256:f92e606e291c02bc45cd6a6c9a420db8f282fb077f45236e1611d42c9038f47a",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-linux-arm64",
+            "size": 12976252,
+            "checksum": "sha256:3946e1575b8c57a1f3ed15e0bc4300c60b809d6d230c5417daa81a77ef5e682f",
             "asset_name": "regbot-linux-arm64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-arm64",
-            "size": 11927676,
-            "checksum": "sha256:e9fff169d2e659241f04d385306d1c2bf057d2e0de607367c9f7506c9787014d",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-linux-arm64",
+            "size": 12058748,
+            "checksum": "sha256:b26f2e3dfee27037291766f2b43ad5f7d83f2799bc8829e35b3899ea91f4b3ad",
             "asset_name": "regctl-linux-arm64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-linux-arm64",
-            "size": 11796604,
-            "checksum": "sha256:d84149d898937f020b89e21165449932cd9f31eed56c98fefda217bdff49f6f4",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-linux-arm64",
+            "size": 11927676,
+            "checksum": "sha256:3ed1d01d54bc514dc14512055b0fa8901a299df1e1c8c19acec98f31346109d8",
             "asset_name": "regsync-linux-arm64"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-linux-amd64",
-            "size": 13893756,
-            "checksum": "sha256:0792dd210d127a2eb58a4a37f95406b950dbd86163ef3fd56e870e47b1be4e3c",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-linux-amd64",
+            "size": 14069884,
+            "checksum": "sha256:57cba4ddb0ade4bff2a49747623036816ece24a155ad517438d437dcbb681fbf",
             "asset_name": "regbot-linux-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64",
-            "size": 12984444,
-            "checksum": "sha256:5d29de7d03b04b50e03d7504bf57430d0d0cb434ffa126989b09960f1b0180e4",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-linux-amd64",
+            "size": 13156476,
+            "checksum": "sha256:8dce4cda2c628b0eda89665f7dbaf7fbbeeef0a9cd4b248a31d310ecad447fe6",
             "asset_name": "regctl-linux-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-linux-amd64",
-            "size": 12771452,
-            "checksum": "sha256:e25a63258f807a492fb4f49403b4ebc29b158b6d7b6ce412f6ec1640db85fe86",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-linux-amd64",
+            "size": 12845180,
+            "checksum": "sha256:7bc75eb7923bdad443b861c0026c947627589f17454d48cfd2030fd4e9f483b8",
             "asset_name": "regsync-linux-amd64"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-darwin-arm64",
-            "size": 13098834,
-            "checksum": "sha256:231d0e24165c169d0561c28d3cf78fcdac9ad831c0f27834380266e5a92ad9f5",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-darwin-arm64",
+            "size": 13251490,
+            "checksum": "sha256:fa533c867ffe4fe94623f5785d8fe1e83b7cadb0aef380f38b62a17936e7e4ca",
             "asset_name": "regbot-darwin-arm64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-darwin-arm64",
-            "size": 12162786,
-            "checksum": "sha256:6001ea1a5e34eaf55bb23be2814e5c051faba4d490398b0ccf87558256edaf94",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-darwin-arm64",
+            "size": 12315442,
+            "checksum": "sha256:99c705ee27a8efedda3563252348c220562343c46d994505bf8b1a44018620f9",
             "asset_name": "regctl-darwin-arm64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-darwin-arm64",
-            "size": 12036210,
-            "checksum": "sha256:3afbdf58d89fb56a0b51209cd7203aa6240fd5f7df888bbc57412b1e545ce8b1",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-darwin-arm64",
+            "size": 12120546,
+            "checksum": "sha256:475ce034a6aec16d74b3f110896df6e28a31c984e9b915e556ca060f4803db39",
             "asset_name": "regsync-darwin-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-darwin-amd64",
-            "size": 14156816,
-            "checksum": "sha256:d156702cb7fbfdf4401919b354486f3230fb915fa5beb8fd6bf05328075f8ea9",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-darwin-amd64",
+            "size": 14332864,
+            "checksum": "sha256:2cd8de791f7dedd645b06f7cca0967171acf01abfaf6beb6a43bb25278276620",
             "asset_name": "regbot-darwin-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-darwin-amd64",
-            "size": 13211664,
-            "checksum": "sha256:fa22344ede1d3f7d9966362226eec99566cc91acec736f73250ae85023d46934",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-darwin-amd64",
+            "size": 13391808,
+            "checksum": "sha256:65baac3922477fd7c2d50bc67c1c983deec789c9da96e30d521b1ddaf52eb7f7",
             "asset_name": "regctl-darwin-amd64"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-darwin-amd64",
-            "size": 13008240,
-            "checksum": "sha256:7113a7466f97efc836247ef0479de1503cb0ccf999028b6793b40a5619391edd",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-darwin-amd64",
+            "size": 13087792,
+            "checksum": "sha256:e89543d7e3113f4dc47b5675db974045b118eb7d438c63172c9b78e2ac324d46",
             "asset_name": "regsync-darwin-amd64"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regbot-windows-amd64.exe",
-            "size": 14153728,
-            "checksum": "sha256:bb071bf460d25820c62513d1781da05184b1371b5f51b8573efec2a8ce93a852",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regbot-windows-amd64.exe",
+            "size": 14333440,
+            "checksum": "sha256:0bbea4bb20495ed86490e5d5ceb6160cf0e0905518f8c477c5f1f3ea70842b7a",
             "asset_name": "regbot-windows-amd64.exe"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-windows-amd64.exe",
-            "size": 13188096,
-            "checksum": "sha256:ce7eade7d92ffe64ebf1d33fc209fd7c097f2bf9da392b48d68b2c8487166bea",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-windows-amd64.exe",
+            "size": 13368320,
+            "checksum": "sha256:9a661dce89655d77a26010e6490ce7f11da04830adc6110e015b20f33fe83e67",
             "asset_name": "regctl-windows-amd64.exe"
           },
           {
-            "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regsync-windows-amd64.exe",
-            "size": 12897280,
-            "checksum": "sha256:8bc3ab604fb74a0c797777be40581721962b467d2348be9265d04c3329f8b139",
+            "url": "https://github.com/regclient/regclient/releases/download/v0.12.1/regsync-windows-amd64.exe",
+            "size": 12976640,
+            "checksum": "sha256:41fc7ec3ec1d43ffbd10efbda9bc3f453edc9176028498c1f0e51f625d0d7f7f",
             "asset_name": "regsync-windows-amd64.exe"
           }
         ]
@@ -6796,38 +6815,38 @@
       "repo": "https://github.com/siyuan-note/siyuan",
       "homepage": "https://b3log.org/siyuan",
       "license": "AGPL-3.0",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-linux-arm64.tar.gz",
-            "size": 282802327,
-            "checksum": "sha256:69263809c1bda092aecbec6b0e82894efedfb0edb8e01b9f85799a892430d27e",
-            "asset_name": "siyuan-3.9.0-linux-arm64.tar.gz"
+            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-linux-arm64.tar.gz",
+            "size": 284232438,
+            "checksum": "sha256:5c5fb07e9a365d2d2d224f336a3247a209463cb3b6e69047c3605341fc444620",
+            "asset_name": "siyuan-3.9.1-linux-arm64.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-linux.tar.gz",
-            "size": 285163457,
-            "checksum": "sha256:dc0dcc6137604942661d53d03fc82a085825b54fc7d36f0e3f267e0fecb4bf8c",
-            "asset_name": "siyuan-3.9.0-linux.tar.gz"
+            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-linux.tar.gz",
+            "size": 286717031,
+            "checksum": "sha256:e439b4f3071fe77bc9c48c66090cf25432d3208c856099bde7b7b05f84e24119",
+            "asset_name": "siyuan-3.9.1-linux.tar.gz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win-arm64.exe",
-            "size": 210312584,
-            "checksum": "sha256:6e6ad27ea80cce84ef106c793280817e25efe07290551e1f74da246568032d27",
-            "asset_name": "siyuan-3.9.0-win-arm64.exe"
+            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win-arm64.exe",
+            "size": 238585304,
+            "checksum": "sha256:46a1dbfd0e41d8b324bb5d735d0330a35d716079e545b7b102e5dde5e1d65534",
+            "asset_name": "siyuan-3.9.1-win-arm64.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win.exe",
-            "size": 247121080,
-            "checksum": "sha256:99f23d0cfc768d8661e8996d21325b2d5f0962157c842661fbb376fb79c08aa0",
-            "asset_name": "siyuan-3.9.0-win.exe"
+            "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win.exe",
+            "size": 249340896,
+            "checksum": "sha256:9f7627cfcb6d19ff504c75f47c6c46606a118a2a8d7b0a363cf059c699bba5fd",
+            "asset_name": "siyuan-3.9.1-win.exe"
           }
         ]
       }
@@ -7677,14 +7696,14 @@
       "description": "",
       "repo": "https://github.com/superyngo/wappman",
       "license": "MIT",
-      "version": "1.0.8",
+      "version": "1.4.0",
       "platforms": {
         "linux-x86_64": [
           {
-            "url": "https://github.com/superyngo/wappman/releases/download/v1.0.8/wappman-linux-v1.0.8.tar.gz",
-            "size": 26884,
-            "checksum": "sha256:aca20f7b9430fc8cc972daf20ba87f19934c7c4573958e7b1aac25f3b6ec07be",
-            "asset_name": "wappman-linux-v1.0.8.tar.gz"
+            "url": "https://github.com/superyngo/wappman/releases/download/v1.4.0/wappman-linux-v1.4.0.tar.gz",
+            "size": 39383,
+            "checksum": "sha256:69e9f3dcb8f50bbf68cd99e7be959cd1380570d0ed12ab3322135b07745eefd5",
+            "asset_name": "wappman-linux-v1.4.0.tar.gz"
           }
         ]
       }
@@ -7750,101 +7769,101 @@
       "description": "A terminal text editor written in Rust",
       "repo": "https://github.com/superyngo/wedi",
       "license": "MIT",
-      "version": "0.10.2",
+      "version": "0.11.1",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-aarch64.tar.gz",
-            "size": 1587215,
-            "checksum": "sha256:3e12374620a588d69f311f7bcdfa8c8b51e5ac7fd867a0e5d7e3866bc38be1f9",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-aarch64.tar.gz",
+            "size": 1588463,
+            "checksum": "sha256:a10951defb30cea9bdea1e39fee8b6a2b368a560f463db1b999f9950c8a4c9ae",
             "asset_name": "wedi-linux-aarch64.tar.gz"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-aarch64-musl.tar.gz",
-            "size": 1623320,
-            "checksum": "sha256:f8ba69814e0c1e4163d2bb60f463fa9d3ba093856dc3f61c4d7cb534aa82d7b7",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-aarch64-musl.tar.gz",
+            "size": 1623944,
+            "checksum": "sha256:4ee669799e342b47e6ce4782bc2acca0e635d463ea21fc767da8a2a30db4ec4f",
             "asset_name": "wedi-linux-aarch64-musl.tar.gz"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-armv7.tar.gz",
-            "size": 1579779,
-            "checksum": "sha256:a176c9fa236ee247be73390ac94ae822d0c2387ef1d393c200b0d6fab825a768",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-armv7.tar.gz",
+            "size": 1580667,
+            "checksum": "sha256:726b142ca4f6c5f48fe60f6d287576c216f1b65baf2c769acb6194e0fc6439e9",
             "asset_name": "wedi-linux-armv7.tar.gz"
           }
         ],
         "linux-armv7-musl": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-armv7-musl.tar.gz",
-            "size": 1601139,
-            "checksum": "sha256:be838ddb8d96f3fec1249b84df0c07c6d644d82028fe71ff1b38b2c7ed556f77",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-armv7-musl.tar.gz",
+            "size": 1600830,
+            "checksum": "sha256:4a63924c3798ac351c20423665b994f286e5b2e6589352a2931db8421a5db39f",
             "asset_name": "wedi-linux-armv7-musl.tar.gz"
           }
         ],
         "linux-i686": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-i686.tar.gz",
-            "size": 1639171,
-            "checksum": "sha256:89e4e93c2f10168ff5026a4282a50143f07b0f19a57e46fd7ea7de4131502218",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-i686.tar.gz",
+            "size": 1640581,
+            "checksum": "sha256:ef9912153137819f638b79d67a9b7ffdaf541e24f1916dd320b7746bec8ea3d4",
             "asset_name": "wedi-linux-i686.tar.gz"
           }
         ],
         "linux-i686-musl": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-i686-musl.tar.gz",
-            "size": 1664843,
-            "checksum": "sha256:4916bf8cb0ca6c6cd7863f987f07e82d2f4abb6d4471611547fcbe1ecf7b5630",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-i686-musl.tar.gz",
+            "size": 1665268,
+            "checksum": "sha256:abc707df707424b30df6053a6ea709a7f5177afec2d0d7d1de8b900a1c22cb2b",
             "asset_name": "wedi-linux-i686-musl.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-x86_64.tar.gz",
-            "size": 1602040,
-            "checksum": "sha256:e1adf287a2bd74603b1c9c5f53b9c9a38182e035ee09c44a916c1d977ba2666c",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-x86_64.tar.gz",
+            "size": 1602431,
+            "checksum": "sha256:804e9f3ebc56893715578a8c0c0706395f3aa80c915f999f156d05f47af3b014",
             "asset_name": "wedi-linux-x86_64.tar.gz"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-linux-x86_64-musl.tar.gz",
-            "size": 1653942,
-            "checksum": "sha256:e8864c0b1973b5009a393c34c8610dc4c6def11c5fb1893e029f353acd97fe6e",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-linux-x86_64-musl.tar.gz",
+            "size": 1653804,
+            "checksum": "sha256:a72fcca1779512eaf9afe2eddc0ebce91500e57f03586f61bee763d6bebf7d55",
             "asset_name": "wedi-linux-x86_64-musl.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-macos-aarch64.tar.gz",
-            "size": 1557684,
-            "checksum": "sha256:f6971eb7b2222aa75e1cde194b95cb07fadb8ebe3348bc9fe295196186a3d8f9",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-macos-aarch64.tar.gz",
+            "size": 1558282,
+            "checksum": "sha256:eaa41ee0f3098abb3acba3632cf2e3eeec3c8af7a92ffc7ed15ec3a6df92bd70",
             "asset_name": "wedi-macos-aarch64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-macos-x86_64.tar.gz",
-            "size": 1568689,
-            "checksum": "sha256:754ac0efe85eb62d0dc3a9aed5b473c1c869ea1568631f60e946af827464a13b",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-macos-x86_64.tar.gz",
+            "size": 1568970,
+            "checksum": "sha256:a57514a6c076a098da5905416aa4a4758d8d2ef9ba5429e3a1732737d358d2be",
             "asset_name": "wedi-macos-x86_64.tar.gz"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-windows-i686.exe",
-            "size": 2680320,
-            "checksum": "sha256:02b6f3678b2ac9fe70b11bf6a861ef38ecb7fecb908b9317a5c8b3598a2258e1",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-windows-i686.exe",
+            "size": 2683392,
+            "checksum": "sha256:da6754a8d355709cbc3a786e671df09118b8158025422d6280541344287eb9da",
             "asset_name": "wedi-windows-i686.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/superyngo/wedi/releases/download/v0.10.2/wedi-windows-x86_64.exe",
-            "size": 2873856,
-            "checksum": "sha256:9994fad589aeda6227f4d4ec51bcb4c858bd8fc379b2f5f8f11de35658a55eb0",
+            "url": "https://github.com/superyngo/wedi/releases/download/v0.11.1/wedi-windows-x86_64.exe",
+            "size": 2871296,
+            "checksum": "sha256:142c70cf56a3b51baf4a268c40c92d18a6acfdfdff6c485373f1ab318142f6f4",
             "asset_name": "wedi-windows-x86_64.exe"
           }
         ]
@@ -7996,101 +8015,102 @@
       "name": "wenv",
       "description": "A cross-platform shell initialization environment manager. Manages environment variables, aliases, and functions across Bash and PowerShell profiles.",
       "repo": "https://github.com/superyngo/wenv",
-      "version": "0.22.0",
+      "license": "MIT",
+      "version": "0.22.1",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-aarch64.tar.gz",
-            "size": 1162881,
-            "checksum": "sha256:0013f78ee02ee5f878cafc94f9b38fd07bb9ecc3d827c082cceb14498d9f03be",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-aarch64.tar.gz",
+            "size": 1268305,
+            "checksum": "sha256:3c2d406b7ad0326182ca5f7a4cee3781f6ac5ab38b779f8c5b1d7c7f6c0ee60d",
             "asset_name": "wenv-linux-aarch64.tar.gz"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-aarch64-musl.tar.gz",
-            "size": 1188217,
-            "checksum": "sha256:a5d4c6857a9ec05b48deb754e8fd6eded847a4171205d190a3cbf9d69beb0452",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-aarch64-musl.tar.gz",
+            "size": 1282116,
+            "checksum": "sha256:c9905cb62b8d1e78f31cbe77374732bdb67d6891ce476a331e34631bf66d6792",
             "asset_name": "wenv-linux-aarch64-musl.tar.gz"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-armv7.tar.gz",
-            "size": 1088180,
-            "checksum": "sha256:9f8bacc653f1801032297b8daf8c10f27f6848221558962b9a621a003c54e292",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-armv7.tar.gz",
+            "size": 1195457,
+            "checksum": "sha256:faaeb4c056778f994b3bcf2335108e2f012dc9ffa25a5f290940cb7f46861f09",
             "asset_name": "wenv-linux-armv7.tar.gz"
           }
         ],
         "linux-armv7-musl": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-armv7-musl.tar.gz",
-            "size": 1112495,
-            "checksum": "sha256:bddb299d7c818c2d99c5e45f361df2d8859173dcb29fbc1e616b363cd441296e",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-armv7-musl.tar.gz",
+            "size": 1212936,
+            "checksum": "sha256:8b183f1ffeb266fa89bc63d319cc9b0d2928456427f85c81888255c7c1b5e455",
             "asset_name": "wenv-linux-armv7-musl.tar.gz"
           }
         ],
         "linux-i686": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-i686.tar.gz",
-            "size": 1234956,
-            "checksum": "sha256:fe64e87d21ef0cbcf44deef1c7060d1ea78256625d1fc61c4390e79c01948975",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-i686.tar.gz",
+            "size": 1350476,
+            "checksum": "sha256:1a1b9b16c9519aa824acae72b74d5d8cea60c3101ac63396e81d0cf2178e2668",
             "asset_name": "wenv-linux-i686.tar.gz"
           }
         ],
         "linux-i686-musl": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-i686-musl.tar.gz",
-            "size": 1223214,
-            "checksum": "sha256:b8d8493345c2522cbe2c71521083d5d7dd5fd784f424c454ee6d065f246515a0",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-i686-musl.tar.gz",
+            "size": 1328511,
+            "checksum": "sha256:9c7ed0bf8451a589dae200244189cec6e34780b23d654e3631e0fc2e7c2754ff",
             "asset_name": "wenv-linux-i686-musl.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-x86_64.tar.gz",
-            "size": 1204833,
-            "checksum": "sha256:1f8e9ed7a852cce1c66169b517555bd57bd30dfc8c6f3bd532794f57b1ae7d82",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-x86_64.tar.gz",
+            "size": 1314595,
+            "checksum": "sha256:a6ec077bc96dc914a2cb2d0a880a39181523c25c75c28f9fc285cf8275e96d7f",
             "asset_name": "wenv-linux-x86_64.tar.gz"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-linux-x86_64-musl.tar.gz",
-            "size": 1272948,
-            "checksum": "sha256:d5d3dfc20bc5ba8567e0529f8ffffc5ec94842a58940ea38e0380791a3145951",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-linux-x86_64-musl.tar.gz",
+            "size": 1377814,
+            "checksum": "sha256:76bfae9137720703e5186ca195f0353b603575769b30b3308c490cde006bca87",
             "asset_name": "wenv-linux-x86_64-musl.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-macos-aarch64.tar.gz",
-            "size": 1016372,
-            "checksum": "sha256:93656a64d6316811ee3848168958ad72cf5857207b239347758afd45902d2599",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-macos-aarch64.tar.gz",
+            "size": 1047494,
+            "checksum": "sha256:6d1ddbf9b1101ca4027509ef66e61c24ffa3e4eef4ef27f6deacef7659fe70a1",
             "asset_name": "wenv-macos-aarch64.tar.gz"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-macos-x86_64.tar.gz",
-            "size": 1069094,
-            "checksum": "sha256:4ea4a6d5bc6800ca54f77c665417e2214b7870cdd8bf392072cfd8a18c953832",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-macos-x86_64.tar.gz",
+            "size": 1100789,
+            "checksum": "sha256:51bcdfd20553c34f990523cb7e58468c38a213592fe33bae70f14fdd097cf9eb",
             "asset_name": "wenv-macos-x86_64.tar.gz"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-windows-i686.zip",
-            "size": 1524845,
-            "checksum": "sha256:ef4c1911606cab1076f9c7d805d34fc162bd452e1d78c38d50f31c9e178fa50a",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-windows-i686.zip",
+            "size": 1600441,
+            "checksum": "sha256:9865fea03304e19007326c5f63e4f3010e318fb789e71eb8600d174652c7e695",
             "asset_name": "wenv-windows-i686.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.0/wenv-windows-x86_64.zip",
-            "size": 1705428,
-            "checksum": "sha256:3d9cd3fe6b6e1e79e843755d70269cf4e26ec1fc8add2a5ab3997701cae4399e",
+            "url": "https://github.com/superyngo/wenv/releases/download/v0.22.1/wenv-windows-x86_64.zip",
+            "size": 1776418,
+            "checksum": "sha256:7e3cef70be1bc39b9a4bd4c8d24fb89cbc2c0ed3dce8fe70db5bc04f3ad21940",
             "asset_name": "wenv-windows-x86_64.zip"
           }
         ]
@@ -8119,69 +8139,85 @@
       "repo": "https://github.com/pranshuparmar/witr",
       "homepage": "https://pranshuparmar.github.io/witr/",
       "license": "Apache-2.0",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "platforms": {
         "freebsd-aarch64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-freebsd-arm64",
-            "size": 8847532,
-            "checksum": "sha256:fbe803323894c9dbbc1e6cb4dff03112f759dcec23cb3e4b276e35ce5d5491ac",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-freebsd-arm64",
+            "size": 9633964,
+            "checksum": "sha256:9560a9fd11a3b1de4fc6b34cd78e55c88869c947da5299e3927bd8696279019a",
             "asset_name": "witr-freebsd-arm64"
           }
         ],
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-freebsd-amd64",
-            "size": 9334956,
-            "checksum": "sha256:6c8a773adee47fe90fefaf1c580a6fe17eb92b90040d657ca98e51b5f83ad7d9",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-freebsd-amd64",
+            "size": 10145964,
+            "checksum": "sha256:91e8e38b9f476572de214bf53eee6a54515b2605964e318590cc4f431f991d9c",
             "asset_name": "witr-freebsd-amd64"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-linux-arm64",
-            "size": 9699490,
-            "checksum": "sha256:cbe0293cbfccae2516ea246411142f59e24a6e301a391e930ebdf63bbd558ade",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-linux-arm64",
+            "size": 10092706,
+            "checksum": "sha256:411992698289629f792a801369d362d93739b491e891ed0f1b6d097a18b23ada",
             "asset_name": "witr-linux-arm64"
+          }
+        ],
+        "linux-armv7": [
+          {
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-linux-armv6",
+            "size": 10223778,
+            "checksum": "sha256:1794bb5bd0fc654a5425dd0bd9f6b6ba7759b3910210adacf629ec667b661452",
+            "asset_name": "witr-linux-armv6"
+          }
+        ],
+        "linux-i686": [
+          {
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-linux-386",
+            "size": 9941154,
+            "checksum": "sha256:3281d52b8c094542bc23fef8e601f45641a937edd7ad7714c88ecc3082b2eed3",
+            "asset_name": "witr-linux-386"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-linux-amd64",
-            "size": 10203298,
-            "checksum": "sha256:17edcebf0382ae506caf55804fe0afa24d0e8972ebc72f8eb82c4f2ec69fb93e",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-linux-amd64",
+            "size": 10637474,
+            "checksum": "sha256:d229859ebc5d8714560e060312c8f8f1c6002dc26682dc6bed9e6b85802cbceb",
             "asset_name": "witr-linux-amd64"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-darwin-arm64",
-            "size": 9292178,
-            "checksum": "sha256:362f575218e1c086cc68670c69f5434e11da635807bb7a1a675cc051a878b937",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-darwin-arm64",
+            "size": 9948146,
+            "checksum": "sha256:9c007febee6c65fa0ff975c964b129c122050b275533706438ec6cbfa052b959",
             "asset_name": "witr-darwin-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-darwin-amd64",
-            "size": 9773088,
-            "checksum": "sha256:4742f1c5246ab519c2af7549002448554428e16523e2b5ebd117cfb0727f043c",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-darwin-amd64",
+            "size": 10464928,
+            "checksum": "sha256:d7ecf412ff7df3e69e676c5e3ca3ad5d7a6f95acd7e72093fbd63cf37a0429d3",
             "asset_name": "witr-darwin-amd64"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-windows-arm64.zip",
-            "size": 2891051,
-            "checksum": "sha256:5f125e2bdd488e2b068d4f6e58f8dcfd78eb16772a08078869a169e13b92f5a9",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-windows-arm64.zip",
+            "size": 2967302,
+            "checksum": "sha256:4e579677f954dc97fa10d9b2b50043dd87ab1eaeda8aa3664794165bbb12857d",
             "asset_name": "witr-windows-arm64.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-windows-amd64.zip",
-            "size": 3222237,
-            "checksum": "sha256:f3d3aab9433449c423dac82b9c92a16f3c5be8994a9a1f52a13800dea4ec21c7",
+            "url": "https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-windows-amd64.zip",
+            "size": 3301808,
+            "checksum": "sha256:58b7b627e6a3fb0e7626fd66c61b1a348af794aa119e503186d44a0b4cfeb9df",
             "asset_name": "witr-windows-amd64.zip"
           }
         ]
@@ -8469,5 +8505,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-23T03:09:35Z"
+  "last_updated": "2026-12-27T11:06:31Z"
 }
