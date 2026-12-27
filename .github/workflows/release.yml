@@ -16,8 +16,35 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Newest glibc the gnu builds may need; the release text promises it
+  GLIBC_FLOOR: "2.35"
 
 jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Same systems and command as ci.yml
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.version && format('refs/tags/{0}', inputs.version) || github.ref }}
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+
+      - name: Rust Cache
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Test
+        run: cargo test --all-targets
+
   build:
     name: Build ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
@@ -27,11 +54,12 @@ jobs:
       matrix:
         include:
           # Linux builds - 使用 Cargo.toml 中的激進優化設定
-          - os: ubuntu-latest
+          # A gnu binary needs the glibc of its build image, so these name an old one
+          - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             artifact_name: wenget
             asset_name: wenget-linux-x86_64
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             target: i686-unknown-linux-gnu
             artifact_name: wenget
             asset_name: wenget-linux-i686
@@ -39,11 +67,11 @@ jobs:
             target: x86_64-unknown-linux-musl
             artifact_name: wenget
             asset_name: wenget-linux-x86_64-musl
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             target: armv7-unknown-linux-gnueabihf
             artifact_name: wenget
             asset_name: wenget-linux-armv7
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             target: aarch64-unknown-linux-gnu
             artifact_name: wenget
             asset_name: wenget-linux-aarch64
@@ -117,6 +145,9 @@ jobs:
 
       - name: Rust Cache
         uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Build scripts from a newer image do not start on an older one
+          key: ${{ matrix.os }}
 
       - name: Install cross (for musl targets)
         if: matrix.target == 'x86_64-unknown-linux-musl' || matrix.target == 'aarch64-unknown-linux-musl' || matrix.target == 'i686-unknown-linux-musl' || matrix.target == 'armv7-unknown-linux-musleabihf'
@@ -208,6 +239,18 @@ jobs:
         if: matrix.target == 'x86_64-unknown-linux-musl' || matrix.target == 'aarch64-unknown-linux-musl' || matrix.target == 'i686-unknown-linux-musl' || matrix.target == 'armv7-unknown-linux-musleabihf'
         run: echo "Skipping strip for cross-compiled ${{ matrix.target }} (already stripped by cross)"
 
+      - name: Check glibc floor (gnu targets)
+        if: contains(matrix.target, '-linux-gnu')
+        env:
+          BINARY: target/${{ matrix.target }}/release/${{ matrix.artifact_name }}
+        run: |
+          need="$(readelf --version-info "$BINARY" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1)"
+          echo "Needs $need"
+          if [ "$(printf '%s\n' "${need#GLIBC_}" "$GLIBC_FLOOR" | sort -V | tail -1)" != "$GLIBC_FLOOR" ]; then
+            echo "::error::Needs $need, the release text promises $GLIBC_FLOOR"
+            exit 1
+          fi
+
       - name: Create tarball (Linux and macOS)
         if: matrix.os != 'windows-latest'
         run: |
@@ -231,7 +274,7 @@ jobs:
 
   release:
     name: Create Release
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -332,6 +375,9 @@ jobs:
 
             請從下方選擇適合您系統的版本下載。
             Please download the appropriate version for your system from below.
+
+            **Linux**: 任何發行版都可用 `wenget-linux-<arch>-musl.tar.gz`；檔名沒有 `-musl` 的需要 glibc ${{ env.GLIBC_FLOOR }} 以上（Ubuntu 22.04、Debian 12 或更新）。
+            **Linux**: `wenget-linux-<arch>-musl.tar.gz` runs on any distribution; files without `-musl` need glibc ${{ env.GLIBC_FLOOR }} or newer (Ubuntu 22.04, Debian 12 and later).
 
             ## 🔒 檔案校驗 / File Verification
 

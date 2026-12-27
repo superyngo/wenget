@@ -1,8 +1,8 @@
 name: CI
 
 # Quality gate for every change reaching main. Release builds (release.yml) are
-# tag-triggered and only compile, so without this workflow formatting, lint, and
-# test regressions would reach a release unnoticed.
+# tag-triggered and only run the tests, so without this workflow formatting and
+# lint regressions would reach a release unnoticed.
 on:
   push:
     branches: [main]

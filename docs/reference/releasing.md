@@ -7,8 +7,8 @@ When releasing a new version, follow these steps:
 ## 1. Code Quality Checks
 
 Stop the release unless all of these pass: `cargo fmt --check` shows no differences, clippy
-reports no warnings, and `cargo test` has no failures. `release.yml` builds artifacts but runs
-no tests, so this is the only gate before a tag ships.
+reports no warnings, and `cargo test` has no failures. `release.yml` runs the
+tests again before it publishes, but not the formatting check or clippy.
 
 ```bash
 cargo fmt
@@ -104,7 +104,9 @@ git push origin vX.X.X
 
 The `.github/workflows/release.yml` workflow will:
 - Trigger on version tags matching `v*.*.*`
-- Build binaries for all platforms
+- Run the tests on Linux and Windows; a failure there or in any build publishes nothing
+- Build binaries for all platforms; the gnu ones on `ubuntu-22.04`, and the build fails if one needs a
+  newer glibc than `GLIBC_FLOOR`. When GitHub removes that image, raise both together
 - Create GitHub Release with artifacts and tag annotation notes
 
 ## 8. Sweep `docs/tmp/`
