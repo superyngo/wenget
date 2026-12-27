@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(add,bucket): single programs published as `.gz` without tar (`tool-linux-amd64.gz`) are offered and installed; the bucket lists them once a release with this change builds the manifest, and wenget 4.3.0 or older cannot install those entries (PL-16)
 - fix(config): a `download_connections` outside 1-16 resets only itself; before, `preferred_platform` was lost too (DL-1)
 - fix(bucket): `bucket add` and `bucket del` keep the last good copy of a bucket that is down; a copy from another URL under the same name is not used (LA-3)
+- fix(update): bare `update` compares the oldest installed variant of a package, so one that failed to update earlier is no longer hidden by the others (LA-4)
 
 ### 2026-12-26
 

@@ -444,8 +444,15 @@ fn prepare_upgrade_jobs(
     let mut jobs: Vec<FetchJob> = Vec::new();
     let mut job_meta: HashMap<String, JobMeta> = HashMap::new();
     for (repo_name, variants) in grouped {
-        // Use the first variant to get version and source info
-        let (_key, inst_pkg) = variants[0];
+        // Take version and source info from the oldest variant: one that failed to update
+        // earlier must not be hidden by the others
+        let inst_pkg = variants[1..].iter().fold(variants[0].1, |oldest, (_, p)| {
+            if is_newer_version(&p.version, &oldest.version) {
+                p
+            } else {
+                oldest
+            }
+        });
 
         let (repo_url, meta) = match &inst_pkg.source {
             PackageSource::Bucket { name: bucket_name } => {

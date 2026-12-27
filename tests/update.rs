@@ -633,6 +633,33 @@ fn changing_buckets_keeps_the_copy_of_an_unreachable_one() {
     assert!(!found());
 }
 
+/// LA-4
+#[test]
+fn bare_update_sees_an_outdated_variant_beside_a_current_one() {
+    let sb = Sandbox::with_demo_installed();
+    let apps = sb.root().join("apps");
+    let record = |dir: &str| apps.join(dir).join(".wenget/package.json");
+    let mut variant = sb.record();
+    variant["variant"] = "old".into();
+    variant["executables"] = serde_json::json!({});
+
+    // The order in which records are read must not matter
+    for (main, other) in [("1.1.0", "1.0.0"), ("1.0.0", "1.1.0")] {
+        sb.fx.publish("1.1.0");
+        let mut demo = sb.record();
+        demo["version"] = main.into();
+        fs::write(record("demo"), demo.to_string()).unwrap();
+        variant["version"] = other.into();
+        fs::create_dir_all(record("demo-old").parent().unwrap()).unwrap();
+        fs::write(record("demo-old"), variant.to_string()).unwrap();
+        for _ in 0..4 {
+            let (_, text) = sb.run(&["update"]);
+            assert!(text.contains("1.0.0"), "{main}/{other}: {text}");
+            assert!(!text.contains("up to date"), "{main}/{other}: {text}");
+        }
+    }
+}
+
 /// PL-1: a side tool built for the preferred libc must not win over the program itself, and an
 /// installed variant is still updated from the libc it exists for
 #[cfg(unix)]
