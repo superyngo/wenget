@@ -1355,37 +1355,37 @@
       "repo": "https://github.com/context-dot-dev/blood-browser",
       "homepage": "https://bloodbrowser.context.dev",
       "license": "MIT",
-      "version": "0.1.10",
+      "version": "0.1.12",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-linux-arm64.gz",
-            "size": 13324870,
-            "checksum": "sha256:3e0bc0e6de89835a481aade9590164dd2eca7d0588b5fc16350fa3e549a45c92",
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-linux-arm64.gz",
+            "size": 13329727,
+            "checksum": "sha256:8280d911ca4b123d770bdae730066028b949377da358ce9e8a40d217397af449",
             "asset_name": "blood-browser-linux-arm64.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-linux-x64.gz",
-            "size": 13582413,
-            "checksum": "sha256:ca9978631a81d82d1b215e20eb1fd1a107f9c2c6b62b557aa9a5fa0f0bb3935f",
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-linux-x64.gz",
+            "size": 13585295,
+            "checksum": "sha256:8671c280575f8b568869f02c2dc51c84338bcbe4a8cd6ff359641ea9d3a6fd2c",
             "asset_name": "blood-browser-linux-x64.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-macos-arm64.gz",
-            "size": 12933851,
-            "checksum": "sha256:7ecca510968035dc7af325599f9804355d610cca325acb6c4e7e5211bdd0c181",
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-macos-arm64.gz",
+            "size": 12935967,
+            "checksum": "sha256:e8fdd3185fa9eb95e19add2e6353cba49a078b5eebcf002f58f352f638d185bd",
             "asset_name": "blood-browser-macos-arm64.gz"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-windows-x64.exe",
-            "size": 39067648,
-            "checksum": "sha256:0464750ac1a34f3d04429bfce180653f6ad5a07e2e50ec3ecd5756f11a7e17c3",
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-windows-x64.exe",
+            "size": 39072768,
+            "checksum": "sha256:b83a2c8b4466dac694748d11e6264b6a1f3d762da2c1067ee7c26942cd97e499",
             "asset_name": "blood-browser-windows-x64.exe"
           }
         ]
@@ -4671,45 +4671,45 @@
       "description": "Dockerfile linter, validate inline bash, written in Haskell",
       "repo": "https://github.com/hadolint/hadolint",
       "license": "GPL-3.0",
-      "version": "2.17.0",
+      "version": "2.18.0",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-arm64",
-            "size": 55888456,
-            "checksum": "sha256:10253e832d05a2a0abeae267260d2b046517b7e6249340f55672b6eb300f6ecf",
+            "url": "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-arm64",
+            "size": 56323368,
+            "checksum": "sha256:61f3c19cecbc4f68966210e2af62add08648b7d321ef60e92f3710b8834cce3f",
             "asset_name": "hadolint-linux-arm64"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64",
-            "size": 51439560,
-            "checksum": "sha256:f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3",
+            "url": "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-x86_64",
+            "size": 51874248,
+            "checksum": "sha256:5b4c1223c8490760ac79cc6993233a265c6f939ebd76c6abe86b4780b4753c68",
             "asset_name": "hadolint-linux-x86_64"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-macos-arm64",
-            "size": 95743800,
-            "checksum": "sha256:bb33421eb8104943f62039656aeb8396a2fbc129a3f83f658217c54ca10c04f2",
+            "url": "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-macos-arm64",
+            "size": 96350008,
+            "checksum": "sha256:0b79ded0a6621e0b5d2b03c793dfc7e3112ec6ec56e63505aa9ad16a5eb38bb1",
             "asset_name": "hadolint-macos-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-macos-x86_64",
-            "size": 23809960,
-            "checksum": "sha256:e72f0589bdc81a19cc83e4f5ca2f8c74be812fc6c158aacc04a3b56cfe944dc4",
+            "url": "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-macos-x86_64",
+            "size": 24409504,
+            "checksum": "sha256:0c7465c4b661bf40d195cd673b9746db4c4dddb74f259ff6856af86453d135e6",
             "asset_name": "hadolint-macos-x86_64"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-windows-x86_64.exe",
-            "size": 79853056,
-            "checksum": "sha256:c091485e4f0aff4756fb55162f47de3188e052f80dcc2faf01b456ab3bd0795a",
+            "url": "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-windows-x86_64.exe",
+            "size": 80323072,
+            "checksum": "sha256:c169a2c76124487714ccb27c52eef47399b88440cb2b4953053df7ebb114bff1",
             "asset_name": "hadolint-windows-x86_64.exe"
           }
         ]
@@ -8559,5 +8559,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-28T00:22:56Z"
+  "last_updated": "2026-12-28T05:56:48Z"
 }
