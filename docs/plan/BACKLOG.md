@@ -15,7 +15,6 @@ last checked against the tree — not when it was opened.
 | Item | Closed by | Verifies when | Fallback |
 |---|---|---|---|
 | IN-10 Workflow expression injection (`inputs.version`, `head_branch` interpolated into `run:`) and a missing `ref:` means `workflow_dispatch` can attach wrong-commit binaries to an old release. | 61ba1b6 | The next manual run of the release workflow builds the given tag in every job (the tag-triggered release v4.2.2 worked) | Fix the `ref:` expression |
-| DL-2 bucket fetch failure swallowed as "All packages are up to date" (sandbox real-binary repro: 503 bucket → before `exit=0` "All packages are up to date", after `exit=1` "Could not check 1 package(s) for updates: foo"; cache kept its package) | 35c8087 | `wenget update` on ezpad with this build checks every bucket package and upgrades `oh-my-pi` past 18.12.6 | Reopen DL-2 with the ezpad output |
 
 ## Awaiting external
 
