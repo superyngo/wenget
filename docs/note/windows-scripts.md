@@ -28,7 +28,20 @@ read from the code and is not fixed (backlog IN-11).
 
 - Absorbed (2026-12-25): rust-crossplatform-app 1.2.0 `platform-practices.md`, Windows
 
+### 3. A path relative to `%~dp0` needs an absolute fallback for a target on another drive
+
+Lesson 1 says to write a path relative to the script. Between two drives no relative path exists: the
+path library returned the absolute one, and `"%~dp0C:\..."` fails with a path syntax error. Every package
+and script launcher was broken when the launcher folder was on another drive than the programs
+(`e149ae6`, backlog LA-6). Write the absolute path alone in that case, with `%` doubled, and make the
+code that recognizes its own launchers accept that form too.
+
+Checked with a real install, update and delete across drives. Not tested: a non-ASCII absolute path,
+which the code page can still garble.
+
+- Sent (2026-12-28) → rust-crossplatform-app: corrects the `%~dp0` advice in `references/windows.md`
+
 ## Cases
 
 - [2026-12-19 audit](../audit/2026-12-19-full-codebase-audit.md): IN-4, IN-5, IN-6
-- [Backlog](../plan/BACKLOG.md): UN-1, UN-2, IN-11
+- [Backlog](../plan/BACKLOG.md): UN-1, UN-2, IN-11, LA-6

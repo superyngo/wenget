@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-28
 
+- docs: harvest three lessons into `docs/note/` (locks on a shared folder, launchers across drives) and move the scan point to `c4d82cc`
 - docs: verified DL-2 on Windows with 4.4.0 (all 11 bucket packages checked, oh-my-pi 19.8.12 to 19.8.15 offered); drop it from Pending verification
 - docs: the bucket manifest built with v4.4.0 verified PL-16 and PL-11; drop both from Pending verification
 - docs: the v4.4.0 release run verified the RW-1 and Node 24 action changes; drop both from Pending verification
