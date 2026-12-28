@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-12-28
 
+- docs: the bucket manifest built with v4.4.0 verified PL-16 and PL-11; drop both from Pending verification
 - docs: the v4.4.0 release run verified the RW-1 and Node 24 action changes; drop both from Pending verification
 
 ## [4.4.0] - 2026-12-28

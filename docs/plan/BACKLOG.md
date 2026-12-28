@@ -16,8 +16,6 @@ last checked against the tree — not when it was opened.
 |---|---|---|---|
 | IN-10 Workflow expression injection (`inputs.version`, `head_branch` interpolated into `run:`) and a missing `ref:` means `workflow_dispatch` can attach wrong-commit binaries to an old release. | 61ba1b6 | The next manual run of the release workflow builds the given tag in every job (the tag-triggered release v4.2.2 worked) | Fix the `ref:` expression |
 | DL-2 bucket fetch failure swallowed as "All packages are up to date" (sandbox real-binary repro: 503 bucket → before `exit=0` "All packages are up to date", after `exit=1` "Could not check 1 package(s) for updates: foo"; cache kept its package) | 35c8087 | `wenget update` on ezpad with this build checks every bucket package and upgrades `oh-my-pi` past 18.12.6 | Reopen DL-2 with the ezpad output |
-| PL-16 in the bucket: the manifest workflow runs the latest released wenget, so single-file `.gz` assets appear only after a release | b50ccf1 | After the next release, `bucket/manifest.json` lists linux and macOS files of `blood-browser` | None needed: `add <repo URL>` already offers them |
-| PL-11 in the bucket: the manifest workflow runs the latest released wenget | the commit "feat(add,bucket): offer Windows zips that name no separate OS word (PL-11)" | After the next release, `bucket/manifest.json` lists the x64, x86 and arm64 zips of `terminal` for Windows | None needed: `add <repo URL>` already offers them |
 
 ## Awaiting external
 
