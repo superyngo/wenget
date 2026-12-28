@@ -6,48 +6,48 @@
       "repo": "https://github.com/pardnchiu/Agenvoy",
       "homepage": "https://agenvoy.com/",
       "license": "AGPL-3.0",
-      "version": "1.7.1",
+      "version": "1.7.3",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-arm64-lan.tar.gz",
-            "size": 16025392,
-            "checksum": "sha256:1198b09b93d4b3074e44bb67b74f8b89d3e557bf586f816c90bc356a5a310af9",
-            "asset_name": "agen-v1.7.1-linux-arm64-lan.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-linux-arm64-lan.tar.gz",
+            "size": 16040415,
+            "checksum": "sha256:495eb10bc3a8e6f980473bfb7ffcd46ae5708eb38bde308bf763f5a1e1cad42f",
+            "asset_name": "agen-v1.7.3-linux-arm64-lan.tar.gz"
           },
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-arm64.tar.gz",
-            "size": 16025317,
-            "checksum": "sha256:bb619cd8a66e88dc35735f3cbe277abe58a076d2ee3bd3d31aefdd6d97483da2",
-            "asset_name": "agen-v1.7.1-linux-arm64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-linux-arm64.tar.gz",
+            "size": 16039373,
+            "checksum": "sha256:6f285a000c7e5000e857747a5b66e77b5adc077a3b6cbbd0ca9528d106e9e252",
+            "asset_name": "agen-v1.7.3-linux-arm64.tar.gz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-amd64-lan.tar.gz",
-            "size": 17466582,
-            "checksum": "sha256:51b6099bbda22a6d8055b34d6319ccec6ab70a4d0f2b414a6d756d627c7a0e96",
-            "asset_name": "agen-v1.7.1-linux-amd64-lan.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-linux-amd64-lan.tar.gz",
+            "size": 17485583,
+            "checksum": "sha256:261880c7607c4a10775916d0c9aa9431904c52d7fd409bc136be85bdce352b60",
+            "asset_name": "agen-v1.7.3-linux-amd64-lan.tar.gz"
           },
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-linux-amd64.tar.gz",
-            "size": 17467429,
-            "checksum": "sha256:3f8e8fde50d2e6357b9a7996abcfb1402412eb979c5ca794c77e15b0f811b58a",
-            "asset_name": "agen-v1.7.1-linux-amd64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-linux-amd64.tar.gz",
+            "size": 17485144,
+            "checksum": "sha256:0b35dcb982e523858f0250f61701ef1145a8a03048e07eafc83e2f151c724e39",
+            "asset_name": "agen-v1.7.3-linux-amd64.tar.gz"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-darwin-arm64-lan.tar.gz",
-            "size": 16488689,
-            "checksum": "sha256:0b1295b15800a1e5e05052b6d25f6a193dbf99155186b12b869baa408a950a02",
-            "asset_name": "agen-v1.7.1-darwin-arm64-lan.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-darwin-arm64-lan.tar.gz",
+            "size": 16497192,
+            "checksum": "sha256:1eb29b1ad24eeafe5ed12afe2fbd9628e7c148c6bb9bccbdf5a0fdf6c3cda206",
+            "asset_name": "agen-v1.7.3-darwin-arm64-lan.tar.gz"
           },
           {
-            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.1/agen-v1.7.1-darwin-arm64.tar.gz",
-            "size": 16489036,
-            "checksum": "sha256:1e97a67881302b8cd6c439857d8bb566bb41fc96b0ed64930f9e1121eedd5bdb",
-            "asset_name": "agen-v1.7.1-darwin-arm64.tar.gz"
+            "url": "https://github.com/pardnchiu/Agenvoy/releases/download/v1.7.3/agen-v1.7.3-darwin-arm64.tar.gz",
+            "size": 16495114,
+            "checksum": "sha256:dc05ce08e01228b86c8594ad72e3ace0b7969faa19a174f064c32edf28f3a286",
+            "asset_name": "agen-v1.7.3-darwin-arm64.tar.gz"
           }
         ]
       }
@@ -57,302 +57,302 @@
       "description": "",
       "repo": "https://github.com/FFmpeg-Builds/FFmpeg-Builds",
       "license": "MIT",
-      "version": "autobuild-2026-12-27-12-42",
+      "version": "latest",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl-shared.tar.xz",
-            "size": 47386168,
-            "checksum": "sha256:e9a3c2557699a0b556d8420c974e8d3e07f52491f50edb04cf57be9afd231398",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz",
+            "size": 47394576,
+            "checksum": "sha256:ddb37205795740a9f449b8fcc0c7c1b6d5dc9c8e16d8db456e060da029ba8840",
+            "asset_name": "ffmpeg-master-latest-linuxarm64-gpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl.tar.xz",
-            "size": 55300152,
-            "checksum": "sha256:9ce476506487b2879b8c84a07be0f0fa55440fe104eb3e2e6b94f17b97e903a4",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-gpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-gpl.tar.xz",
+            "size": 55270468,
+            "checksum": "sha256:aa773ec15ebf00ef7bff80da41b5482cde387d94342fd31b1a52c1f4e9503d5d",
+            "asset_name": "ffmpeg-master-latest-linuxarm64-gpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl-shared.tar.xz",
-            "size": 44108532,
-            "checksum": "sha256:74a797e87400ae9a7c2365a2f35818f064e9742717fbfdb04e6a7310853512a2",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz",
+            "size": 44121328,
+            "checksum": "sha256:d4a5b124fa260d96613e93529b97e10b1b18dff02d4eb13d0247b14028076294",
+            "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl.tar.xz",
-            "size": 51281976,
-            "checksum": "sha256:4bc532eb02b6f8926daf908d9d40f0a0b4dfd14172ba303cc35012d9ad41828a",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linuxarm64-lgpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linuxarm64-lgpl.tar.xz",
+            "size": 51300176,
+            "checksum": "sha256:5bc7514c2d886b9a5a6191fb558f185ff0e3bb6358c89439b953e4b88b4b866d",
+            "asset_name": "ffmpeg-master-latest-linuxarm64-lgpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-8.1.tar.xz",
-            "size": 52594760,
-            "checksum": "sha256:12a9a46da90bde71327725393edef6e6f609991bddfa9595d5110de15d974808",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz",
+            "size": 52696448,
+            "checksum": "sha256:0066a61893d8f2256fbe96cc29dd14f316ba54f4ffbbd0929a3d77743ab8c56c",
+            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-shared-8.1.tar.xz",
-            "size": 45682840,
-            "checksum": "sha256:d368c78ee4716b31c9e7c5b7d29ff660229b5d41c4898d2e9a5aad11a57b2bcd",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-gpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz",
+            "size": 45582068,
+            "checksum": "sha256:8ea7a85f65cfb8bea7c6a0db7df89a071345469f5e34b6e628761bc71d808c38",
+            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-gpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-8.1.tar.xz",
-            "size": 48805856,
-            "checksum": "sha256:10510708930ded1924dab1f92f15fc015f441f69a15e70a5c0ca5be5de55b2b6",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz",
+            "size": 48804360,
+            "checksum": "sha256:a647ef1db8e5f4d9df655a4cce062e3fb9e2c657fca783ad8cb5b6b7a68ece30",
+            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-shared-8.1.tar.xz",
-            "size": 42370320,
-            "checksum": "sha256:35f77608dcc383144aad1158657b258d8208ba8956f8655c1318ae9fe4e8902e",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linuxarm64-lgpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz",
+            "size": 42354116,
+            "checksum": "sha256:a497637745a783c796fdd07491e7d3e07ba638f4d81b5bf975f5d46f64206b75",
+            "asset_name": "ffmpeg-n8.1-latest-linuxarm64-lgpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-9.1.tar.xz",
-            "size": 54755508,
-            "checksum": "sha256:35f4c1eaceb407453b95cf029f8131db87b2d4ff14a6f863636fe36cc4f35dfd",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz",
+            "size": 54770288,
+            "checksum": "sha256:979ec7a3a17849456b4054cbbe245c083b7be89cfd2a7ecbd4555cfb4bd2eb04",
+            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-shared-9.1.tar.xz",
-            "size": 46947160,
-            "checksum": "sha256:b4d83bea9b50bb9ed4208a6b85c305727f2a5ad87088306cc0c8b62b7773216b",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-gpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz",
+            "size": 46936176,
+            "checksum": "sha256:59f69dcc098552abf1b5d2a0960e19cb5a9f69ce4ff86859aa151d42ea911ea8",
+            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-gpl-shared-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-9.1.tar.xz",
-            "size": 50625624,
-            "checksum": "sha256:0961c2938ecbe8ddc1e13c52c0e49293997dc4842dfcb174818f18c83ac2dbb7",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz",
+            "size": 50641528,
+            "checksum": "sha256:5c173a088dbf52edb4a3ebec77fca331aae825723ace007c60380a032f2c59c9",
+            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-shared-9.1.tar.xz",
-            "size": 43707912,
-            "checksum": "sha256:375a975c21c957fa1beb07da03c10c10248c0bbcba34346d07a82c23fd621aec",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linuxarm64-lgpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz",
+            "size": 43710948,
+            "checksum": "sha256:72e07e375875e518bdde8393970b5b33ef6a713882f7033545f67492a36ca8bb",
+            "asset_name": "ffmpeg-n9.1-latest-linuxarm64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-gpl-shared.tar.xz",
-            "size": 55734752,
-            "checksum": "sha256:6d665f5470165bf587d5715335ca05c37b35d9bcebc8a8886bf740c30dbff61c",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-gpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl-shared.tar.xz",
+            "size": 55734140,
+            "checksum": "sha256:52e3b66eee5e2996ec4d335e0e5a0207115fe7e8c38cf81990c4bc62f1a6094c",
+            "asset_name": "ffmpeg-master-latest-linux64-gpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-gpl.tar.xz",
-            "size": 65540284,
-            "checksum": "sha256:95a1cd3a8ea5310c43d83781424a65857a9db4b9a31f1233ce3a7e64c159c8b4",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-gpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
+            "size": 65543220,
+            "checksum": "sha256:3735554f4cb209d211177e54079df318859afeb769161066ed13e37c22e38630",
+            "asset_name": "ffmpeg-master-latest-linux64-gpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-lgpl-shared.tar.xz",
-            "size": 51028616,
-            "checksum": "sha256:aa86345ccf3032d9a5339d21db00b869fd63198c08111d23cf064ebb3ff489dd",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-lgpl-shared.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl-shared.tar.xz",
+            "size": 51004864,
+            "checksum": "sha256:ffc533cf4288079cdf38d50e6606696e23375ce4c6c7865483d8643c97c4c04c",
+            "asset_name": "ffmpeg-master-latest-linux64-lgpl-shared.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-linux64-lgpl.tar.xz",
-            "size": 59565064,
-            "checksum": "sha256:48087451eaed19b9ee707fcc373fc556601975cebbd394b7776196e5dd1c3e7f",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-linux64-lgpl.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-lgpl.tar.xz",
+            "size": 59566836,
+            "checksum": "sha256:a547d8aaa3c7a4d740fa55e67b1528403f568d96ff18af58ea46696454dbbbed",
+            "asset_name": "ffmpeg-master-latest-linux64-lgpl.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-8.1.tar.xz",
-            "size": 62756032,
-            "checksum": "sha256:43b82e0090b8a9332e071c5b5bc9cf394d3fd85035276536d1f6178c796903c9",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz",
+            "size": 62768512,
+            "checksum": "sha256:8f8ae7aab9e2212af689310da219405ef782d63326337bbfd1ae5e2620c72eb2",
+            "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-shared-8.1.tar.xz",
-            "size": 53829468,
-            "checksum": "sha256:facc12afb095fb6514035d64e0b0dc25d746af2ef35df765730a2d50577898d4",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-gpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz",
+            "size": 53807624,
+            "checksum": "sha256:8fb278aea45ea3a7389fdecdc3472371a2236177fc1ea095dc67fbd2e31f6b80",
+            "asset_name": "ffmpeg-n8.1-latest-linux64-gpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-8.1.tar.xz",
-            "size": 56748464,
-            "checksum": "sha256:e20bc4f94aee6605ae0a3e510cb4616f60fe47b4732a36655d9a500b7278ae9c",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz",
+            "size": 56759112,
+            "checksum": "sha256:2e1dcabc8f69a82ffc8700bfd5b4d97cd5c18f266bae844fea48d451f35f6e40",
+            "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-shared-8.1.tar.xz",
-            "size": 49050392,
-            "checksum": "sha256:450c5bdfb120a55b114722fa99bdcb9cf8ec40efe4cca22da3a74efa5358f69a",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-linux64-lgpl-shared-8.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz",
+            "size": 49044276,
+            "checksum": "sha256:bd30ea8a4b334a9800401b0fbad998209d7da38ee33c859c7b2f20aa1ca32b43",
+            "asset_name": "ffmpeg-n8.1-latest-linux64-lgpl-shared-8.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-9.1.tar.xz",
-            "size": 64990628,
-            "checksum": "sha256:a6ed69a1035b983c6944a29adb93344f31040953baac9f841c179491737187dc",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz",
+            "size": 64979164,
+            "checksum": "sha256:15562b2aec9bf1c7b088784e2d02c687ac0803d729960e233ada0df00ecc1b9a",
+            "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-shared-9.1.tar.xz",
-            "size": 55279604,
-            "checksum": "sha256:49ec8e0d70c126db89427f8ab4ff390a7060c5db5b47be64c6b76588f9ac3c64",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-gpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz",
+            "size": 55290672,
+            "checksum": "sha256:539d055372c3c9a1d03a15b285d51d958e5984dab3cbd87d505f320674293b38",
+            "asset_name": "ffmpeg-n9.1-latest-linux64-gpl-shared-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-9.1.tar.xz",
-            "size": 59079388,
-            "checksum": "sha256:691e796053446b68e4df5e1e2522a765d6d0d3a9cc143e1555a542033cb17360",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz",
+            "size": 59083660,
+            "checksum": "sha256:09d2f4dd121ce0a1a3a9cd8448f2c54e30ae9c7b434b8c13b89228c7412ed7fe",
+            "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-9.1.tar.xz"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-shared-9.1.tar.xz",
-            "size": 50548876,
-            "checksum": "sha256:a98fd0701122d4fc616f34bb977c330238a26e643c56b79f1ed62327cae871e8",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-linux64-lgpl-shared-9.1.tar.xz"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz",
+            "size": 50540228,
+            "checksum": "sha256:1bf901fff99810b78b5dabeb4e4a64d793299ab30917df7e765c0eecca41848d",
+            "asset_name": "ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-gpl-shared.zip",
-            "size": 66798397,
-            "checksum": "sha256:11922e04b9aa71a3ac13fef2dffc9f9d36fa8db1230465b692accb2b43edca6e",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-gpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl-shared.zip",
+            "size": 66791227,
+            "checksum": "sha256:3de8dd21956acc922e28830e8def660b692aa59b2f77fe5abf11a41efa7e1fc7",
+            "asset_name": "ffmpeg-master-latest-winarm64-gpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-gpl.zip",
-            "size": 146681391,
-            "checksum": "sha256:66c09d1db9120a17b5f11d168fc80f8c001f6a51dc87581c212bce58b564ad68",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-gpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
+            "size": 146679951,
+            "checksum": "sha256:34aa1382f9d0cc0049802153c919e0f0c86f81f2478c97c4e1f269543b487777",
+            "asset_name": "ffmpeg-master-latest-winarm64-gpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-lgpl-shared.zip",
-            "size": 59868841,
-            "checksum": "sha256:653da8159108302e2fcbd21c2f414dd7113ab4b1e1e97e344267e91105070b17",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-lgpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl-shared.zip",
+            "size": 59861671,
+            "checksum": "sha256:065ad2fadfa7d31b4441f5767d6c7892afc6269688723399ae7be67c96666ffe",
+            "asset_name": "ffmpeg-master-latest-winarm64-lgpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-winarm64-lgpl.zip",
-            "size": 127235137,
-            "checksum": "sha256:747153a7c3887b595524a75a8624b14d7d2f6186a29ccf0a6188ca0e62ea4917",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-winarm64-lgpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl.zip",
+            "size": 127233697,
+            "checksum": "sha256:1c447870f650a6e7387ba0ab0832acd4e0c8c4179083202809da8f36a0e77a5d",
+            "asset_name": "ffmpeg-master-latest-winarm64-lgpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-8.1.zip",
-            "size": 137689928,
-            "checksum": "sha256:05845054cc9820775b05e8e0e3ffe4dc668dfffb0b7ebc5d1ea227a7d536308a",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip",
+            "size": 137688200,
+            "checksum": "sha256:d451c874b3c6577ba85a34dd7984a2f0026244e29b1b2d683073ab312c208333",
+            "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-shared-8.1.zip",
-            "size": 63764674,
-            "checksum": "sha256:cdf8822ea50f2d185bb75da5ca95a71fa22bc3b2cb7b482dd67b34444cc6bc46",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-gpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip",
+            "size": 63756142,
+            "checksum": "sha256:92eaea37ef6a8afb79ff0730edf3265d104f1ce4cf6e657a22776c6eaef96abb",
+            "asset_name": "ffmpeg-n8.1-latest-winarm64-gpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-8.1.zip",
-            "size": 118256510,
-            "checksum": "sha256:e1d5150e004ec6b048725bf01d97372dbbb0e1420502736d0cadb3f1720e96b6",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip",
+            "size": 118254782,
+            "checksum": "sha256:3460c1006c69a8f19a0694aed3099f5c87971638dc71dc8fe859e9425fed61f0",
+            "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-shared-8.1.zip",
-            "size": 56839178,
-            "checksum": "sha256:ad764ae5d8fe82678ce495fe7d858bb9243a82d0f6e0d5120ce0bab040a926c6",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-winarm64-lgpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip",
+            "size": 56830646,
+            "checksum": "sha256:c498c9598bc7ccec0159869ab29497a06445b6785ec1f76830366b75342a6c3b",
+            "asset_name": "ffmpeg-n8.1-latest-winarm64-lgpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-9.1.zip",
-            "size": 145038470,
-            "checksum": "sha256:58e8d9a938165726441dd79a2a662d60039014488a9604d24a4d631870490798",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip",
+            "size": 145036934,
+            "checksum": "sha256:a403ed7598dbe734006a897ca6df980da13490544ccf46bc39a22b6475249869",
+            "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-shared-9.1.zip",
-            "size": 66183885,
-            "checksum": "sha256:62d7bfcd5eea21ef5134bc302260295e326e190fb78154bf7030da9625485ca6",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-gpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip",
+            "size": 66176237,
+            "checksum": "sha256:4255bd6a3e6138c1da8a854fb30c47085f2e138810b63d8066f20970016b5f6f",
+            "asset_name": "ffmpeg-n9.1-latest-winarm64-gpl-shared-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-9.1.zip",
-            "size": 125599280,
-            "checksum": "sha256:b06d0dc5f634deb0926cb74f567f3634fd94f195852a28517cfac1a3835c9f9b",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip",
+            "size": 125597744,
+            "checksum": "sha256:2a916323f72e42f44e916be6610422da4caa85d20be5052b3fa9762c6e92c474",
+            "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-shared-9.1.zip",
-            "size": 59249548,
-            "checksum": "sha256:7cd46ff0cd0ae532aa450abae72c8012484d31888be64f40d7b94d0b9a325a49",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-winarm64-lgpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip",
+            "size": 59241900,
+            "checksum": "sha256:5b183a1273fb88df63ab84e3401d284e7eb2d630cd6b742caa1579d14c44e9f9",
+            "asset_name": "ffmpeg-n9.1-latest-winarm64-lgpl-shared-9.1.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-gpl-shared.zip",
-            "size": 95042611,
-            "checksum": "sha256:456480c93c09a14de3c9a86667347eed992e5bb795bf40325f0b5555edf0e248",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-gpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl-shared.zip",
+            "size": 95035441,
+            "checksum": "sha256:03e99f34121d8e772ecb9bca873f905590fa5a0e50c63d0ffaae5e75fb14060b",
+            "asset_name": "ffmpeg-master-latest-win64-gpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-gpl.zip",
-            "size": 208029571,
-            "checksum": "sha256:ae909812df796c5df57ada303423e672dae82475b28d04a63663f03925b14a71",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-gpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+            "size": 208028131,
+            "checksum": "sha256:5f47ca20b561750280b8e376b141304587dfe2c36ac5ef6c1b82a49e2f37932e",
+            "asset_name": "ffmpeg-master-latest-win64-gpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-lgpl-shared.zip",
-            "size": 85476786,
-            "checksum": "sha256:65ae473c276a35b97425e7478daf0c26ffb764fdd016a21afaee5a98a9bbbea6",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-lgpl-shared.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl-shared.zip",
+            "size": 85469616,
+            "checksum": "sha256:6a671058054a3e9ac84e525734218023f5ce9dad1fb0c5106900c28df9156031",
+            "asset_name": "ffmpeg-master-latest-win64-lgpl-shared.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-N-130976-g4bb3912254-win64-lgpl.zip",
-            "size": 180985287,
-            "checksum": "sha256:fb2e86841662c19074997fa376ba8f10295b085fe3b4531aa7ed8bc46c4c3577",
-            "asset_name": "ffmpeg-N-130976-g4bb3912254-win64-lgpl.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip",
+            "size": 180983847,
+            "checksum": "sha256:3720e6d51f039da7a10ec6d9480ddcf98a0eb3a997c4ca2f0283677689ab12f3",
+            "asset_name": "ffmpeg-master-latest-win64-lgpl.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-8.1.zip",
-            "size": 198470480,
-            "checksum": "sha256:19688f227431d611b6239dc84ad6c5081c650aaed4cecaaa9c32cb9d15decfa4",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-8.1.zip",
+            "size": 198468752,
+            "checksum": "sha256:cb341393ffcc493828be9e075820581675cb2834ba08b62b2f420f76e0a110dc",
+            "asset_name": "ffmpeg-n8.1-latest-win64-gpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-shared-8.1.zip",
-            "size": 92841041,
-            "checksum": "sha256:5068c88f70c8993661e938b85189dc34eabba225af21ea89cc7421d78c652108",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-gpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip",
+            "size": 92832509,
+            "checksum": "sha256:a299328637869b902cd6073260e609b10823f4125f27019ba2a2e9bb60dce753",
+            "asset_name": "ffmpeg-n8.1-latest-win64-gpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-8.1.zip",
-            "size": 171421130,
-            "checksum": "sha256:ae34a86fcfe3f81ecbe611890fd3bcc77ce0f9cf2005dedac19d5d14fd8297b5",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-8.1.zip",
+            "size": 171419402,
+            "checksum": "sha256:eec1c2bc65c4f85934c548ec9c2fb8e6056d2d60e9c850b696a394484504d3a2",
+            "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-shared-8.1.zip",
-            "size": 83278276,
-            "checksum": "sha256:aa0866a71d5569ad691dd35e5cbd1bf593ac4426309e103c37f980ecb066818c",
-            "asset_name": "ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-shared-8.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip",
+            "size": 83269744,
+            "checksum": "sha256:ed7ce0c01a6abbc0a65c435fad28bba510329d233f0509e2210e356db281d453",
+            "asset_name": "ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-9.1.zip",
-            "size": 205919580,
-            "checksum": "sha256:44c78b662521feb6e7251719b351f158302cd79830b9286dadcc6355c8fcbb7f",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-9.1.zip",
+            "size": 205918044,
+            "checksum": "sha256:85564af061b9ef766b70ce31979b35e90de47dbfb606c7dea257b81f99e266bf",
+            "asset_name": "ffmpeg-n9.1-latest-win64-gpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-shared-9.1.zip",
-            "size": 94273627,
-            "checksum": "sha256:8739de8a099a29437e8acee65405875d01a0d5f7293790d735b01c4b028c550b",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-gpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip",
+            "size": 94265979,
+            "checksum": "sha256:198f040341037dcd9ee4375009d8933cbc6ccba6bd1683a89f42e7dbc06aa81e",
+            "asset_name": "ffmpeg-n9.1-latest-win64-gpl-shared-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-9.1.zip",
-            "size": 178883665,
-            "checksum": "sha256:794a2748dd3506bb4e5b8836f61cb1d7a57bc497b7f70da242fa3e3a49ef4530",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-9.1.zip",
+            "size": 178882129,
+            "checksum": "sha256:75c39ee64009e89176e2f899240760aff74dd4356488e41ba20a646d687e0ac0",
+            "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-9.1.zip"
           },
           {
-            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-27-12-42/ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-shared-9.1.zip",
-            "size": 84704246,
-            "checksum": "sha256:261d78eceeebc076cac86ef2fb519b5780b1c7b2a8fbece34b502bed10e1529c",
-            "asset_name": "ffmpeg-n9.1-63-g97bfcd7fe3-win64-lgpl-shared-9.1.zip"
+            "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip",
+            "size": 84696598,
+            "checksum": "sha256:5f83514fbf646297cf5826ae0f2b2dde3102eb84f85c77efc2dbb081a802e008",
+            "asset_name": "ffmpeg-n9.1-latest-win64-lgpl-shared-9.1.zip"
           }
         ]
       }
@@ -1355,13 +1355,37 @@
       "repo": "https://github.com/context-dot-dev/blood-browser",
       "homepage": "https://bloodbrowser.context.dev",
       "license": "MIT",
-      "version": "0.1.8",
+      "version": "0.1.10",
       "platforms": {
+        "linux-aarch64": [
+          {
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-linux-arm64.gz",
+            "size": 13324870,
+            "checksum": "sha256:3e0bc0e6de89835a481aade9590164dd2eca7d0588b5fc16350fa3e549a45c92",
+            "asset_name": "blood-browser-linux-arm64.gz"
+          }
+        ],
+        "linux-x86_64": [
+          {
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-linux-x64.gz",
+            "size": 13582413,
+            "checksum": "sha256:ca9978631a81d82d1b215e20eb1fd1a107f9c2c6b62b557aa9a5fa0f0bb3935f",
+            "asset_name": "blood-browser-linux-x64.gz"
+          }
+        ],
+        "macos-aarch64": [
+          {
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-macos-arm64.gz",
+            "size": 12933851,
+            "checksum": "sha256:7ecca510968035dc7af325599f9804355d610cca325acb6c4e7e5211bdd0c181",
+            "asset_name": "blood-browser-macos-arm64.gz"
+          }
+        ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.8/blood-browser-windows-x64.exe",
-            "size": 38873600,
-            "checksum": "sha256:a557d211058331d17897813bd953c7cca36f8ec24d6a19f123c7b2a7d816cfb2",
+            "url": "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.10/blood-browser-windows-x64.exe",
+            "size": 39067648,
+            "checksum": "sha256:0464750ac1a34f3d04429bfce180653f6ad5a07e2e50ec3ecd5756f11a7e17c3",
             "asset_name": "blood-browser-windows-x64.exe"
           }
         ]
@@ -3488,6 +3512,12 @@
         ],
         "windows-aarch64": [
           {
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64-portable.zip",
+            "size": 46550860,
+            "checksum": "sha256:ad312edaa887f3786da7d081e701bac2fb65ce59b38daccbcc3315b398ee1d36",
+            "asset_name": "DBX_0.6.85_arm64-portable.zip"
+          },
+          {
             "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85-beta.20261224.1_arm64-setup.exe",
             "size": 34324824,
             "checksum": "sha256:62f7b0a6a2fe60356d7390f591e9367e392389e6bab3a0e59eb2a1690a5b8b2a",
@@ -3501,6 +3531,12 @@
           }
         ],
         "windows-x86_64": [
+          {
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_x64-portable.zip",
+            "size": 48743209,
+            "checksum": "sha256:285c01c8eb677f39c472d399237bceff5485f6f2a87773dc428e6a71dcfb0d2d",
+            "asset_name": "DBX_0.6.85_x64-portable.zip"
+          },
           {
             "url": "https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85-beta.20261224.1_x64-setup.exe",
             "size": 37302016,
@@ -5436,214 +5472,214 @@
       "repo": "https://github.com/jdx/mise",
       "homepage": "https://mise.jdx.dev",
       "license": "MIT",
-      "version": "2026.12.19",
+      "version": "2026.12.20",
       "platforms": {
         "freebsd-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64.tar.gz",
-            "size": 82710906,
-            "checksum": "sha256:23e37175693fe9c72ed46c19fb4feaa92a8a0a11950dea4e5b44d97b53afc823",
-            "asset_name": "mise-v2026.12.19-freebsd-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-freebsd-x64.tar.gz",
+            "size": 83360847,
+            "checksum": "sha256:e9fb226f7b8b72b38439a3a89233e2a9915206d50bdcad8316ed72a11de671de",
+            "asset_name": "mise-v2026.12.20-freebsd-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64.tar.xz",
-            "size": 50535912,
-            "checksum": "sha256:acbaaae58b0e0efdcf76d7d290140541c653175ec23a670001dd7183eb9f3ee2",
-            "asset_name": "mise-v2026.12.19-freebsd-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-freebsd-x64.tar.xz",
+            "size": 50473396,
+            "checksum": "sha256:7a63949a3739417f6860503dc0de22be11eb37f268d10cd58e04ddddc3cfc801",
+            "asset_name": "mise-v2026.12.20-freebsd-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-freebsd-x64",
-            "size": 227704600,
-            "checksum": "sha256:0dc00c4719c7ba34842eac8ce5e1da0413d994baa0f85d9140b8f6e0d6ca3cbb",
-            "asset_name": "mise-v2026.12.19-freebsd-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-freebsd-x64",
+            "size": 229539608,
+            "checksum": "sha256:41d5c1679c0894f0d1d490e57f5c02a2fa669dd6ce7d4c6690bb15d9cc165d1a",
+            "asset_name": "mise-v2026.12.20-freebsd-x64"
           }
         ],
         "linux-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64.tar.gz",
-            "size": 82541505,
-            "checksum": "sha256:7f2ecbb43caa10644b2ecc0f8e8b31a51005632582f93a74d1cbcce374e4c954",
-            "asset_name": "mise-v2026.12.19-linux-arm64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64.tar.gz",
+            "size": 82681082,
+            "checksum": "sha256:69ce9f96697c82258e71e89d68c0b09a3714d775c94b832e7dd9ddf2225103cc",
+            "asset_name": "mise-v2026.12.20-linux-arm64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64.tar.xz",
-            "size": 47235640,
-            "checksum": "sha256:07a75ef3fdcdbe5318afd637f35bd27eede26d68d7bcedeb3626e58bc76a15ef",
-            "asset_name": "mise-v2026.12.19-linux-arm64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64.tar.xz",
+            "size": 47229460,
+            "checksum": "sha256:4eec699b752a7c4617e691396c76016acafae6f4b7c639894c67a211bb2d8376",
+            "asset_name": "mise-v2026.12.20-linux-arm64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64",
-            "size": 210628248,
-            "checksum": "sha256:82007d83212d1ff054828269b6a5fcffc6036361c2af0d39b11b3a7891fdc868",
-            "asset_name": "mise-v2026.12.19-linux-arm64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64",
+            "size": 210985352,
+            "checksum": "sha256:d0aba6e7f6f852470712f09608aea8ada5a64e2eeb7731284d86591501b45299",
+            "asset_name": "mise-v2026.12.20-linux-arm64"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl.tar.gz",
-            "size": 83334388,
-            "checksum": "sha256:55005f4d0a161979591b87fa192073dbff1abcffe86976d51ee71fba4480e87f",
-            "asset_name": "mise-v2026.12.19-linux-arm64-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64-musl.tar.gz",
+            "size": 83540251,
+            "checksum": "sha256:a43a4e69cda13177885023bc9762b64ce47ecbeea66b96d3f8d1142c3d1f5f24",
+            "asset_name": "mise-v2026.12.20-linux-arm64-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl.tar.xz",
-            "size": 47649276,
-            "checksum": "sha256:85f6e71d10970de8c21ff83124c18ce4a89807346fd9dd28a1fb327b3ccbf49e",
-            "asset_name": "mise-v2026.12.19-linux-arm64-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64-musl.tar.xz",
+            "size": 47675944,
+            "checksum": "sha256:d0e82768411e6d8e4a2c85ee70b719cfb7b6c7af454195da12f2d415e0c31975",
+            "asset_name": "mise-v2026.12.20-linux-arm64-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-arm64-musl",
-            "size": 211721600,
-            "checksum": "sha256:d792df71d8966fa77f8b22b8194ed619ada55903ff0ccd9aea417515db21f5d2",
-            "asset_name": "mise-v2026.12.19-linux-arm64-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-arm64-musl",
+            "size": 212209952,
+            "checksum": "sha256:2879442b45397d454a972501f24b8e1970e7b33ab5e7107580c3c5b64a86d1a1",
+            "asset_name": "mise-v2026.12.20-linux-arm64-musl"
           }
         ],
         "linux-armv7": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7.tar.gz",
-            "size": 88183476,
-            "checksum": "sha256:97a29867c57a2c5bb80663019b371f4161701f7ea6bada47745c50820f797ac8",
-            "asset_name": "mise-v2026.12.19-linux-armv7.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7.tar.gz",
+            "size": 88414268,
+            "checksum": "sha256:09581bdb29b3a343b93bdefcd526967e4ae2aa37a198eb7e68d1a1986d761330",
+            "asset_name": "mise-v2026.12.20-linux-armv7.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7.tar.xz",
-            "size": 50961080,
-            "checksum": "sha256:cfe5d6b99bd4549677f64007d074520a419f3abb8bc46cb4ac827d25ea173f9a",
-            "asset_name": "mise-v2026.12.19-linux-armv7.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7.tar.xz",
+            "size": 51085792,
+            "checksum": "sha256:016a001e16051bae1f7aafd508cf94068fe73340849e452eecca5c0b97465e72",
+            "asset_name": "mise-v2026.12.20-linux-armv7.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7",
-            "size": 227192824,
-            "checksum": "sha256:1e80b04f373f86081f1fe28d7a0794055473e774ef516e29d880efdeb3149677",
-            "asset_name": "mise-v2026.12.19-linux-armv7"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7",
+            "size": 228020004,
+            "checksum": "sha256:260811362ee60b7e011d921e2c677f9997f8f511d07bf02b5d609929708740e7",
+            "asset_name": "mise-v2026.12.20-linux-armv7"
           }
         ],
         "linux-armv7-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl.tar.gz",
-            "size": 87214129,
-            "checksum": "sha256:cac093ea1d9f8e723ef0e65a9b5dec06a6ef551569d07bb476827fd2c869194a",
-            "asset_name": "mise-v2026.12.19-linux-armv7-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7-musl.tar.gz",
+            "size": 87495126,
+            "checksum": "sha256:9292c0d34c0bfa53b1fa3ea41b4767ddfccb44fe1a749381c6e191e35f3a9312",
+            "asset_name": "mise-v2026.12.20-linux-armv7-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl.tar.xz",
-            "size": 50307980,
-            "checksum": "sha256:132e371692d80f93055f20e08fcacf4efb0d99498121aaaa7bf35d4764b13741",
-            "asset_name": "mise-v2026.12.19-linux-armv7-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7-musl.tar.xz",
+            "size": 50462976,
+            "checksum": "sha256:9c360ef647ec724baec87b06b5c654f50ae078ee9c3f547727e81ad7f146f9da",
+            "asset_name": "mise-v2026.12.20-linux-armv7-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-armv7-musl",
-            "size": 227769276,
-            "checksum": "sha256:745f9c933da7e6ba7cf07ff656f0d09cfff5cdc78615caa78eae769bbc1e4575",
-            "asset_name": "mise-v2026.12.19-linux-armv7-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-armv7-musl",
+            "size": 228517232,
+            "checksum": "sha256:e45010245b4c37ee4f1cb1b518c098f9dfb999f30b77672b86a115d034a7379a",
+            "asset_name": "mise-v2026.12.20-linux-armv7-musl"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64.tar.gz",
-            "size": 79950075,
-            "checksum": "sha256:7fee46c8757c9f54917b913f79658f9861b0f9fe02034c415277c94a6958fcf9",
-            "asset_name": "mise-v2026.12.19-linux-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64.tar.gz",
+            "size": 80114365,
+            "checksum": "sha256:2c3a843e47389f2556cd09751e5f4b863f1e4c8ddfe8b50f83852853cfc6b200",
+            "asset_name": "mise-v2026.12.20-linux-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64.tar.xz",
-            "size": 48078960,
-            "checksum": "sha256:6352bdb43f14ec760e8cf52be2ac4f41c0434d66d0b053db31ed01a036b5e63c",
-            "asset_name": "mise-v2026.12.19-linux-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64.tar.xz",
+            "size": 48166696,
+            "checksum": "sha256:7ab7c2724fd88b9334e1ee51d8de32953bf98e46798769a6e8dd715102d532e4",
+            "asset_name": "mise-v2026.12.20-linux-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64",
-            "size": 243560736,
-            "checksum": "sha256:0ac81ba56d0b4fbe8830b1baf795ff40f98cde7ee930433d6b377f94dabad238",
-            "asset_name": "mise-v2026.12.19-linux-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64",
+            "size": 243854544,
+            "checksum": "sha256:8136a942406dbe008a5766ee59b796b043ea309aa2836b21b6c0c31eb3fd1144",
+            "asset_name": "mise-v2026.12.20-linux-x64"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl.tar.gz",
-            "size": 73523762,
-            "checksum": "sha256:3b0aef88c3bee29454bb2dc050403955e575633ef217a77d2bd2e00b0accae0b",
-            "asset_name": "mise-v2026.12.19-linux-x64-musl.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64-musl.tar.gz",
+            "size": 73706959,
+            "checksum": "sha256:9c9638526c9fdaab0391c2b0deb10d53fde194ef2187d34b052b83b015de7770",
+            "asset_name": "mise-v2026.12.20-linux-x64-musl.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl.tar.xz",
-            "size": 45889752,
-            "checksum": "sha256:befa8a8a530b7eadbc798d0ab1a32b3af9819c14947b637978718af196137304",
-            "asset_name": "mise-v2026.12.19-linux-x64-musl.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64-musl.tar.xz",
+            "size": 45987100,
+            "checksum": "sha256:53a8fcc210ff87a480a7628e1285c093a2e4a8c213c8db1b70748fd51020df5f",
+            "asset_name": "mise-v2026.12.20-linux-x64-musl.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-linux-x64-musl",
-            "size": 221110792,
-            "checksum": "sha256:4ff1aba15019dae345e9122bb24242bcee633282e6387575b16249392e6883d8",
-            "asset_name": "mise-v2026.12.19-linux-x64-musl"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64-musl",
+            "size": 221877872,
+            "checksum": "sha256:63d08daaabe51755df5898e78af662b297ce6b86ecb78f703682a139cfe26b58",
+            "asset_name": "mise-v2026.12.20-linux-x64-musl"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64.tar.gz",
-            "size": 65660196,
-            "checksum": "sha256:ada2d1804276f4c4b7cd0cd289b54929f385ae2a2a55ac413ca79037da155bcd",
-            "asset_name": "mise-v2026.12.19-macos-arm64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-arm64.tar.gz",
+            "size": 65800798,
+            "checksum": "sha256:5acb1f105fadf7ac29fd6f7fa221db5fd36c0e4e891d09f90b73442ecf37006b",
+            "asset_name": "mise-v2026.12.20-macos-arm64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64.tar.xz",
-            "size": 40750164,
-            "checksum": "sha256:76990fe7c91b152b127230de11586220c3eca9b7f3c5fb3e73ac2eb5933dc77c",
-            "asset_name": "mise-v2026.12.19-macos-arm64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-arm64.tar.xz",
+            "size": 40391180,
+            "checksum": "sha256:881716df951c7cede8408874593cf63aa79f7eed4fdaf2894d2ba31b711dfe17",
+            "asset_name": "mise-v2026.12.20-macos-arm64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-arm64",
-            "size": 182593312,
-            "checksum": "sha256:e544066519ccc25a8dfd69e6a1904311c646620231e75815f23fca32009604b4",
-            "asset_name": "mise-v2026.12.19-macos-arm64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-arm64",
+            "size": 182743344,
+            "checksum": "sha256:2182e6c19e9f812430e3e28f7e36c5b68e988c5313de5eaa6bcf37383a08d7f8",
+            "asset_name": "mise-v2026.12.20-macos-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64.tar.gz",
-            "size": 87538190,
-            "checksum": "sha256:177958f2fdb405c0172e7d89eea77be0645f3bf88ee7652815fe4d7e98127f39",
-            "asset_name": "mise-v2026.12.19-macos-x64.tar.gz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-x64.tar.gz",
+            "size": 87849637,
+            "checksum": "sha256:69b44fee91e9cdf2ff5696680376c623ed3c8870c4454aa46ad00ec3d32bc6e6",
+            "asset_name": "mise-v2026.12.20-macos-x64.tar.gz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64.tar.xz",
-            "size": 58308092,
-            "checksum": "sha256:2b0ed6caf7b7d368b458654691e9b1c5a7163496bfcfa884af221277c830d125",
-            "asset_name": "mise-v2026.12.19-macos-x64.tar.xz"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-x64.tar.xz",
+            "size": 58041552,
+            "checksum": "sha256:274908b517acd03b07edea5c8a9308103a142ce1b87e02e693ed01ccef558614",
+            "asset_name": "mise-v2026.12.20-macos-x64.tar.xz"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-macos-x64",
-            "size": 225537664,
-            "checksum": "sha256:782d4a3bef7d1719a9d941c82ceda6478035cb306f033fe610fe2446d74b4439",
-            "asset_name": "mise-v2026.12.19-macos-x64"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-macos-x64",
+            "size": 226508960,
+            "checksum": "sha256:6b8ef072434eb56a7aa19c493f4d5ce85e4f741d92e70a4569741fff9b30f34c",
+            "asset_name": "mise-v2026.12.20-macos-x64"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-arm64.zip",
-            "size": 94177301,
-            "checksum": "sha256:0d1ed9c424d445db8fd963148013c3ba1278afc54150e5c8a8a83e7faacafb0e",
-            "asset_name": "mise-v2026.12.19-windows-arm64.zip"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-windows-arm64.zip",
+            "size": 94533901,
+            "checksum": "sha256:9500b993856f113dc19e7378dd31c1399a0bf45d4fee34f3f8dcd085f134cd58",
+            "asset_name": "mise-v2026.12.20-windows-arm64.zip"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-arm64.exe",
-            "size": 268959232,
-            "checksum": "sha256:65c5dd55ab42d6fe63e744f4f2e00083a56a1b078f8a510918964c02f2aa7c76",
-            "asset_name": "mise-v2026.12.19-windows-arm64.exe"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-windows-arm64.exe",
+            "size": 269891584,
+            "checksum": "sha256:61acbc2c8041ae16ea2e7273d6129ae0746a389758c308a1b340e41d29426308",
+            "asset_name": "mise-v2026.12.20-windows-arm64.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-x64.zip",
-            "size": 103067575,
-            "checksum": "sha256:c381eb0de2044dac9c2eb7e42702ff00987e7d14dc8e65d282098d7e51f61309",
-            "asset_name": "mise-v2026.12.19-windows-x64.zip"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-windows-x64.zip",
+            "size": 103376998,
+            "checksum": "sha256:2c437eb62c66ad244565dd5b18389ce8eda476caf8bd1f4468b156c6cbf5fa44",
+            "asset_name": "mise-v2026.12.20-windows-x64.zip"
           },
           {
-            "url": "https://github.com/jdx/mise/releases/download/v2026.12.19/mise-v2026.12.19-windows-x64.exe",
-            "size": 322350592,
-            "checksum": "sha256:2ef07ca1456d9d3bd2a20a4bb329d6ad90dfd2882be366aeed245826513f06e9",
-            "asset_name": "mise-v2026.12.19-windows-x64.exe"
+            "url": "https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-windows-x64.exe",
+            "size": 323346944,
+            "checksum": "sha256:0ead36f0956edb2f9a8fe593aa6eac4d1ceccf893ac3028c09848c5f20629238",
+            "asset_name": "mise-v2026.12.20-windows-x64.exe"
           }
         ]
       }
@@ -5872,69 +5908,69 @@
       "repo": "https://github.com/can1357/oh-my-pi",
       "homepage": "https://omp.sh",
       "license": "MIT",
-      "version": "19.8.14",
+      "version": "19.8.15",
       "platforms": {
         "linux-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-arm64",
-            "size": 368758192,
-            "checksum": "sha256:443d295404a20375635343310c8d74aa1edb95f807e10b70ff26416da48a2432",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-arm64",
+            "size": 370003376,
+            "checksum": "sha256:e5138fbdd53e5c2a2111fe041ee80d3ab764aa31f79322c5c3f5caf97c2cc933",
             "asset_name": "omp-linux-arm64"
           }
         ],
         "linux-aarch64-musl": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-musl-arm64",
-            "size": 357559824,
-            "checksum": "sha256:2dddc70986f1a634011e77038e20aaafa9eaea995ab0bef88c57f743efef5960",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-musl-arm64",
+            "size": 358870544,
+            "checksum": "sha256:e4e5d88bbe178cede22695344bcedc2b71dca5952c17ab6db7c4ecb252cf5a17",
             "asset_name": "omp-linux-musl-arm64"
           }
         ],
         "linux-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-x64",
-            "size": 388647440,
-            "checksum": "sha256:91383cac9bee60ff5c4c8434a4121766828c4b1e2639c5ef4e0a85637c6a725a",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-x64",
+            "size": 390085136,
+            "checksum": "sha256:22128f20eaf1b28b6970877548485120ce33061d40ef842622f4d532785d0b4e",
             "asset_name": "omp-linux-x64"
           }
         ],
         "linux-x86_64-musl": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-linux-musl-x64",
-            "size": 374664784,
-            "checksum": "sha256:6f4db3744f008082cd5ca764257ce8521ae4222e7965c06137037d94a8630132",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-linux-musl-x64",
+            "size": 376139344,
+            "checksum": "sha256:b76c35327eba6435fbf779fc74828e7f877be0f68b320ed1771179b16fc9a061",
             "asset_name": "omp-linux-musl-x64"
           }
         ],
         "macos-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-darwin-arm64",
-            "size": 362722368,
-            "checksum": "sha256:47c2af460568b8cab892eae098e7580044b381178ff5e7bf6176e1ae2679dc8d",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-darwin-arm64",
+            "size": 364093504,
+            "checksum": "sha256:248c61b5bb3945ded2bfaff37756dbcbd454532b5ccd2150d0c9248c5fe1a19f",
             "asset_name": "omp-darwin-arm64"
           }
         ],
         "macos-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-darwin-x64",
-            "size": 378827456,
-            "checksum": "sha256:0c148e2de214f04cf3396e202ef3ba41c83b348796ce976ac96d07899d71c385",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-darwin-x64",
+            "size": 380181184,
+            "checksum": "sha256:29d9432bb19aabbf037247552894248057bd0da875f2a98190a38832f34b17ce",
             "asset_name": "omp-darwin-x64"
           }
         ],
         "windows-aarch64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-windows-arm64.exe",
-            "size": 372146944,
-            "checksum": "sha256:c1adebd6ae8da65c2867d798b8ef73a7b05749f672c6ea4c58fcbe8b22606ac1",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-windows-arm64.exe",
+            "size": 373555456,
+            "checksum": "sha256:c8fb8cbb0d59715a5694ebb1127cd0f1cc0239bf24f37951d94b016c36ab5a1d",
             "asset_name": "omp-windows-arm64.exe"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.14/omp-windows-x64.exe",
-            "size": 388811008,
-            "checksum": "sha256:39960c219654fc6f524d97d54120c58e21710af6ce16b7c6066ef4edb5fa8872",
+            "url": "https://github.com/can1357/oh-my-pi/releases/download/v19.8.15/omp-windows-x64.exe",
+            "size": 390257408,
+            "checksum": "sha256:4103503674124de00921c4c003d446497a62d29d1c918a4d4cdb55012ae43723",
             "asset_name": "omp-windows-x64.exe"
           }
         ]
@@ -7176,30 +7212,30 @@
       "description": "The new Windows Terminal and the original Windows console host, all in the same place!",
       "repo": "https://github.com/microsoft/terminal",
       "license": "MIT",
-      "version": "1.25.3521.0",
+      "version": "1.25.3551.0",
       "platforms": {
         "windows-aarch64": [
           {
-            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3521.0/Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg",
-            "size": 1745995,
-            "checksum": "sha256:f0e5278a08569c35e7dc132d8f49b25b2e12cd943098c5dc94415f48b5242036",
-            "asset_name": "Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg"
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip",
+            "size": 12247934,
+            "checksum": "sha256:af287833369cff29707c47591c644e7f56375a9c5cef8ce0382fdb040b4d6025",
+            "asset_name": "Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip"
           }
         ],
         "windows-i686": [
           {
-            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3521.0/Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg",
-            "size": 1745995,
-            "checksum": "sha256:f0e5278a08569c35e7dc132d8f49b25b2e12cd943098c5dc94415f48b5242036",
-            "asset_name": "Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg"
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x86.zip",
+            "size": 10972944,
+            "checksum": "sha256:7d25631af8766a94261179d79248ec340f2d9178ad40b8cfcae943fb44fe252e",
+            "asset_name": "Microsoft.WindowsTerminal_1.25.3551.0_x86.zip"
           }
         ],
         "windows-x86_64": [
           {
-            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3521.0/Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg",
-            "size": 1745995,
-            "checksum": "sha256:f0e5278a08569c35e7dc132d8f49b25b2e12cd943098c5dc94415f48b5242036",
-            "asset_name": "Microsoft.Windows.Console.ConPTY.1.25.261218001.nupkg"
+            "url": "https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x64.zip",
+            "size": 12129669,
+            "checksum": "sha256:46ec9ce3b2a5ab413bd16136302b8213fd56a2ea7d5f94a9f6a3866ff31ede52",
+            "asset_name": "Microsoft.WindowsTerminal_1.25.3551.0_x64.zip"
           }
         ]
       }
@@ -8523,5 +8559,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-27T13:02:05Z"
+  "last_updated": "2026-12-28T00:22:56Z"
 }
