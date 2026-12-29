@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-12-29
+
+- docs: the three lessons sent on 2026-12-28 are absorbed by the skills; the file lock lesson also holds on macOS
+
 ### 2026-12-28
 
 - docs: harvest three lessons into `docs/note/` (locks on a shared folder, launchers across drives) and move the scan point to `c4d82cc`

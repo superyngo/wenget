@@ -39,7 +39,7 @@ code that recognizes its own launchers accept that form too.
 Checked with a real install, update and delete across drives. Not tested: a non-ASCII absolute path,
 which the code page can still garble.
 
-- Sent (2026-12-28) → rust-crossplatform-app: corrects the `%~dp0` advice in `references/windows.md`
+- Absorbed (2026-12-29): rust-crossplatform-app 1.3.1 `references/windows.md`
 
 ## Cases
 

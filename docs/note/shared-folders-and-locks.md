@@ -13,7 +13,7 @@ command that deletes the whole folder waits for the lock and releases it before 
 
 Where locking does not work, the command warns and runs unlocked. Not tested on a network file system.
 
-- Sent (2026-12-28) → wens-dev-principles: a CLI rule beside `cli.shared-database`, which covers only SQLite
+- Absorbed (2026-12-29): wens-dev-principles 2.7.0 `cli.one-writer`
 
 ### 2. Release a file lock with an explicit unlock, not only by closing the file
 
@@ -22,9 +22,10 @@ the file in that moment, the lock stays held, and the next attempt to take it is
 download test failed at random for this reason. Next to a test that keeps starting processes it failed
 in 12 of 40 runs on Linux, and in 0 of 40 after an `unlock()` before the close (`05d97d1`, backlog TS-3).
 
-Not tested on macOS.
+On macOS too (tested 2026-12-29 with a small script): while a forked child held the file open, the next attempt was
+refused 40 of 40 times after a close alone, and 0 of 40 after an unlock before the close.
 
-- Sent (2026-12-28) → wens-dev-principles: the same rule as lesson 1, on releasing the lock
+- Absorbed (2026-12-29): wens-dev-principles 2.7.0 `cli.one-writer`
 
 ## Cases
 
